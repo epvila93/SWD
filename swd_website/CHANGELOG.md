@@ -1,5 +1,9 @@
 # Changelog — swd_website
 
+## 19.0.2.6.20261223
+
+- Proyecto nuevo en la galería y en el inicio: casa moderna con piscina, siete fotos.
+
 ## 19.0.2.5.20261223
 
 - Primera versión: inicio, nosotros, servicios, galería y contacto, con el contenido y la imagen de sfwindowdoors.com.

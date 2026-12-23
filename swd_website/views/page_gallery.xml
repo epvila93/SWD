@@ -11,6 +11,22 @@
                 </section>
                 <div class="oe_structure" id="oe_structure_swd_gallery_top"/>
 
+                <section class="swd-sec" id="modern_home" data-name="Featured project">
+                    <div class="container">
+                        <h2>Modern home with a pool</h2>
+                        <p>Sliding doors to the patio, black-framed windows on both floors and a wide entry door.</p>
+                        <div class="swd-photos is-featured">
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_pool.webp"/><t t-set="alt">Two-story house with sliding doors facing the pool</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_night.webp"/><t t-set="alt">Sliding doors lit up at night</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_living.webp"/><t t-set="alt">Living room with sliding doors to the patio</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_fireplace.webp"/><t t-set="alt">Double-height living room with tall windows</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_loft.webp"/><t t-set="alt">Upper floor with black-framed windows</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_door.webp"/><t t-set="alt">Black entry door with glass on both sides</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_front.webp"/><t t-set="alt">Front of the house with the entry door</t></t>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- Trabajos que la oficina publicó desde Proyectos realizados, con permiso del dueño -->
                 <section t-if="works" class="swd-sec">
                     <div class="container">
@@ -26,7 +42,7 @@
                     </div>
                 </section>
 
-                <section t-attf-class="swd-sec #{'o_cc o_cc2' if works else ''}">
+                <section class="swd-sec o_cc o_cc2">
                     <div class="container">
                         <h2>Windows and doors we have installed</h2>
                         <div class="swd-photos">

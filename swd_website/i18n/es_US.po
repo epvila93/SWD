@@ -1184,3 +1184,60 @@ msgstr "para ver su proyecto y escribirnos desde ahí."
 #: model_terms:ir.ui.view,arch_db:swd_website.block_reviews
 msgid "{{0}} / 5"
 msgstr "{{0}} / 5"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "A recent project: modern home with a pool"
+msgstr "Un proyecto reciente: casa moderna con piscina"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Black entry door with glass on both sides"
+msgstr "Puerta de entrada negra con vidrio a los lados"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Double-height living room with tall windows"
+msgstr "Sala de doble altura con ventanas altas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Front of the house with the entry door"
+msgstr "Frente de la casa con la puerta de entrada"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Living room with sliding doors to the patio"
+msgstr "Sala con puertas corredizas al patio"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Modern home with a pool"
+msgstr "Casa moderna con piscina"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Sliding doors lit up at night"
+msgstr "Puertas corredizas iluminadas de noche"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid ""
+"Sliding doors to the patio, black-framed windows on both floors and a wide "
+"entry door."
+msgstr ""
+"Puertas corredizas al patio, ventanas de marco negro en ambos pisos y una "
+"puerta de entrada amplia."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Two-story house with sliding doors facing the pool"
+msgstr "Casa de dos pisos con puertas corredizas frente a la piscina"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Upper floor with black-framed windows"
+msgstr "Piso superior con ventanas de marco negro"

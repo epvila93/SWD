@@ -121,3 +121,12 @@ class TestSwdWebsite(HttpCase):
             path = self.url_open("/web/login", data=data).url.split("://")[1].split("/", 1)[1]
             self.assertTrue(f"/{path}".startswith(expected), path)
             self.opener.cookies.clear()
+
+    def test_language_that_is_not_installed_never_breaks_a_page(self):
+        """Un navegador o una cookie de otro sitio pueden pedir es_419; aquí solo hay inglés y español de EE. UU."""
+        self.opener.headers["Accept-Language"] = "es-419,es;q=0.9"
+        for cookie in (None, "es_419"):
+            if cookie:
+                self.opener.cookies.set("frontend_lang", cookie)
+            for path in ("/", "/contact", "/gallery-projects", "/web/login"):
+                self.assertEqual(self.url_open(path).status_code, 200, path)

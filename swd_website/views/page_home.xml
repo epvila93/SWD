@@ -55,7 +55,19 @@
                     </div>
                 </section>
 
-                <section class="swd-sec" data-name="How it works">
+                <section class="swd-sec" data-name="Recent project">
+                    <div class="container">
+                        <h2>A recent project: modern home with a pool</h2>
+                        <div class="swd-photos">
+                            <a href="/gallery-projects#modern_home"><img src="/swd_website/static/src/img/modern_pool.webp" alt="Two-story house with sliding doors facing the pool" loading="lazy"/></a>
+                            <a href="/gallery-projects#modern_home"><img src="/swd_website/static/src/img/modern_night.webp" alt="Sliding doors lit up at night" loading="lazy"/></a>
+                            <a href="/gallery-projects#modern_home"><img src="/swd_website/static/src/img/modern_living.webp" alt="Living room with sliding doors to the patio" loading="lazy"/></a>
+                        </div>
+                        <a class="btn btn-outline-primary" href="/gallery-projects">See our work</a>
+                    </div>
+                </section>
+
+                <section class="swd-sec o_cc o_cc2" data-name="How it works">
                     <div class="container">
                         <h2>How your project works</h2>
                         <ol class="swd-steps">

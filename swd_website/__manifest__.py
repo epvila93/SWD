@@ -1,0 +1,31 @@
+{
+    "name": "SWD Website",
+    "version": "19.0.2.5.20261223",
+    "summary": "Public website: services, gallery, reviews and free estimate requests that reach the office console",
+    "category": "Services/Construction",
+    "author": "SF Window and Door Supply Corp.",
+    "license": "LGPL-3",
+    "depends": ["website", "swd_portal", "swd_dashboard"],
+    "post_init_hook": "post_init_hook",
+    "data": [
+        "security/ir.model.access.csv",
+        "security/swd_website_security.xml",
+        "views/swd_web_request_views.xml",
+        "views/website_layout.xml",
+        "views/website_blocks.xml",
+        "views/page_home.xml",
+        "views/page_about.xml",
+        "views/page_services.xml",
+        "views/page_gallery.xml",
+        "views/page_contact.xml",
+        "data/website_page_data.xml",
+    ],
+    "assets": {
+        "web._assets_primary_variables": ["swd_website/static/src/scss/primary_variables.scss"],
+        "web.assets_frontend": [
+            "swd_website/static/src/scss/swd_website.scss",
+            "swd_website/static/src/js/gallery_viewer.js",
+        ],
+    },
+    "installable": True,
+}

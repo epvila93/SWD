@@ -3,52 +3,52 @@
 // profunda viste el menú y la cabecera, donde las ventanas del cliente se ven como vidrio iluminado.
 
 @mixin swd-brand-light {
-    --cds-background: #ECF2F1;
-    --cds-layer-hover: #F3F8F7;
-    --cds-layer-accent: #DFE9E7;
-    --cds-border-subtle: #DCE6E4;
-    --cds-border-strong: #7C908C;
-    --cds-text-primary: #12211F;
-    --cds-text-secondary: #435C57;
-    --cds-text-helper: #56706A;
+    --cds-background: #F3F4F8;
+    --cds-layer-hover: #F2F4F9;
+    --cds-layer-accent: #DBDFEC;
+    --cds-border-subtle: #D9DCE9;
+    --cds-border-strong: #6B78A1;
+    --cds-text-primary: #031246;
+    --cds-text-secondary: #3A4268;
+    --cds-text-helper: #535C82;
     --cds-interactive: var(--edge);
     --cds-interactive-hover: color-mix(in srgb, var(--edge), black 20%);
     --cds-interactive-active: color-mix(in srgb, var(--edge), black 40%);
     --cds-link: color-mix(in srgb, var(--edge), black 8%);
     --cds-link-hover: color-mix(in srgb, var(--edge), black 30%);
     --cds-focus: var(--edge);
-    --cds-secondary: #2B4641;
-    --cds-secondary-hover: #1E3531;
-    --cds-secondary-active: #14272A;
-    --cds-ghost-hover: #E4EEEC;
-    --cds-ghost-active: #CFDEDB;
-    --cds-info-text: #17596B;
-    --cds-info-bg: #E1EFF3;
-    --cds-field: #F2F6F5;
-    --cds-field-hover: #E8EFED;
-    --cds-neutral-bg: #E1EAE8;
-    --cds-neutral-text: #2B4641;
+    --cds-secondary: #222C4F;
+    --cds-secondary-hover: #161F3D;
+    --cds-secondary-active: #0C1532;
+    --cds-ghost-hover: #E2E5F0;
+    --cds-ghost-active: #CAD0E3;
+    --cds-info-text: #0B4F9E;
+    --cds-info-bg: #E3F0FF;
+    --cds-field: #F1F2F7;
+    --cds-field-hover: #E6E8F1;
+    --cds-neutral-bg: #DEE1ED;
+    --cds-neutral-text: #222C4F;
 }
 @mixin swd-brand-dark {
-    --cds-background: #0D1514;
-    --cds-layer: #172321;
-    --cds-layer-hover: #1F2E2B;
-    --cds-layer-accent: #263633;
-    --cds-border-subtle: #263633;
+    --cds-background: #0A0D18;
+    --cds-layer: #131827;
+    --cds-layer-hover: #1A2033;
+    --cds-layer-accent: #20273C;
+    --cds-border-subtle: #20273C;
     --cds-interactive: color-mix(in srgb, var(--edge), white 8%);
     --cds-interactive-hover: color-mix(in srgb, var(--edge), white 18%);
     --cds-interactive-active: color-mix(in srgb, var(--edge), black 20%);
     --cds-link: color-mix(in srgb, var(--edge), white 58%);
     --cds-link-hover: color-mix(in srgb, var(--edge), white 74%);
-    --cds-secondary: #45605A;
-    --cds-secondary-hover: #385049;
-    --cds-ghost-hover: #1F2E2B;
-    --cds-ghost-active: #2F423E;
-    --cds-info-text: #A5D8E6;
-    --cds-info-bg: #12333C;
-    --cds-field: #22312E;
-    --cds-field-hover: #2A3B38;
-    --cds-neutral-bg: #2A3B38;
+    --cds-secondary: #3C4669;
+    --cds-secondary-hover: #303958;
+    --cds-ghost-hover: #1A2033;
+    --cds-ghost-active: #283049;
+    --cds-info-text: #A9D0FF;
+    --cds-info-bg: #0F2B57;
+    --cds-field: #1D2336;
+    --cds-field-hover: #242B41;
+    --cds-neutral-bg: #242B41;
 }
 // Texto y líneas sobre vidrio oscuro: igual en modo claro y en modo oscuro
 @mixin swd-on-glass {
@@ -58,11 +58,11 @@
     --cds-border-subtle: rgba(255, 255, 255, .13);
     --cds-border-strong: rgba(255, 255, 255, .42);
     --cds-text-primary: #F3F9F8;
-    --cds-text-secondary: #BCD2CE;
-    --cds-text-helper: #A3BDB8;
-    --cds-link: #B4E6DC;
+    --cds-text-secondary: #B4BDDA;
+    --cds-text-helper: #9AA4C6;
+    --cds-link: #A9D0FF;
     --cds-link-hover: #FFFFFF;
-    --cds-interactive: #7FD3C4;
+    --cds-interactive: #6DB5FF;
     --cds-ghost-hover: rgba(255, 255, 255, .09);
     --cds-ghost-active: rgba(255, 255, 255, .16);
     --cds-focus: #FFFFFF;
@@ -72,7 +72,7 @@
 
 .swd-portal {
     @include swd-brand-light;
-    --swd-deep: color-mix(in srgb, var(--edge) 42%, #06100F);
+    --swd-deep: color-mix(in srgb, var(--edge) 10%, #031246);
     --swd-corner: 6px;
     --cds-radius: 4px;
     --cds-text-xl: 22px;
@@ -153,7 +153,7 @@
     .swd-elev { gap: var(--cds-space-5); }
     .swd-elev-code { border-top-color: var(--cds-border-strong); }
     .swd-elev-svg { stroke: rgba(255, 255, 255, .6);
-        &.is-installed { stroke: var(--swd-deep); .glass { fill: color-mix(in srgb, var(--edge) 48%, #D9FFF6); } .move { stroke: var(--swd-deep); } }
+        &.is-installed { stroke: var(--swd-deep); .glass { fill: color-mix(in srgb, var(--edge) 48%, #DDF0FF); } .move { stroke: var(--swd-deep); } }
         &.is-delivered .glass { fill: rgba(255, 255, 255, .2); } }
     a:hover .swd-elev-svg .glass { filter: brightness(1.12); }
 }
@@ -169,7 +169,7 @@
         h2 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
         .swd-amount { font-size: 34px; } }
     .swd-gallery-title { color: #FFFFFF; font-size: 28px; font-weight: 600; letter-spacing: -.015em; }
-    .swd-back { color: #B4E6DC; padding-left: 0; &:hover { background: transparent; color: #FFFFFF; } }
+    .swd-back { color: #A9D0FF; padding-left: 0; &:hover { background: transparent; color: #FFFFFF; } }
 }
 @media (max-width: 672px) { .swd-portal.swd-solo .swd-cover h2 { font-size: 22px; } }
 
@@ -178,10 +178,13 @@
 
 // ───── Acceso: la puerta del portal, con los colores de la empresa ─────
 body:has(form.oe_login_form), body:has(form.oe_reset_password_form), body:has(form.oe_signup_form) {
-    background: linear-gradient(#092C27 0 46%, #ECF2F1 46%) !important;
+    background: linear-gradient(#031246 0 46%, #F3F4F8 46%) !important;
 
     .card { border: 0; border-radius: 8px; }
-    .btn-primary { background: #0E6F63; border-color: #0E6F63; color: #FFFFFF; &:hover, &:focus { background: #0A564D; border-color: #0A564D; } }
-    .btn-link, .card a:not(.btn) { color: #0E6F63; }
-    .form-control:focus { border-color: #0E6F63; box-shadow: 0 0 0 3px rgba(14, 111, 99, .2); }
+    .btn-primary { background: #006FE6; border-color: #006FE6; color: #FFFFFF; &:hover, &:focus { background: #0057B8; border-color: #0057B8; } }
+    .btn-link, .card a:not(.btn) { color: #006FE6; }
+    .form-control:focus { border-color: #006FE6; box-shadow: 0 0 0 3px rgba(0, 111, 230, .2); }
 }
+
+// Con el sitio web instalado, Odoo pinta los títulos con el color del sitio: aquí manda cada superficie
+.swd-portal :is(h1, h2, h3, h4, h5, h6) { color: inherit; }

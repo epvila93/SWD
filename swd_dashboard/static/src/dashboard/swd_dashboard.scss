@@ -1,19 +1,19 @@
 // Consola de oficina con el mismo lenguaje visual del portal (Carbon): superficies planas,
 // esquinas rectas y color solo cuando significa algo. El modo oscuro cambia las variables.
 .o_swd_console {
-    --swd-bg: #ECF2F1;
+    --swd-bg: #F3F4F8;
     --swd-layer: #FFFFFF;
-    --swd-hover: #F1F6F5;
-    --swd-line: #DCE6E4;
-    --swd-text: #12211F;
-    --swd-text-2: #435C57;
-    --swd-link: #0E6F63;
+    --swd-hover: #F0F2F7;
+    --swd-line: #D9DCE9;
+    --swd-text: #031246;
+    --swd-text-2: #3A4268;
+    --swd-link: #006FE6;
     --swd-warn: #F1C21B;
     --swd-danger: #DA1E28;
-    --swd-tag: #E1EAE8;
-    --swd-fill-paid: #7FD3C4;
-    --swd-deep: #092C27;
-    --swd-brand: #0E6F63;
+    --swd-tag: #DEE1ED;
+    --swd-fill-paid: #6DB5FF;
+    --swd-deep: #031246;
+    --swd-brand: #006FE6;
     --swd-danger-bg: #FFF1F1;
     --swd-warn-bg: #FCF4D6;
     --swd-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -42,7 +42,7 @@
 .o_swd_statement {
     display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.3fr); gap: 16px 48px; align-items: end; padding: 32px;
     &.o_swd_card { background: var(--swd-deep); color: #F3F9F8; }
-    .o_swd_sub, dt { color: #BCD2CE; }
+    .o_swd_sub, dt { color: #B4BDDA; }
     h3 { margin: 0; font-weight: 400; }
     .is_paid { background: var(--swd-fill-paid); }
     .is_due { background: var(--swd-warn); }

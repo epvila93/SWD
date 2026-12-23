@@ -13,7 +13,7 @@
     <p>Hello,</p>
     <p>The contract <b><t t-out="object.x_title">Main contract</t></b> for <b><t t-out="object.x_project_id.name">your project</t></b> is ready. The PDF is attached; you can review and sign it on the portal.</p>
     <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts"
-          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
     <p>Questions? Just reply to this email.</p>
 </div>
         </field>
@@ -30,7 +30,7 @@
     <p>Hello,</p>
     <p>The change order <b><t t-out="object.x_title">Extra work</t></b> for <b><t t-out="object.x_project_id.name">your project</t></b> is ready. The PDF is attached; you can review and approve it on the portal.</p>
     <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders"
-          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
     <p>Questions? Just reply to this email.</p>
 </div>
         </field>
@@ -50,7 +50,7 @@
     <p>Hello,</p>
     <p>Here is the estimate for <b><t t-out="object.x_title or object.name">your project</t></b>. The PDF is attached; you can also review it and approve it online.</p>
     <p><a t-attf-href="{{ object.get_base_url() }}{{ object.get_portal_url() }}"
-          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Review the estimate</a></p>
+          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Review the estimate</a></p>
     <p t-if="object.x_gallery_url"><a t-attf-href="{{ object.get_base_url() }}{{ object.x_gallery_url }}">See our completed projects</a></p>
     <p>Questions? Just reply to this email.</p>
     <p style="font-size: 11px; color: #6F6F6F;">This link opens the estimate without a password: anyone you share it with can see it. Once the contract is signed, your documents are private and open only with your own user and password.</p>
@@ -69,7 +69,7 @@
     <p>Hello,</p>
     <p>Attached is the statement of account of <b><t t-out="object.name">your project</t></b>. Contracts, payments and progress are always up to date on the portal.</p>
     <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.id }}/"
-          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
     <p>Questions? Just reply to this email.</p>
 </div>
         </field>

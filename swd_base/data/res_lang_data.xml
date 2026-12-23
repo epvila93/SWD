@@ -15,4 +15,6 @@
         <field name="week_start">7</field>
         <field name="active" eval="True"/>
     </record>
+    <!-- Inglés para todo contacto nuevo, aunque la oficina trabaje en español: el cliente cambia si quiere -->
+    <function model="ir.default" name="set" eval="('res.partner', 'lang', 'en_US')"/>
 </odoo>

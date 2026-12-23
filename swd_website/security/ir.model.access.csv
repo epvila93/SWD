@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_swd_web_request_sales,swd.web.request sales,model_swd_web_request,swd_base.group_swd_sales,1,1,0,0
+access_swd_web_request_manager,swd.web.request manager,model_swd_web_request,swd_base.group_swd_manager,1,1,1,1

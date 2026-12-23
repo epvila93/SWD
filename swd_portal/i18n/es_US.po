@@ -622,6 +622,11 @@ msgid "Client allows showing it"
 msgstr "El cliente permite mostrarla"
 
 #. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "Client portal"
+msgstr "Portal del cliente"
+
+#. module: swd_portal
 #: model:ir.model.fields,field_description:swd_portal.field_project_project__x_review_text
 #: model_terms:ir.ui.view,arch_db:swd_portal.swd_project_view_form_gallery
 msgid "Client review"
@@ -1287,8 +1292,6 @@ msgid "Only the client can write or change a review, from the portal."
 msgstr "Solo el cliente puede escribir o cambiar una reseña, desde el portal."
 
 #. module: swd_portal
-#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
-#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
 #: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
 msgid "Open"
 msgstr "Abierto"
@@ -2013,6 +2016,12 @@ msgid "Value"
 msgstr "Valor"
 
 #. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "View"
+msgstr "Ver"
+
+#. module: swd_portal
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
 msgid "Warranty"
 msgstr "Garantía"
@@ -2266,13 +2275,3 @@ msgstr "· válido hasta"
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_gallery
 msgid "← Back to the estimate"
 msgstr "← Volver al estimado"
-
-#. module: swd_portal
-#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects:0
-msgid "View"
-msgstr "Ver"
-
-#. module: swd_portal
-#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout:0
-msgid "Client portal"
-msgstr "Portal del cliente"

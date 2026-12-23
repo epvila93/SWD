@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_home" name="Home">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'homepage'"/>
+            <t t-set="additional_title">Impact Windows and Doors in West Palm Beach and South Florida</t>
+            <t t-set="meta_description">Impact window and hurricane-resistant door installation in Royal Palm Beach, West Palm Beach and South Florida. Ask for your free estimate.</t>
+            <div id="wrap" class="oe_structure swd-site">
+                <section class="swd-hero" data-name="Hero">
+                    <img class="swd-hero-bg" src="/swd_website/static/src/img/waterfront.webp" alt="Patio doors with impact glass facing the water" fetchpriority="high"/>
+                    <div class="container">
+                        <p class="swd-lead">Trusted impact solutions</p>
+                        <h1>Protect your home with quality windows and doors</h1>
+                        <p>Impact windows and hurricane-resistant doors, installed in West Palm Beach and South Florida.</p>
+                        <div class="swd-actions">
+                            <a class="btn btn-primary btn-lg" href="/contact#request">Get started</a>
+                            <a class="btn btn-outline-light btn-lg" href="/gallery-projects">See our work</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="swd-bar" data-name="Key facts">
+                    <div class="container"><ul>
+                        <li><i class="fa fa-phone" aria-hidden="true"/><div><span>Get a free quote today</span><b><t t-call="swd_website.phone_link"/></b></div></li>
+                        <li><i class="fa fa-calendar-check-o" aria-hidden="true"/><div><span>Years of experience</span><b>5+ years</b></div></li>
+                        <li><i class="fa fa-map-marker" aria-hidden="true"/><div><span>Where we work</span><b>West Palm Beach and South Florida</b></div></li>
+                    </ul></div>
+                </section>
+
+                <section class="swd-sec" data-name="About">
+                    <div class="container"><div class="row align-items-center g-5">
+                        <div class="col-lg-5"><img class="swd-arch" src="/swd_website/static/src/img/arch_door.webp" alt="Arched double entry door with impact glass" loading="lazy"/></div>
+                        <div class="col-lg-7">
+                            <h2>Experience and excellence in impact window and door installation</h2>
+                            <p>SF Window and Door Supply Corp has established itself as the leading provider of impact windows and doors in West Palm Beach and South Florida. Our expert team ensures every installation meets the highest standards of quality and durability.</p>
+                            <a class="btn btn-outline-primary" href="/about-us">About the company</a>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="swd-sec o_cc o_cc2" data-name="Services">
+                    <div class="container">
+                        <h2>High-quality solutions for hurricane protection</h2>
+                        <div class="row g-4 mt-2">
+                            <div class="col-md-6 col-lg-4"><a class="swd-service" href="/services#windows">
+                                <img src="/swd_website/static/src/img/hero.webp" alt="Two-story impact window" loading="lazy"/>
+                                <div><h3>Impact window installation</h3><ul><li>Custom impact window designs</li><li>Professional customization options</li><li>Post-installation maintenance plans</li></ul></div></a></div>
+                            <div class="col-md-6 col-lg-4"><a class="swd-service" href="/services#doors">
+                                <img src="/swd_website/static/src/img/glass_wall.webp" alt="Folding glass doors facing the garden" loading="lazy"/>
+                                <div><h3>Hurricane-resistant doors</h3><ul><li>Stylish entry doors</li><li>Sliding glass patio doors</li><li>Secure French doors</li></ul></div></a></div>
+                            <div class="col-md-6 col-lg-4"><a class="swd-service" href="/services#repair">
+                                <img src="/swd_website/static/src/img/modern_entry.webp" alt="Black entry door on a white house" loading="lazy"/>
+                                <div><h3>Comprehensive door repair</h3><ul><li>Emergency door repairs</li><li>Weatherstripping replacement</li><li>Hardware upgrades</li></ul></div></a></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="swd-sec" data-name="How it works">
+                    <div class="container">
+                        <h2>How your project works</h2>
+                        <ol class="swd-steps">
+                            <li><h3>Tell us about your home</h3><p>Send the form or call. You say which windows or doors you want to change.</p></li>
+                            <li><h3>Get a written estimate</h3><p>We measure each opening and email you a clear price. You can approve it online.</p></li>
+                            <li><h3>We handle the order</h3><p>Once you sign, we order your products and prepare the permit when your city asks for one.</p></li>
+                            <li><h3>Installation</h3><p>We install, clean up and review every opening with you before closing the job.</p></li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="swd-band" data-name="Start your project">
+                    <div class="container"><div class="row align-items-center g-5">
+                        <div class="col-lg-7">
+                            <h2>Follow your project online</h2>
+                            <p>Every client has a private page in English or Spanish. Contracts, change orders, payments, photos and progress are in one place, and you can sign from your phone.</p>
+                            <div class="swd-actions"><a class="btn btn-primary btn-lg" href="/contact#request">Start your project today</a>
+                                <a class="btn btn-outline-light btn-lg" href="/my">Open my portal</a></div>
+                        </div>
+                        <div class="col-lg-5"><img class="swd-arch" src="/swd_website/static/src/img/stone_arch.webp" alt="Arched impact doors on a stone facade" loading="lazy"/></div>
+                    </div></div>
+                </section>
+
+                <section class="swd-sec" data-name="Why choose us">
+                    <div class="container">
+                        <h2>Unmatched quality and service in impact protection solutions</h2>
+                        <div class="row g-4 g-lg-5 mt-2 swd-why">
+                            <div class="col-md-4"><i class="fa fa-certificate" aria-hidden="true"/><h3>Certified products</h3><p>We offer only the highest certified products that guarantee protection and quality for your home against hurricanes and severe weather.</p></div>
+                            <div class="col-md-4"><i class="fa fa-wrench" aria-hidden="true"/><h3>Expert installation</h3><p>Our skilled team delivers professional installation services, ensuring efficiency and perfection for every project we undertake.</p></div>
+                            <div class="col-md-4"><i class="fa fa-credit-card" aria-hidden="true"/><h3>Flexible financing</h3><p>We provide flexible financing options to make it convenient for you to invest in the safety and security of your home.</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <t t-call="swd_website.block_reviews"/>
+
+                <section class="swd-sec o_cc o_cc2" data-name="Questions">
+                    <div class="container"><div class="row g-5">
+                        <div class="col-lg-4"><h2>Common questions</h2><p>Do you have another one? Call us at <t t-call="swd_website.phone_link"/>.</p></div>
+                        <div class="col-lg-8 swd-faq">
+                            <details open="open"><summary>What is an impact window?</summary><p>It has laminated glass in a reinforced frame. If debris hits it, the glass can crack, but the inner layer holds it together so wind and rain stay outside.</p></details>
+                            <details><summary>Do I still need shutters?</summary><p>Impact-rated products are designed to protect the opening without shutters. The rating you need depends on your address, so we check it for each opening.</p></details>
+                            <details><summary>Do I need a permit?</summary><p>Most cities and counties in Florida ask for a permit and a final inspection to replace windows or exterior doors. We tell you what yours requires before the work starts.</p></details>
+                            <details><summary>How long does it take?</summary><p>It depends on the manufacturer, the permit and the number of openings. Your estimate and your project page show where things stand.</p></details>
+                        </div>
+                    </div></div>
+                </section>
+
+                <t t-call="swd_website.block_cta"/>
+            </div>
+        </t>
+    </template>
+</odoo>

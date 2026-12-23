@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_services" name="Services">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Impact Window and Door Services</t>
+            <t t-set="meta_description">Impact window installation, hurricane-resistant doors, door repair and financing options in West Palm Beach and South Florida.</t>
+            <div id="wrap" class="oe_structure swd-site">
+                <section class="swd-head" data-name="Title">
+                    <img class="swd-hero-bg" src="/swd_website/static/src/img/stone_arch.webp" alt=""/>
+                    <div class="container"><h1>Expert window and door solutions</h1></div>
+                </section>
+                <section class="swd-sec" id="windows" data-name="Impact windows">
+                    <div class="container"><div class="row align-items-center g-5">
+                        <div class="col-lg-5"><img class="swd-arch" src="/swd_website/static/src/img/hero.webp" alt="Two-story impact window" loading="lazy"/></div>
+                        <div class="col-lg-7"><h2>Impact window installation</h2>
+                            <p>Our impact window installation service provides residential and commercial properties with superior protection against hurricanes and severe weather. Enjoy peace of mind with our high-quality, certified windows, expertly installed for your safety.</p>
+                            <ul class="swd-ticks"><li>Custom impact window designs</li><li>Professional customization options</li><li>Post-installation maintenance plans</li></ul>
+                            <a class="btn btn-primary" href="/contact?service=windows#request">Ask for windows</a></div>
+                    </div></div>
+                </section>
+                <section class="swd-sec o_cc o_cc2" id="doors" data-name="Doors">
+                    <div class="container"><div class="row align-items-center g-5">
+                        <div class="col-lg-5 order-lg-2"><img class="swd-arch" src="/swd_website/static/src/img/arch_door.webp" alt="Arched double entry door" loading="lazy"/></div>
+                        <div class="col-lg-7"><h2>Hurricane-resistant doors</h2>
+                            <p>We specialize in installing hurricane-resistant doors that secure your home while enhancing its beauty. Our doors offer excellent durability and style, designed to withstand strong winds and flying debris.</p>
+                            <ul class="swd-ticks"><li>Stylish entry doors</li><li>Sliding glass patio doors</li><li>Secure French doors</li></ul>
+                            <a class="btn btn-primary" href="/contact?service=doors#request">Ask for doors</a></div>
+                    </div></div>
+                </section>
+                <section class="swd-sec" id="repair" data-name="Door repair">
+                    <div class="container"><div class="row align-items-center g-5">
+                        <div class="col-lg-5"><img class="swd-arch" src="/swd_website/static/src/img/french_doors.webp" alt="White French doors to the patio" loading="lazy"/></div>
+                        <div class="col-lg-7"><h2>Comprehensive door repair</h2>
+                            <p>Our comprehensive door repair service addresses issues like dents, rust, and water damage. We ensure high-quality repairs that restore the functionality and aesthetics of your existing doors.</p>
+                            <ul class="swd-ticks"><li>Emergency door repairs</li><li>Weatherstripping replacement</li><li>Hardware upgrades</li></ul>
+                            <a class="btn btn-primary" href="/contact?service=repair#request">Ask for a repair</a></div>
+                    </div></div>
+                </section>
+                <section class="swd-sec o_cc o_cc2" id="financing" data-name="Financing">
+                    <div class="container"><div class="row g-5">
+                        <div class="col-lg-7"><h2>Financing options</h2>
+                            <p>We offer flexible financing options to make your investment in impact windows and doors more manageable. Choose a plan that fits your budget while securing your home against severe weather.</p></div>
+                        <div class="col-lg-5"><ul class="swd-ticks"><li>Affordable monthly payments</li><li>Low-interest financing plans</li><li>Pre-qualification assistance</li></ul></div>
+                    </div></div>
+                </section>
+                <t t-call="swd_website.block_cta"/>
+            </div>
+        </t>
+    </template>
+</odoo>

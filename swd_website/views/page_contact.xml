@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_contact" name="Contact">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Contact and Free Estimate</t>
+            <t t-set="meta_description">Ask for your free estimate for impact windows and doors. Call or send the form.</t>
+            <div id="wrap" class="swd-site">
+                <section class="swd-head" data-name="Title">
+                    <img class="swd-hero-bg" src="/swd_website/static/src/img/arched_window.webp" alt=""/>
+                    <div class="container"><h1>Get in touch</h1></div>
+                </section>
+                <div class="oe_structure" id="oe_structure_swd_contact_top"/>
+                <section class="swd-sec">
+                    <div class="container"><div class="row g-5">
+                        <div class="col-lg-5 swd-reach">
+                            <h2>We’re here to assist you with your needs</h2>
+                            <p>For something urgent, calling is faster.</p>
+                            <t t-call="swd_website.contact_lines"/>
+                            <p>Already a client? <a href="/my">Open your portal</a> to see your project and write to us there.</p>
+                        </div>
+                        <div class="col-lg-7" id="request"><t t-call="swd_website.request_form"/></div>
+                    </div></div>
+                </section>
+                <div class="oe_structure" id="oe_structure_swd_contact_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="request_form">
+        <div t-if="sent" class="swd-form" role="status">
+            <h2>We received your request</h2>
+            <p>We will write or call you with the next step. If you need us sooner, call <t t-call="swd_website.phone_link"/>.</p>
+            <a class="btn btn-primary" href="/gallery-projects">See our work</a>
+        </div>
+        <form t-else="" class="swd-form" method="post" action="/contact/request#request">
+            <h2>Ask for your free estimate</h2>
+            <div t-if="error" class="alert alert-danger" role="alert">
+                <t t-if="error == 'name'">Write your name so we know who to ask for.</t>
+                <t t-elif="error == 'email'">Check the email address. It should look like name@example.com.</t>
+                <t t-else="">We cannot take more requests online right now. Please call us.</t>
+            </div>
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <div class="swd-trap" aria-hidden="true"><label>Leave this empty<input type="text" name="company_site" tabindex="-1" autocomplete="off"/></label></div>
+            <div class="row g-3">
+                <label class="col-md-6"><span>Full name</span><input class="form-control" name="name" required="required" maxlength="120" autocomplete="name" t-att-value="form.get('name')"/></label>
+                <label class="col-md-6"><span>Phone</span><input class="form-control" type="tel" name="phone" maxlength="40" autocomplete="tel" t-att-value="form.get('phone')"/></label>
+                <label class="col-md-6"><span>Email</span><input class="form-control" type="email" name="email" required="required" maxlength="254" autocomplete="email" t-att-value="form.get('email')"/></label>
+                <label class="col-md-6"><span>City or ZIP</span><input class="form-control" name="city" maxlength="80" autocomplete="postal-code" t-att-value="form.get('city')"/></label>
+                <label class="col-12"><span>What do you need?</span>
+                    <select class="form-select" name="service"><option t-foreach="services" t-as="service" t-att-value="service[0]" t-att-selected="service[0] == (form.get('service') or 'both')" t-out="service[1]"/></select></label>
+                <label class="col-12"><span>Tell us about your windows or doors (optional)</span><textarea class="form-control" name="message" rows="4" maxlength="4000" t-out="form.get('message') or ''"/></label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg mt-4">Send request</button>
+            <p class="swd-small">We use these details only to answer your request.</p>
+        </form>
+    </template>
+</odoo>

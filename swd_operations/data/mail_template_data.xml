@@ -13,7 +13,7 @@
     <p>We answered the note you left about <b><t t-out="object.x_subject">your project</t></b>:</p>
     <p style="white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;" t-out="object.x_reply">Our reply</p>
     <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/"
-          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
 </div>
         </field>
     </record>

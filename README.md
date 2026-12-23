@@ -12,6 +12,7 @@ y portal privado del cliente (inglés / español EE. UU.).
 | `swd_operations` | Aperturas, compras, costos, labor, rentabilidad, permisos, inspecciones |
 | `swd_portal` | Portal del cliente |
 | `swd_dashboard` | Consola de oficina |
+| `swd_website` | Sitio web público y solicitudes de estimado |
 | `swd_demo` | Datos de prueba ficticios (no instalar en producción) |
 
 Arranque local: `python odoo-bin -c configs/swd.conf` → http://localhost:8075
@@ -20,7 +21,7 @@ Si el equipo no tiene impresoras configuradas y el arranque se queda esperando a
 
 ## Antes de usarlo con clientes reales
 - Configurar el servidor de correo saliente: sin él, los estimados, contratos y avisos no salen.
-- Cargar el logo y los datos de la empresa.
+- Revisar los datos de la empresa y agregar la calle y las licencias si se quieren mostrar.
 - Sustituir los textos de las plantillas de contrato por los que revise su abogado.
 - No instalar `swd_demo`: crea usuarios con contraseñas de prueba.
 

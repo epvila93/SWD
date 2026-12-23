@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Window-pane mark: four panes, one dark. Accent comes from company settings. -->
+    <!-- Emblema de la empresa: blanco, siempre sobre fondo oscuro -->
     <template id="swd_mark">
-        <svg class="swd-mark" width="30" height="30" viewBox="0 0 60 60" aria-hidden="true">
-            <rect x="4" y="4" width="25" height="25" t-att-fill="accent or '#0E6F63'"/>
-            <rect x="31" y="4" width="25" height="25" t-att-fill="accent or '#0E6F63'"/>
-            <rect x="4" y="31" width="25" height="25" t-att-fill="accent or '#0E6F63'"/>
-            <rect x="31" y="31" width="25" height="25" class="swd-mark-dark"/>
-            <rect x="2" y="2" width="56" height="56" fill="none" stroke="#3C4E57" stroke-width="3"/>
-        </svg>
+        <img class="swd-mark" src="/swd_base/static/src/img/emblem_white.png" alt="" width="40" height="40"/>
     </template>
 
     <!-- Iconos de una sola familia: trazo de 1.5 sobre 16 px. Sustituyen a letras usadas como iconos. -->
@@ -152,7 +146,7 @@
     <template id="fonts">
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;display=swap"/>
     </template>
 
     <template id="swd_layout" name="SWD Client Portal Layout">
@@ -160,7 +154,7 @@
             <t t-set="no_header" t-value="True"/>
             <t t-set="no_footer" t-value="True"/>
             <t t-set="title" t-value="(company.x_swd_short_name or company.name) + ' — Client Portal'"/>
-            <t t-set="accent" t-value="company.x_swd_accent_color or '#0E6F63'"/>
+            <t t-set="accent" t-value="company.x_swd_accent_color or '#006FE6'"/>
             <t t-call="swd_portal.fonts"/>
             <!-- Mismo modo de color que el usuario eligió en Odoo; sin elección, el del dispositivo -->
             <t t-set="swd_scheme" t-value="request.httprequest.cookies.get('color_scheme') if request else False"/>

@@ -56,7 +56,7 @@ class SwdEstimatePortal(CustomerPortal):
         works = request.env["swd.gallery.work"]
         return works._swd_published(order.company_id).with_context(lang=order.env.lang) if order.x_show_gallery else works
 
-    @http.route("/my/estimate/<int:order_id>", type="http", auth="public")
+    @http.route("/my/estimate/<int:order_id>", type="http", auth="public", website=True, sitemap=False)
     def swd_estimate(self, order_id, access_token=None, message=None, **kw):
         closed = self._swd_closed_estimate(order_id, access_token)
         if closed:
@@ -71,7 +71,7 @@ class SwdEstimatePortal(CustomerPortal):
             "can_answer": order._swd_client_can_answer(), "works": self._swd_works(order),
         })
 
-    @http.route("/my/estimate/<int:order_id>/gallery", type="http", auth="public")
+    @http.route("/my/estimate/<int:order_id>/gallery", type="http", auth="public", website=True, sitemap=False)
     def swd_estimate_gallery(self, order_id, access_token=None, **kw):
         order = self._swd_estimate(order_id, access_token)
         works = self._swd_works(order)
@@ -101,7 +101,7 @@ class SwdEstimatePortal(CustomerPortal):
             model=order, report_type="pdf", report_ref="swd_contract.action_report_swd_estimate", download=True,
         )
 
-    @http.route("/my/estimate/<int:order_id>/approve", type="http", auth="public", methods=["POST"])
+    @http.route("/my/estimate/<int:order_id>/approve", type="http", auth="public", website=True, sitemap=False, methods=["POST"])
     def swd_estimate_approve(self, order_id, access_token=None, **kw):
         order = self._swd_estimate(order_id, access_token)
         name = (kw.get("name") or "").strip()[:NAME_MAX_LENGTH]
@@ -126,7 +126,7 @@ class SwdEstimatePortal(CustomerPortal):
         except (TypeError, ValueError):
             return False
 
-    @http.route("/my/estimate/<int:order_id>/question", type="http", auth="public", methods=["POST"])
+    @http.route("/my/estimate/<int:order_id>/question", type="http", auth="public", website=True, sitemap=False, methods=["POST"])
     def swd_estimate_question(self, order_id, access_token=None, **kw):
         order = self._swd_estimate(order_id, access_token)
         comment = (kw.get("comment") or "").strip()[:COMMENT_MAX_LENGTH]

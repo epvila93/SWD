@@ -3,27 +3,27 @@
 // applied when the device prefers a dark color scheme).
 
 .swd-portal {
-    --swd-ink: #101619;
-    --swd-slate: #28353C;
-    --swd-rail: #1B252A;
-    --swd-rail-hover: #26333A;
-    --swd-rail-text: #C9D6DA;
-    --swd-rail-muted: #7E939A;
-    --swd-rail-line: #2E3B42;
-    --swd-mullion: #3C4E57;
-    --swd-glass: #EEF3F4;
-    --swd-glass-2: #E2EAEC;
+    --swd-ink: #0D101C;
+    --swd-slate: #212943;
+    --swd-rail: #161C2F;
+    --swd-rail-hover: #1F2741;
+    --swd-rail-text: #C3CAE0;
+    --swd-rail-muted: #737FA5;
+    --swd-rail-line: #272F49;
+    --swd-mullion: #3A4268;
+    --swd-glass: #EDEFF5;
+    --swd-glass-2: #E0E3EE;
     --swd-paper: #FFFFFF;
-    --swd-paper-alt: #F7FAFA;
-    --swd-edge-dark: #0A5B51;
-    --swd-edge-soft: #DCEDE9;
+    --swd-paper-alt: #F6F7FB;
+    --swd-edge-dark: #001865;
+    --swd-edge-soft: #D6DDF3;
     --swd-amber: #B5761C;
     --swd-amber-dark: #8A5810;
     --swd-amber-soft: #FAF0DE;
     --swd-red: #A63A2B;
     --swd-red-soft: #F8E4E1;
-    --swd-muted: #65787F;
-    --swd-line: #D3DDE0;
+    --swd-muted: #59658B;
+    --swd-line: #CED4E5;
     --swd-mullion-shade: rgba(16, 22, 25, 0.26);
     --swd-veil: rgba(16, 22, 25, 0.55);
     --swd-on-accent: #FFFFFF;
@@ -32,8 +32,8 @@
     --swd-radius: 3px;
     --swd-transition: 0.15s ease;
     --swd-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-    --swd-body: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
-    --swd-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    --swd-body: 'Albert Sans', -apple-system, 'Segoe UI', sans-serif;
+    --swd-mono: 'Albert Sans', -apple-system, 'Segoe UI', sans-serif;
 
     display: grid;
     grid-template-columns: 238px 1fr;
@@ -62,21 +62,21 @@
 // Modo oscuro: la preferencia guardada en Odoo (cookie color_scheme → clase
 // swd-theme-dark / swd-theme-light) manda; sin preferencia, sigue al dispositivo.
 @mixin swd-legacy-dark {
-        --swd-ink: #E6EEF0;
-        --swd-slate: #C9D6DA;
-        --swd-rail: #0F171B;
-        --swd-rail-hover: #1C282E;
-        --swd-mullion: #6E848B;
-        --swd-glass: #141D21;
+        --swd-ink: #E4E7F2;
+        --swd-slate: #C3CAE0;
+        --swd-rail: #0B101F;
+        --swd-rail-hover: #161D34;
+        --swd-mullion: #616E98;
+        --swd-glass: #0F1526;
         --swd-glass-2: #22313A;
-        --swd-paper: #1B252A;
-        --swd-paper-alt: #202C32;
-        --swd-edge-soft: #123A35;
+        --swd-paper: #161C2F;
+        --swd-paper-alt: #1A2138;
+        --swd-edge-soft: #041448;
         --swd-amber-soft: #3A2D14;
         --swd-amber-dark: #E2B565;
         --swd-red-soft: #3D1F1A;
-        --swd-muted: #93A7AD;
-        --swd-line: #2E3B42;
+        --swd-muted: #8A94B6;
+        --swd-line: #272F49;
         --swd-mullion-shade: rgba(255, 255, 255, 0.2);
         --swd-edge-text: #{unquote("color-mix(in srgb, var(--edge) 45%, #FFFFFF)")};
 }

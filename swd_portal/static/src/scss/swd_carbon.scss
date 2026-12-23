@@ -112,7 +112,7 @@
     --cds-space-4: 16px;
     --cds-space-5: 24px;
     --cds-space-6: 32px;
-    --cds-font: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+    --cds-font: 'Albert Sans', -apple-system, 'Segoe UI', sans-serif;
     --cds-text-sm: 12px;     // etiquetas y ayudas
     --cds-text-md: 14px;     // cuerpo
     --cds-text-lg: 16px;     // títulos de tarjeta
@@ -564,7 +564,7 @@
               font-family: var(--cds-font); font-size: 10px; font-weight: var(--cds-weight-bold); } }
     // Contacto
     .swd-contact-head { gap: var(--cds-space-4); margin-bottom: var(--cds-space-4); }
-    .swd-mark-box { background: var(--cds-background); border-radius: 0; padding: var(--cds-space-3); }
+    .swd-mark-box { background: #031246; border-radius: 0; padding: var(--cds-space-3); }
     .swd-btn-block { width: 100%; margin-top: var(--cds-space-2); justify-content: space-between; }
     // Pagos: aplicación por acuerdo
     .swd-alloc { gap: var(--cds-space-2); font-size: var(--cds-text-sm); padding: var(--cds-space-1) 0;

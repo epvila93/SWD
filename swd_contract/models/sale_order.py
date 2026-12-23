@@ -119,7 +119,7 @@ class SaleOrder(models.Model):
                 self.env["sale.order.line"].create(vals)
 
     def _swd_fee_line_name(self):
-        lang = self.partner_id.lang or self.env.lang
+        lang = self.partner_id.lang or "en_US"
         return self.with_context(lang=lang).env._("Contractor overhead and profit (%s%%)", f"{self.x_fee_percent:g}")
 
     def _swd_schedule_follow_up(self):

@@ -17,7 +17,7 @@
             <t t-set="title" t-value="'%s — %s' % (page_title, company.name)"/>
             <t t-call="swd_portal.fonts"/>
             <t t-set="swd_scheme" t-value="request.httprequest.cookies.get('color_scheme')"/>
-            <div t-attf-class="swd-portal swd-solo #{'swd-theme-dark' if swd_scheme == 'dark' else 'swd-theme-light' if swd_scheme == 'light' else ''}" t-attf-style="--edge: #{company.x_swd_accent_color or '#0E6F63'}">
+            <div t-attf-class="swd-portal swd-solo #{'swd-theme-dark' if swd_scheme == 'dark' else 'swd-theme-light' if swd_scheme == 'light' else ''}" t-attf-style="--edge: #{company.x_swd_accent_color or '#006FE6'}">
                 <div class="swd-main">
                     <header class="swd-top">
                         <t t-call="swd_portal.swd_mark"/>

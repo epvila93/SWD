@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_web_request_view_list" model="ir.ui.view">
+        <field name="name">swd.web.request.list</field>
+        <field name="model">swd.web.request</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-bf="x_state == 'new'" decoration-muted="x_state == 'discarded'">
+                <field name="create_date" string="Received on"/>
+                <field name="x_name"/>
+                <field name="x_phone" widget="phone"/>
+                <field name="x_email" widget="email"/>
+                <field name="x_city"/>
+                <field name="x_service"/>
+                <field name="x_state" widget="badge" width="140px" decoration-warning="x_state == 'new'" decoration-success="x_state == 'converted'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="swd_web_request_view_form" model="ir.ui.view">
+        <field name="name">swd.web.request.form</field>
+        <field name="model">swd.web.request</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_start_estimate" type="object" string="Start estimate" class="btn-primary" invisible="x_state in ('converted', 'discarded')"/>
+                    <button name="action_contacted" type="object" string="Mark as contacted" invisible="x_state != 'new'"/>
+                    <button name="action_discard" type="object" string="Discard" invisible="x_state in ('converted', 'discarded')"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="new,contacted,converted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="x_name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="x_phone" widget="phone"/>
+                            <field name="x_email" widget="email"/>
+                            <field name="x_city"/>
+                        </group>
+                        <group>
+                            <field name="x_service"/>
+                            <field name="create_date" string="Received on" readonly="1"/>
+                            <field name="x_partner_id" invisible="not x_partner_id"/>
+                        </group>
+                    </group>
+                    <separator string="What they wrote"/>
+                    <field name="x_message" nolabel="1" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_web_request_view_search" model="ir.ui.view">
+        <field name="name">swd.web.request.search</field>
+        <field name="model">swd.web.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name" filter_domain="['|', '|', ('x_name', 'ilike', self), ('x_email', 'ilike', self), ('x_phone', 'ilike', self)]"/>
+                <filter name="filter_new" string="To answer" domain="[('x_state', '=', 'new')]"/>
+                <filter name="filter_open" string="In progress" domain="[('x_state', '=', 'contacted')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_web_request" model="ir.actions.act_window">
+        <field name="name">Website requests</field>
+        <field name="res_model">swd.web.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No requests yet</p>
+            <p>When someone fills in the free estimate form on your website, the request arrives here and in the console.</p>
+        </field>
+    </record>
+    <menuitem id="menu_swd_web_request" name="Website requests" parent="swd_base.menu_swd_files" action="action_swd_web_request" sequence="25"
+              groups="swd_base.group_swd_sales"/>
+</odoo>

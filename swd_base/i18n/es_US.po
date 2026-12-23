@@ -615,11 +615,8 @@ msgstr "Si está marcado, los mensajes nuevos requieren su atención."
 
 #. module: swd_base
 #: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__message_has_error
-#: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__message_has_sms_error
 #: model:ir.model.fields,help:swd_base.field_swd_portal_access__message_has_error
-#: model:ir.model.fields,help:swd_base.field_swd_portal_access__message_has_sms_error
 #: model:ir.model.fields,help:swd_base.field_swd_property__message_has_error
-#: model:ir.model.fields,help:swd_base.field_swd_property__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
 
@@ -1012,13 +1009,6 @@ msgstr "Ruta enmascarada"
 #: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_bank_routing
 msgid "Routing number"
 msgstr "Número de ruta"
-
-#. module: swd_base
-#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_has_sms_error
-#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_has_sms_error
-#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_has_sms_error
-msgid "SMS Delivery error"
-msgstr "Error de entrega de SMS"
 
 #. module: swd_base
 #: model:ir.module.category,name:swd_base.module_category_swd

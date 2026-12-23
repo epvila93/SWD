@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_gallery" name="Gallery">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Completed Window and Door Projects</t>
+            <t t-set="meta_description">Photos of impact windows and doors installed by SF Window and Door Supply Corp in South Florida.</t>
+            <div id="wrap" class="swd-site">
+                <section class="swd-head" data-name="Title">
+                    <img class="swd-hero-bg" src="/swd_website/static/src/img/glass_wall.webp" alt=""/>
+                    <div class="container"><h1>Gallery of projects</h1></div>
+                </section>
+                <div class="oe_structure" id="oe_structure_swd_gallery_top"/>
+
+                <!-- Trabajos que la oficina publicó desde Proyectos realizados, con permiso del dueño -->
+                <section t-if="works" class="swd-sec">
+                    <div class="container">
+                        <article t-foreach="works" t-as="work" class="swd-work" t-attf-id="work_#{work.id}">
+                            <h2 t-out="work.x_name"/>
+                            <p class="swd-place"><t t-out="', '.join(filter(None, [work.x_city, work.x_year]))"/></p>
+                            <p t-if="work.x_description" t-out="work.x_description"/>
+                            <div class="swd-photos">
+                                <t t-foreach="work._swd_photos()" t-as="photo"><t t-call="swd_website.block_photo">
+                                    <t t-set="src" t-valuef="/gallery-projects/photo/#{work.id}/#{photo.id}"/><t t-set="alt" t-value="'%s (%s)' % (work.x_name, photo_index + 1)"/></t></t>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section t-attf-class="swd-sec #{'o_cc o_cc2' if works else ''}">
+                    <div class="container">
+                        <h2>Windows and doors we have installed</h2>
+                        <div class="swd-photos">
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/stone_arch.webp"/><t t-set="alt">Arched doors on a stone facade</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/arch_door.webp"/><t t-set="alt">Arched double entry door</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/glass_wall.webp"/><t t-set="alt">Folding glass doors</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/house.webp"/><t t-set="alt">Two-story house with corner windows</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/arched_window.webp"/><t t-set="alt">Arched window with six panes</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/pool_house.webp"/><t t-set="alt">Sliding doors around the pool</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/hero.webp"/><t t-set="alt">Two-story impact window</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/modern_entry.webp"/><t t-set="alt">Black entry door</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/waterfront.webp"/><t t-set="alt">Patio doors with a view of the water</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/arched_trio.webp"/><t t-set="alt">Three arched windows</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/grand_entry.webp"/><t t-set="alt">Entry hall with an arched door</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/patio_slider.webp"/><t t-set="alt">Four-panel sliding door</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/decorative_door.webp"/><t t-set="alt">Entry door with decorative glass</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/single_hung.webp"/><t t-set="alt">Single-hung window</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/entry_double.webp"/><t t-set="alt">Wood-tone double entry door</t></t>
+                            <t t-call="swd_website.block_photo"><t t-set="src" t-valuef="/swd_website/static/src/img/french_doors.webp"/><t t-set="alt">White French doors</t></t>
+                        </div>
+                    </div>
+                </section>
+                <div class="oe_structure" id="oe_structure_swd_gallery_bottom"/>
+                <t t-call="swd_website.block_cta"/>
+                <dialog id="swd_viewer" class="swd-viewer" aria-label="Photo">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""/>
+                    <button type="button" class="is-prev" data-swd-step="-1" aria-label="Previous photo"><i class="fa fa-chevron-left"/></button>
+                    <button type="button" class="is-next" data-swd-step="1" aria-label="Next photo"><i class="fa fa-chevron-right"/></button>
+                    <button type="button" class="is-close" aria-label="Close"><i class="fa fa-times"/></button>
+                </dialog>
+            </div>
+        </t>
+    </template>
+</odoo>

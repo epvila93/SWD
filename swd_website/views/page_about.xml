@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_about" name="About">
+        <t t-call="website.layout">
+            <t t-set="additional_title">About Us</t>
+            <t t-set="meta_description">SF Window and Door Supply Corp: impact windows and doors for South Florida homes, with expert installation and certified quality.</t>
+            <div id="wrap" class="oe_structure swd-site">
+                <section class="swd-head" data-name="Title">
+                    <img class="swd-hero-bg" src="/swd_website/static/src/img/house.webp" alt=""/>
+                    <div class="container"><h1>Protecting your home</h1></div>
+                </section>
+                <section class="swd-sec" data-name="Who we are">
+                    <div class="container"><div class="row align-items-center g-5">
+                        <div class="col-lg-7">
+                            <h2>Who we are</h2>
+                            <p>At SF Window and Door Supply Corp, we provide top-tier impact windows and doors, ensuring your home is safeguarded against hurricanes with expert installation and certified quality.</p>
+                            <p>Founded in South Florida, we started with a commitment to enhance home safety by offering hurricane-resistant solutions tailored to the unique needs of our community.</p>
+                            <a class="btn btn-primary" href="/contact#request">Get started</a>
+                        </div>
+                        <div class="col-lg-5"><img class="swd-arch" src="/swd_website/static/src/img/grand_entry.webp" alt="Entry hall with an arched glass door" loading="lazy"/></div>
+                    </div></div>
+                </section>
+                <section class="swd-sec o_cc o_cc2" data-name="Core values">
+                    <div class="container">
+                        <h2>Values that drive our commitment to you</h2>
+                        <div class="row g-4 g-lg-5 mt-2 swd-why">
+                            <div class="col-md-4"><i class="fa fa-check" aria-hidden="true"/><h3>Quality assurance</h3><p>We prioritize exceptional quality in our products and services, ensuring that your home is well-protected against the toughest conditions.</p></div>
+                            <div class="col-md-4"><i class="fa fa-user-o" aria-hidden="true"/><h3>Customer focus</h3><p>Our clients are at the heart of everything we do, guiding us to provide personalized service and tailored solutions.</p></div>
+                            <div class="col-md-4"><i class="fa fa-handshake-o" aria-hidden="true"/><h3>Integrity</h3><p>We operate with honesty and transparency, building trust with our clients through ethical practices and reliable service.</p></div>
+                        </div>
+                    </div>
+                </section>
+                <t t-call="swd_website.block_reviews"/>
+                <t t-call="swd_website.block_cta"/>
+            </div>
+        </t>
+    </template>
+</odoo>

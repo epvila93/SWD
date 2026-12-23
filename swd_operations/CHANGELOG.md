@@ -1,5 +1,9 @@
 # Changelog — swd_operations
 
+## 19.0.2.5.20261223
+
+- Correos con los colores del sitio web.
+
 ## 19.0.2.3.20261223
 
 - Botón de correo con el color de la empresa.

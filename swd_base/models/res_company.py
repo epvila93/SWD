@@ -11,7 +11,7 @@ class ResCompany(models.Model):
     x_swd_estimate_email = fields.Char(
         string="Estimates email", help="Estimates are sent from this address and replies come back to it.")
     x_swd_estimate_from = fields.Char(compute="_compute_x_swd_estimate_from", string="Estimates sender")
-    x_swd_accent_color = fields.Char(string="Accent color", default="#0E6F63")
+    x_swd_accent_color = fields.Char(string="Accent color", default="#006FE6")
     x_swd_default_markup = fields.Float(string="Default CO markup (%)", default=15.0)
     x_swd_markup_cap = fields.Float(
         string="CO markup cap (%)",

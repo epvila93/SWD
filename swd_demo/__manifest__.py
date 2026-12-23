@@ -1,6 +1,6 @@
 {
     "name": "SWD Test Data",
-    "version": "19.0.2.3.20261223",
+    "version": "19.0.2.5.20261223",
     "summary": "Test scenarios: 19 Sandpiper Curve pilot, 5 Thornfield Drive, Playa Serena condo, 1 Demo Lane showcase, three estimates, users",
     "description": "Loads test data through the ORM so every figure is derived by the real business logic. "
                    "Never install in production.",

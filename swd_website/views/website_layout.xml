@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Botón principal del encabezado: lleva a pedir el estimado -->
+    <template id="header_call_to_action" inherit_id="website.header_call_to_action" name="SWD: Get started">
+        <xpath expr="//a[hasclass('btn')]" position="replace">
+            <span class="d-none d-xl-inline-block me-3"><t t-call="swd_website.phone_link"><t t-set="phone_class" t-valuef="swd-head-phone"/></t></span>
+            <a href="/contact#request" class="oe_unremovable btn btn-primary btn_cta">Get started</a>
+        </xpath>
+    </template>
+
+    <template id="website_footer" inherit_id="website.footer_custom" name="SWD: Footer">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo swd-foot">
+                <section class="s_text_block pt64 pb48" data-snippet="s_text_block" data-name="Footer">
+                    <div class="container">
+                        <div class="row g-4 g-lg-5">
+                            <div class="col-lg-5">
+                                <img class="swd-foot-logo" src="/swd_base/static/src/img/logo_white.png" alt="SF Window and Door Supply Corp" width="280" height="70" loading="lazy"/>
+                                <p>SF Window and Door Supply Corp offers top-quality impact windows and doors for your protection.</p>
+                                <a class="btn btn-primary" href="/contact#request">Get started</a>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <h5>Services</h5>
+                                <ul class="list-unstyled">
+                                    <li><a href="/services#windows">Impact window installation</a></li>
+                                    <li><a href="/services#doors">Hurricane-resistant doors</a></li>
+                                    <li><a href="/services#repair">Comprehensive door repair</a></li>
+                                    <li><a href="/services#financing">Financing options</a></li>
+                                    <li><a href="/gallery-projects">Completed projects</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-lg-4">
+                                <h5>Contact us</h5>
+                                <t t-call="swd_website.contact_lines"/>
+                                <p class="mb-0"><a href="/my">Client portal</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Teléfono, correo y zona salen de la empresa: se cambian una sola vez, en Ajustes -->
+    <template id="contact_lines">
+        <t t-set="swd_co" t-value="website._swd_company()"/>
+        <ul class="list-unstyled">
+            <li t-if="swd_co.phone"><a t-attf-href="tel:#{swd_co.phone}" t-out="swd_co.phone"/></li>
+            <li t-if="swd_co.email"><a class="text-break" t-attf-href="mailto:#{swd_co.email}" t-out="swd_co.email"/></li>
+            <li t-if="swd_co.city"><t t-if="swd_co.street"><t t-out="swd_co.street"/><br/></t><t t-out="swd_co.city"/>, <t t-out="swd_co.state_id.code"/> <t t-out="swd_co.zip"/></li>
+            <li t-if="swd_co.x_swd_licenses">License <t t-out="swd_co.x_swd_licenses"/></li>
+        </ul>
+    </template>
+
+    <!-- Ficha para buscadores y barra de llamada en el teléfono. Solo en el sitio, nunca en el portal. -->
+    <template id="website_layout" inherit_id="website.layout" name="SWD: Search data and call bar">
+        <xpath expr="//head" position="inside">
+            <script t-if="not no_footer" type="application/ld+json" t-out="website._swd_schema()"/>
+        </xpath>
+        <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name me-2 small">Copyright © <t t-out="website._swd_company().name"/></span>
+        </xpath>
+        <xpath expr="//div[@id='wrapwrap']" position="inside">
+            <nav t-if="not no_footer" class="swd-callbar d-lg-none" aria-label="Quick contact">
+                <t t-set="swd_co" t-value="website._swd_company()"/>
+                <a t-if="swd_co.phone" t-attf-href="tel:#{swd_co.phone}"><i class="fa fa-phone" aria-hidden="true"/> Call</a>
+                <a class="is-main" href="/contact#request">Free estimate</a>
+            </nav>
+        </xpath>
+    </template>
+
+    <!-- El pie es de la empresa: sin publicidad de Odoo -->
+    <template id="brand_promotion" inherit_id="web.brand_promotion" name="SWD: No promotion">
+        <xpath expr="//div[hasclass('o_brand_promotion')]" position="replace"/>
+    </template>
+</odoo>

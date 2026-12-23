@@ -1,6 +1,6 @@
 {
     "name": "SWD Contracts & Billing",
-    "version": "19.0.2.4.20261223",
+    "version": "19.0.2.5.20261223",
     "summary": "Contracts, versions, change orders, credits, payment milestones, invoicing and payment allocation",
     "category": "Services/Construction",
     "author": "SF Window and Door Supply Corp.",

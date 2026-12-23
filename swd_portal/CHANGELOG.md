@@ -1,5 +1,11 @@
 # Changelog — swd_portal
 
+## 19.0.2.5.20261223
+
+- Imagen del sitio web: marino, azul, Albert Sans y emblema de la empresa, en claro y oscuro.
+- Páginas preparadas para funcionar con el sitio web: el idioma va en la dirección (`/es/...`) y el botón EN/ES lo cambia y lo recuerda.
+- Al entrar, el cliente que tiene español en su ficha ve su portal en español aunque antes visitara el sitio en inglés.
+
 ## 19.0.2.3.20261223
 
 - Nueva imagen: color de la empresa, menú oscuro con iconos y cabecera con las ventanas del cliente a escala.

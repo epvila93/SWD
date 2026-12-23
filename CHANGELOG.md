@@ -1,5 +1,12 @@
 # Changelog
 
+## 23-12-2026 (v19.0.2.5) — Sitio web y marca de la empresa
+
+- Nuevo módulo `swd_website`: el sitio sfwindowdoors.com dentro de Odoo, con las mismas direcciones, más pasos del proyecto, preguntas frecuentes, botones fijos en el teléfono y datos para buscadores.
+- Quien pide un estimado en la web llega a la consola ("Solicitudes del sitio web por responder"). Un botón crea el cliente e inicia el estimado.
+- Portal, acceso, estimado, correos, documentos y consola usan los colores, la letra y el emblema del sitio, en claro y oscuro.
+- Inglés por defecto en todo; español solo cuando la persona lo elige. Los clientes nuevos se crean en inglés.
+
 ## 23-12-2026 (v19.0.2.4) — Instalación mínima para Odoo.sh
 
 - Funciona con 49 módulos: los SWD, lo que necesitan, la interfaz Enterprise y la verificación en dos pasos.

@@ -45,8 +45,8 @@ class SwdPortal(CustomerPortal):
     # ------------------------------------------------------------------
     @staticmethod
     def _swd_apply_user_lang():
-        """Without the website app the frontend follows a cookie; the portal follows the user's choice."""
-        lang = request.env.user.lang
+        """Con sitio web manda la dirección (/es/...). Sin él, el idioma que eligió el usuario."""
+        lang = request.lang.code if getattr(request, "is_frontend", False) else request.env.user.lang
         if lang and request.env.context.get("lang") != lang:
             request.update_context(lang=lang)
 
@@ -115,7 +115,7 @@ class SwdPortal(CustomerPortal):
             "company": company.sudo(),
             "currency": company.currency_id,
             "partner": request.env.user.partner_id,
-            "lang_code": (request.env.user.lang or "en_US")[:2],
+            "lang_code": (request.env.context.get("lang") or "en_US")[:2],
             "pending_orders": request.env["swd.change.order"],
             "has_units": False,
             "image_data_uri": image_data_uri,
@@ -134,7 +134,7 @@ class SwdPortal(CustomerPortal):
             return request.redirect("/my/swd")
         return super().home(**kw)
 
-    @http.route("/my/swd", type="http", auth="user")
+    @http.route("/my/swd", type="http", auth="user", website=True, sitemap=False)
     def swd_projects(self, **kw):
         accesses = self._swd_accesses()
         if len(accesses) == 1 and not kw.get("all"):
@@ -157,7 +157,7 @@ class SwdPortal(CustomerPortal):
             **{key: sum(f[key] for f in financial) for key in ("invoice_balance", "to_invoice", "overdue", "unapplied")},
         }
 
-    @http.route("/my/swd/<int:project_id>", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>", type="http", auth="user", website=True, sitemap=False)
     def swd_overview(self, project_id, **kw):
         access = self._swd_access(project_id)
         project = access.x_project_id
@@ -195,7 +195,7 @@ class SwdPortal(CustomerPortal):
         pending = project.x_milestone_ids.filtered(lambda m: m.x_is_active and m.x_state not in ("paid",))
         return pending.sorted(lambda m: (m.x_due_date or m.x_planned_date or m.create_date.date(), m.x_sequence))[:1]
 
-    @http.route("/my/swd/<int:project_id>/contracts", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>/contracts", type="http", auth="user", website=True, sitemap=False)
     def swd_contracts(self, project_id, **kw):
         access = self._swd_access(project_id)
         self._swd_check_financial(access)
@@ -203,7 +203,7 @@ class SwdPortal(CustomerPortal):
         contracts = project.x_contract_ids.filtered(lambda c: c.x_state in CONTRACT_VISIBLE and c.x_portal_visible)
         return self._swd_render("swd_portal.page_contracts", access, "contracts", contracts=contracts)
 
-    @http.route("/my/swd/<int:project_id>/contract/<int:contract_id>", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>/contract/<int:contract_id>", type="http", auth="user", website=True, sitemap=False)
     def swd_contract(self, project_id, contract_id, **kw):
         access = self._swd_access(project_id)
         self._swd_check_financial(access)
@@ -216,7 +216,7 @@ class SwdPortal(CustomerPortal):
             message=self._swd_notice(kw),
         )
 
-    @http.route("/my/swd/<int:project_id>/orders", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>/orders", type="http", auth="user", website=True, sitemap=False)
     def swd_orders(self, project_id, **kw):
         access = self._swd_access(project_id)
         self._swd_check_financial(access)
@@ -230,7 +230,7 @@ class SwdPortal(CustomerPortal):
             message=self._swd_notice(kw),
         )
 
-    @http.route("/my/swd/<int:project_id>/payments", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>/payments", type="http", auth="user", website=True, sitemap=False)
     def swd_payments(self, project_id, **kw):
         access = self._swd_access(project_id)
         self._swd_check_financial(access)
@@ -245,7 +245,7 @@ class SwdPortal(CustomerPortal):
             invoices=invoices, payments=payments, open_invoices=self._swd_open_invoices(project),
         )
 
-    @http.route("/my/swd/<int:project_id>/schedule", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>/schedule", type="http", auth="user", website=True, sitemap=False)
     def swd_schedule(self, project_id, **kw):
         access = self._swd_access(project_id)
         units = access.x_project_id.x_opening_ids.filtered("x_portal_visible")
@@ -261,7 +261,7 @@ class SwdPortal(CustomerPortal):
         undrawn = units.filtered(lambda u: not u._swd_drawing())
         return {"qty": sum(by_stage.values()), "by_stage": by_stage, "undrawn": sum(undrawn.mapped("x_quantity"))}
 
-    @http.route("/my/swd/<int:project_id>/progress", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>/progress", type="http", auth="user", website=True, sitemap=False)
     def swd_progress(self, project_id, **kw):
         access = self._swd_access(project_id)
         project = access.x_project_id
@@ -275,7 +275,7 @@ class SwdPortal(CustomerPortal):
             punch=project.x_punch_ids.filtered("x_portal_visible"),
         )
 
-    @http.route("/my/swd/<int:project_id>/documents", type="http", auth="user")
+    @http.route("/my/swd/<int:project_id>/documents", type="http", auth="user", website=True, sitemap=False)
     def swd_documents(self, project_id, **kw):
         access = self._swd_access(project_id)
         project = access.x_project_id
@@ -285,7 +285,7 @@ class SwdPortal(CustomerPortal):
         )
         return self._swd_render("swd_portal.page_documents", access, "documents", docs=docs)
 
-    @http.route("/my/swd/<int:project_id>/contact", type="http", auth="user", methods=["GET", "POST"])
+    @http.route("/my/swd/<int:project_id>/contact", type="http", auth="user", website=True, sitemap=False, methods=["GET", "POST"])
     def swd_contact(self, project_id, **kw):
         access = self._swd_access(project_id)
         text = (kw.get("message") or "").strip()[:CONTACT_MAX_LENGTH]
@@ -297,7 +297,7 @@ class SwdPortal(CustomerPortal):
         return self._swd_render("swd_portal.page_contact", access, "contact", sent=self._swd_notice(kw) == "sent",
                                 email_docs=request.env.user.partner_id.x_swd_email_docs)
 
-    @http.route("/my/swd/<int:project_id>/review", type="http", auth="user", methods=["POST"])
+    @http.route("/my/swd/<int:project_id>/review", type="http", auth="user", website=True, sitemap=False, methods=["POST"])
     def swd_review(self, project_id, rating=None, body=None, public=None, **kw):
         """Reseña al terminar la obra; se enseña a otros solo si el cliente lo marca."""
         access = self._swd_access(project_id)
@@ -314,7 +314,7 @@ class SwdPortal(CustomerPortal):
         request.env["swd.client.note"].sudo()._swd_create_from_client(
             record, kind, request.env.user.partner_id, text, subject)
 
-    @http.route("/my/swd/<int:project_id>/note", type="http", auth="user", methods=["POST"])
+    @http.route("/my/swd/<int:project_id>/note", type="http", auth="user", website=True, sitemap=False, methods=["POST"])
     def swd_note(self, project_id, kind=None, record_id=None, body=None, **kw):
         """Nota del cliente sobre algo que puede ver: si no puede abrirlo, tampoco puede comentarlo."""
         access = self._swd_access(project_id)
@@ -345,7 +345,7 @@ class SwdPortal(CustomerPortal):
             raise NotFound()
         return record
 
-    @http.route("/my/swd/<int:project_id>/email-preference", type="http", auth="user", methods=["POST"])
+    @http.route("/my/swd/<int:project_id>/email-preference", type="http", auth="user", website=True, sitemap=False, methods=["POST"])
     def swd_email_preference(self, project_id, **kw):
         """El cliente decide si recibe documentos y avisos por correo; solo cambia su propio contacto."""
         self._swd_access(project_id)
@@ -397,7 +397,7 @@ class SwdPortal(CustomerPortal):
             return "refused"
         return "signed"
 
-    @http.route("/my/swd/<int:project_id>/co/<int:co_id>/sign", type="http", auth="user", methods=["POST"])
+    @http.route("/my/swd/<int:project_id>/co/<int:co_id>/sign", type="http", auth="user", website=True, sitemap=False, methods=["POST"])
     def swd_sign_change_order(self, project_id, co_id, **kw):
         access = self._swd_access(project_id)
         self._swd_require_signer(access)
@@ -405,7 +405,7 @@ class SwdPortal(CustomerPortal):
         code = self._swd_sign_record(order, kw)
         return request.redirect(f"/my/swd/{project_id}/orders?message={code}")
 
-    @http.route("/my/swd/<int:project_id>/co/<int:co_id>/decline", type="http", auth="user", methods=["POST"])
+    @http.route("/my/swd/<int:project_id>/co/<int:co_id>/decline", type="http", auth="user", website=True, sitemap=False, methods=["POST"])
     def swd_decline_change_order(self, project_id, co_id, **kw):
         access = self._swd_access(project_id)
         self._swd_require_signer(access)
@@ -423,7 +423,7 @@ class SwdPortal(CustomerPortal):
             return request.redirect(f"/my/swd/{project_id}/orders?message=refused")
         return request.redirect(f"/my/swd/{project_id}/orders?message=declined")
 
-    @http.route("/my/swd/<int:project_id>/contract/<int:contract_id>/sign", type="http", auth="user", methods=["POST"])
+    @http.route("/my/swd/<int:project_id>/contract/<int:contract_id>/sign", type="http", auth="user", website=True, sitemap=False, methods=["POST"])
     def swd_sign_contract(self, project_id, contract_id, **kw):
         access = self._swd_access(project_id)
         self._swd_require_signer(access)
@@ -490,6 +490,8 @@ class SwdPortal(CustomerPortal):
         target = langs.filtered(lambda lang: len(code) == 2 and lang.code[:2] == code)[:1]
         if target:
             request.env.user.sudo().lang = target.code
+            # La redirección se escribe en el idioma recién elegido, no en el de la página anterior.
+            request.lang = request.env["res.lang"]._get_data(code=target.code)
         if not redirect.startswith("/my/swd") or "//" in redirect or "\\" in redirect:
             redirect = "/my/swd"
         response = request.redirect(redirect)

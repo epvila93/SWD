@@ -73,7 +73,7 @@ msgid ""
 "    <p>Hello,</p>\n"
 "    <p>We answered the note you left about <b><t t-out=\"object.x_subject\">your project</t></b>:</p>\n"
 "    <p style=\"white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;\" t-out=\"object.x_reply\">Our reply</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;\">Open the project portal</a></p>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Open the project portal</a></p>\n"
 "</div>\n"
 "        "
 msgstr ""
@@ -81,7 +81,7 @@ msgstr ""
 "    <p>Hola:</p>\n"
 "    <p>Respondimos la nota que dejó sobre <b><t t-out=\"object.x_subject\">su proyecto</t></b>:</p>\n"
 "    <p style=\"white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;\" t-out=\"object.x_reply\">Nuestra respuesta</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;\">Abrir el portal del proyecto</a></p>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Abrir el portal del proyecto</a></p>\n"
 "</div>\n"
 "        "
 
@@ -502,7 +502,6 @@ msgstr "Notas de clientes"
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_title
 #: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_title
-#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_title
 msgid "Client title"
 msgstr "Título para el cliente"
 
@@ -551,7 +550,6 @@ msgstr "Moneda de la obra"
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_doc_type
 #: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_doc_type
-#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_doc_type
 msgid "Construction document type"
 msgstr "Tipo de documento de obra"
 
@@ -816,7 +814,6 @@ msgstr "N.º de documento / recibo"
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_doc_date
 #: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_doc_date
-#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_doc_date
 msgid "Document date"
 msgstr "Fecha del documento"
 
@@ -1123,17 +1120,11 @@ msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
 
 #. module: swd_operations
 #: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__message_has_error
-#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__message_has_sms_error
 #: model:ir.model.fields,help:swd_operations.field_swd_labor_line__message_has_error
-#: model:ir.model.fields,help:swd_operations.field_swd_labor_line__message_has_sms_error
 #: model:ir.model.fields,help:swd_operations.field_swd_opening__message_has_error
-#: model:ir.model.fields,help:swd_operations.field_swd_opening__message_has_sms_error
 #: model:ir.model.fields,help:swd_operations.field_swd_permit__message_has_error
-#: model:ir.model.fields,help:swd_operations.field_swd_permit__message_has_sms_error
 #: model:ir.model.fields,help:swd_operations.field_swd_punch_item__message_has_error
-#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__message_has_sms_error
 #: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__message_has_error
-#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
 
@@ -1916,7 +1907,6 @@ msgstr "Foto de avance"
 #: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_project_id
 #: model:ir.model.fields,field_description:swd_operations.field_purchase_order__x_project_id
 #: model:ir.model.fields,field_description:swd_operations.field_purchase_order_line__x_project_id
-#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_project_id
 #: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_project_id
 #: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_project_id
 #: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_project_id
@@ -2028,7 +2018,6 @@ msgstr "Publicado el"
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_published
 #: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_published
-#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_published
 #: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_published
 msgid "Published to client"
 msgstr "Publicado al cliente"
@@ -2250,16 +2239,6 @@ msgstr "Revisada después del pedido"
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
 msgid "Revision reviewed"
 msgstr "Revisión verificada"
-
-#. module: swd_operations
-#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_has_sms_error
-#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_has_sms_error
-#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_has_sms_error
-#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_has_sms_error
-#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_has_sms_error
-#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_has_sms_error
-msgid "SMS Delivery error"
-msgstr "Error de entrega de SMS"
 
 #. module: swd_operations
 #: model:mail.template,name:swd_operations.mail_template_client_note

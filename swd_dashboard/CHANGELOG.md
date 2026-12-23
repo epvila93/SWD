@@ -1,5 +1,9 @@
 # Changelog — swd_dashboard
 
+## 19.0.2.5.20261223
+
+- Consola con los colores del sitio web.
+
 ## 19.0.2.3.20261223
 
 - Consola con los colores de la empresa.

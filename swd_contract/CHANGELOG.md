@@ -1,5 +1,9 @@
 # Changelog — swd_contract
 
+## 19.0.2.5.20261223
+
+- Correos y estimados con los colores del sitio web. El alta de cliente propone inglés como idioma.
+
 ## 19.0.2.4.20261223
 
 - El rol de compras abre facturas de proveedor sin permiso sobre pagos ni ventas.

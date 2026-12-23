@@ -1,22 +1,22 @@
 // Modo oscuro de la consola y de la barra de avance. Se carga solo en web.assets_web_dark,
 // después de las reglas claras: únicamente cambia variables.
 .o_swd_console {
-    --swd-bg: #0D1514;
-    --swd-layer: #172321;
-    --swd-hover: #1F2E2B;
-    --swd-line: #263633;
+    --swd-bg: #0A0D18;
+    --swd-layer: #131827;
+    --swd-hover: #1A2033;
+    --swd-line: #20273C;
     --swd-text: #F4F4F4;
     --swd-text-2: #C6C6C6;
-    --swd-link: #7FD3C4;
+    --swd-link: #6DB5FF;
     --swd-danger: #FA4D56;
-    --swd-tag: #2F423E;
-    --swd-fill-paid: #7FD3C4;
+    --swd-tag: #283049;
+    --swd-fill-paid: #6DB5FF;
     --swd-danger-bg: #520408;
     --swd-warn-bg: #3D3200;
 }
 .o_swd_pane_row {
-    --swd-pane-fill: #4DB3A2;
-    --swd-pane-amber: #7FB2C6;
-    --swd-pane-glass: #2F423E;
+    --swd-pane-fill: #2952D7;
+    --swd-pane-amber: #6682DF;
+    --swd-pane-glass: #283049;
     --swd-pane-muted: #C6C6C6;
 }

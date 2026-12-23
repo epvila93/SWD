@@ -15,7 +15,7 @@ class SwdClientWizard(models.TransientModel):
     x_email_docs = fields.Boolean(string="Wants documents by email")
     x_lang = fields.Selection(
         selection=lambda self: self.env["res.lang"].get_installed(), string="Portal language", required=True,
-        default=lambda self: self.env.company.partner_id.lang or self.env.lang,
+        default="en_US",
     )
 
     def _swd_create_client(self):

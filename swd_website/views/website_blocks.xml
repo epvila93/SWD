@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="phone_link">
+        <t t-set="swd_phone" t-value="website._swd_company().phone"/>
+        <a t-if="swd_phone" t-att-class="phone_class or None" t-attf-href="tel:#{swd_phone}" t-out="swd_phone"/>
+    </template>
+
+    <!-- Cierre de todas las páginas -->
+    <template id="block_cta">
+        <section class="swd-close o_cc o_cc5" data-name="Free estimate">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <h2>Contact us for your free estimate</h2>
+                        <p class="mb-0">Tell us what you want to replace. We come back to you with the next step.</p>
+                    </div>
+                    <div class="col-lg-5 text-lg-end">
+                        <a class="btn btn-primary btn-lg" href="/contact#request">Get started</a>
+                        <p class="swd-close-call">Free consultation? <t t-call="swd_website.phone_link"/></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Reseñas reales: si ningún cliente ha aceptado mostrar la suya, la sección no existe -->
+    <template id="block_reviews">
+        <t t-set="reviewed" t-value="website._swd_reviews()"/>
+        <section t-if="reviewed" class="swd-sec o_cc o_cc2" data-name="Reviews">
+            <div class="container">
+                <h2>What our clients say</h2>
+                <div class="row g-4 mt-2">
+                    <div t-foreach="reviewed" t-as="work" class="col-md-6 col-lg-4">
+                        <t t-set="review" t-value="work._swd_review()"/>
+                        <blockquote class="swd-quote">
+                            <span class="swd-stars" role="img" t-attf-aria-label="#{review.x_review_rating} / 5"><t t-out="'★' * int(review.x_review_rating)"/></span>
+                            <p t-out="review.x_review_text"/>
+                            <footer><b t-out="(review.x_review_partner_id.name or '').split(' ')[0]"/><t t-if="work.x_city">, <t t-out="work.x_city"/></t></footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="block_photo">
+        <a t-att-href="src" data-swd-photo="1"><img t-att-src="src" t-att-alt="alt" loading="lazy"/></a>
+    </template>
+</odoo>

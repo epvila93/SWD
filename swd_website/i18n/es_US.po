@@ -1,0 +1,1186 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* swd_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:04+0000\n"
+"PO-Revision-Date: 2026-12-20 20:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish (US)\n"
+"Language: es_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_layout
+msgid "<i class=\"fa fa-phone\" aria-hidden=\"true\"/> Call"
+msgstr "<i class=\"fa fa-phone\" aria-hidden=\"true\"/> Llamar"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "<span>City or ZIP</span>"
+msgstr "<span>Ciudad o código postal</span>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "<span>Email</span>"
+msgstr "<span>Correo</span>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "<span>Full name</span>"
+msgstr "<span>Nombre completo</span>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "<span>Get a free quote today</span>"
+msgstr "<span>Pida hoy su cotización gratis</span>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "<span>Phone</span>"
+msgstr "<span>Teléfono</span>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "<span>Tell us about your windows or doors (optional)</span>"
+msgstr "<span>Cuéntenos de sus ventanas o puertas (opcional)</span>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "<span>What do you need?</span>"
+msgstr "<span>¿Qué necesita?</span>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "<span>Where we work</span><b>West Palm Beach and South Florida</b>"
+msgstr ""
+"<span>Dónde trabajamos</span><b>West Palm Beach y el sur de Florida</b>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "<span>Years of experience</span><b>5+ years</b>"
+msgstr "<span>Años de experiencia</span><b>Más de 5 años</b>"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "About Us"
+msgstr "Nosotros"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "About the company"
+msgstr "Conozca la empresa"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Affordable monthly payments"
+msgstr "Pagos mensuales accesibles"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid "Already a client?"
+msgstr "¿Ya es cliente?"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Arched doors on a stone facade"
+msgstr "Puertas en arco sobre fachada de piedra"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Arched double entry door"
+msgstr "Puerta de entrada doble en arco"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Arched double entry door with impact glass"
+msgstr "Puerta de entrada doble en arco con vidrio de impacto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Arched impact doors on a stone facade"
+msgstr "Puertas de impacto en arco sobre fachada de piedra"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Arched window with six panes"
+msgstr "Ventana en arco de seis vidrios"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Ask for a repair"
+msgstr "Pedir una reparación"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Ask for doors"
+msgstr "Pedir puertas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Ask for windows"
+msgstr "Pedir ventanas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "Ask for your free estimate"
+msgstr "Pida su estimado gratis"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid ""
+"Ask for your free estimate for impact windows and doors. Call or send the "
+"form."
+msgstr ""
+"Pida su estimado gratis de ventanas y puertas de impacto. Llame o envíe el "
+"formulario."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid ""
+"At SF Window and Door Supply Corp, we provide top-tier impact windows and "
+"doors, ensuring your home is safeguarded against hurricanes with expert "
+"installation and certified quality."
+msgstr ""
+"En SF Window and Door Supply Corp ofrecemos ventanas y puertas de impacto de"
+" primer nivel, para que su casa esté protegida contra huracanes con "
+"instalación experta y calidad certificada."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Black entry door"
+msgstr "Puerta de entrada negra"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Black entry door on a white house"
+msgstr "Puerta de entrada negra en una casa blanca"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Certified products"
+msgstr "Productos certificados"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "Check the email address. It should look like name@example.com."
+msgstr "Revise el correo. Debe ser parecido a nombre@ejemplo.com."
+
+#. module: swd_website
+#. odoo-python
+#: code:addons/swd_website/models/swd_web_request.py:0
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_city
+msgid "City or ZIP"
+msgstr "Ciudad o código postal"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_partner_id
+msgid "Client"
+msgstr "Cliente"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Client portal"
+msgstr "Portal del cliente"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Common questions"
+msgstr "Preguntas frecuentes"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Completed Window and Door Projects"
+msgstr "Proyectos realizados de ventanas y puertas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Completed projects"
+msgstr "Proyectos realizados"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Comprehensive door repair"
+msgstr "Reparación completa de puertas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid "Contact and Free Estimate"
+msgstr "Contacto y estimado gratis"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Contact us"
+msgstr "Contáctenos"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.block_cta
+msgid "Contact us for your free estimate"
+msgstr "Contáctenos para su estimado gratis"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_state__contacted
+msgid "Contacted"
+msgstr "Contactado"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_layout
+msgid "Copyright ©"
+msgstr "Copyright ©"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Custom impact window designs"
+msgstr "Diseños de ventanas de impacto a la medida"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "Customer focus"
+msgstr "Enfoque en el cliente"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_state__discarded
+msgid "Discarded"
+msgstr "Descartado"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_ir_http__display_name
+#: model:ir.model.fields,field_description:swd_website.field_project_project__display_name
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__display_name
+#: model:ir.model.fields,field_description:swd_website.field_website__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Do I need a permit?"
+msgstr "¿Necesito un permiso?"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Do I still need shutters?"
+msgstr "¿Sigo necesitando persianas contra huracanes?"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Do you have another one? Call us at"
+msgstr "¿Tiene otra? Llámenos al"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_service__repair
+msgid "Door repair"
+msgstr "Reparación de puertas"
+
+#. module: swd_website
+#. odoo-python
+#: code:addons/swd_website/models/swd_web_request.py:0
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_email
+msgid "Email"
+msgstr "Correo"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Emergency door repairs"
+msgstr "Reparaciones de puertas de emergencia"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Entry door with decorative glass"
+msgstr "Puerta de entrada con vidrio decorativo"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Entry hall with an arched door"
+msgstr "Vestíbulo con puerta en arco"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "Entry hall with an arched glass door"
+msgstr "Vestíbulo con puerta de vidrio en arco"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_state__converted
+msgid "Estimate started"
+msgstr "Estimado iniciado"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Every client has a private page in English or Spanish. Contracts, change "
+"orders, payments, photos and progress are in one place, and you can sign "
+"from your phone."
+msgstr ""
+"Cada cliente tiene una página privada en inglés o español. Contratos, "
+"órdenes de cambio, pagos, fotos y avance están en un solo lugar, y puede "
+"firmar desde su teléfono."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Experience and excellence in impact window and door installation"
+msgstr ""
+"Experiencia y excelencia en instalación de ventanas y puertas de impacto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Expert installation"
+msgstr "Instalación experta"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Expert window and door solutions"
+msgstr "Soluciones expertas en ventanas y puertas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Financing options"
+msgstr "Opciones de financiamiento"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Flexible financing"
+msgstr "Financiamiento flexible"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Folding glass doors"
+msgstr "Puertas plegables de vidrio"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Folding glass doors facing the garden"
+msgstr "Puertas plegables de vidrio frente al jardín"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Follow your project online"
+msgstr "Siga su proyecto en línea"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid "For something urgent, calling is faster."
+msgstr "Si es urgente, llamar es más rápido."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid ""
+"Founded in South Florida, we started with a commitment to enhance home "
+"safety by offering hurricane-resistant solutions tailored to the unique "
+"needs of our community."
+msgstr ""
+"Fundada en el sur de Florida, la empresa nació con el compromiso de mejorar "
+"la seguridad de los hogares con soluciones resistentes a huracanes, "
+"adaptadas a las necesidades de nuestra comunidad."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Four-panel sliding door"
+msgstr "Puerta corrediza de cuatro hojas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.block_cta
+msgid "Free consultation?"
+msgstr "¿Consulta gratis?"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_layout
+msgid "Free estimate"
+msgstr "Estimado gratis"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_name
+msgid "Full name"
+msgstr "Nombre completo"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Gallery of projects"
+msgstr "Galería de proyectos"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Get a written estimate"
+msgstr "Reciba un estimado por escrito"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid "Get in touch"
+msgstr "Hablemos"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.block_cta
+#: model_terms:ir.ui.view,arch_db:swd_website.header_call_to_action
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Get started"
+msgstr "Empezar"
+
+#. module: swd_website
+#: model:ir.model,name:swd_website.model_ir_http
+msgid "HTTP Routing"
+msgstr "Enrutamiento HTTP"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Hardware upgrades"
+msgstr "Cambio de herrajes"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "High-quality solutions for hurricane protection"
+msgstr "Soluciones de alta calidad para protegerse de huracanes"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "How long does it take?"
+msgstr "¿Cuánto tarda?"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "How your project works"
+msgstr "Cómo funciona su proyecto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Hurricane-resistant doors"
+msgstr "Puertas resistentes a huracanes"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_ir_http__id
+#: model:ir.model.fields,field_description:swd_website.field_project_project__id
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__id
+#: model:ir.model.fields,field_description:swd_website.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Impact Window and Door Services"
+msgstr "Servicios de ventanas y puertas de impacto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Impact Windows and Doors in West Palm Beach and South Florida"
+msgstr "Ventanas y puertas de impacto en West Palm Beach y el sur de Florida"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_service__doors
+msgid "Impact doors"
+msgstr "Puertas de impacto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Impact window and hurricane-resistant door installation in Royal Palm Beach,"
+" West Palm Beach and South Florida. Ask for your free estimate."
+msgstr ""
+"Instalación de ventanas de impacto y puertas resistentes a huracanes en "
+"Royal Palm Beach, West Palm Beach y el sur de Florida. Pida su estimado "
+"gratis."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Impact window installation"
+msgstr "Instalación de ventanas de impacto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid ""
+"Impact window installation, hurricane-resistant doors, door repair and "
+"financing options in West Palm Beach and South Florida."
+msgstr ""
+"Instalación de ventanas de impacto, puertas resistentes a huracanes, "
+"reparación de puertas y financiamiento en West Palm Beach y el sur de "
+"Florida."
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_service__windows
+msgid "Impact windows"
+msgstr "Ventanas de impacto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Impact windows and hurricane-resistant doors, installed in West Palm Beach "
+"and South Florida."
+msgstr ""
+"Ventanas de impacto y puertas resistentes a huracanes, instaladas en West "
+"Palm Beach y el sur de Florida."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Impact-rated products are designed to protect the opening without shutters. "
+"The rating you need depends on your address, so we check it for each "
+"opening."
+msgstr ""
+"Los productos con certificación de impacto están hechos para proteger la "
+"abertura sin persianas. La certificación que necesita depende de su "
+"dirección, por eso la revisamos en cada abertura."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_search
+msgid "In progress"
+msgstr "En proceso"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Installation"
+msgstr "Instalación"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "Integrity"
+msgstr "Integridad"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"It depends on the manufacturer, the permit and the number of openings. Your "
+"estimate and your project page show where things stand."
+msgstr ""
+"Depende del fabricante, del permiso y de cuántas aberturas sean. Su estimado"
+" y la página de su proyecto muestran cómo va todo."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"It has laminated glass in a reinforced frame. If debris hits it, the glass "
+"can crack, but the inner layer holds it together so wind and rain stay "
+"outside."
+msgstr ""
+"Lleva vidrio laminado en un marco reforzado. Si la golpea un objeto, el "
+"vidrio puede agrietarse, pero la capa interior lo mantiene unido y el viento"
+" y la lluvia se quedan afuera."
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "Leave this empty"
+msgstr "Deje esto vacío"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.contact_lines
+msgid "License"
+msgstr "Licencia"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Low-interest financing plans"
+msgstr "Planes de financiamiento con bajo interés"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_form
+msgid "Mark as contacted"
+msgstr "Marcar como contactado"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Most cities and counties in Florida ask for a permit and a final inspection "
+"to replace windows or exterior doors. We tell you what yours requires before"
+" the work starts."
+msgstr ""
+"La mayoría de las ciudades y condados de Florida piden un permiso y una "
+"inspección final para cambiar ventanas o puertas exteriores. Le decimos qué "
+"exige el suyo antes de empezar."
+
+#. module: swd_website
+#. odoo-python
+#: code:addons/swd_website/models/swd_web_request.py:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Next photo"
+msgstr "Foto siguiente"
+
+#. module: swd_website
+#: model_terms:ir.actions.act_window,help:swd_website.action_swd_web_request
+msgid "No requests yet"
+msgstr "Todavía no hay solicitudes"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Once you sign, we order your products and prepare the permit when your city "
+"asks for one."
+msgstr ""
+"Cuando firma, pedimos sus productos y preparamos el permiso si su ciudad lo "
+"exige."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Open my portal"
+msgstr "Abrir mi portal"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid "Open your portal"
+msgstr "Abra su portal"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid ""
+"Our clients are at the heart of everything we do, guiding us to provide "
+"personalized service and tailored solutions."
+msgstr ""
+"Nuestros clientes están en el centro de todo lo que hacemos y nos guían para"
+" dar un servicio personalizado y soluciones a su medida."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid ""
+"Our comprehensive door repair service addresses issues like dents, rust, and"
+" water damage. We ensure high-quality repairs that restore the functionality"
+" and aesthetics of your existing doors."
+msgstr ""
+"Nuestro servicio de reparación de puertas resuelve golpes, óxido y daños por"
+" agua. Hacemos reparaciones de alta calidad que devuelven el funcionamiento "
+"y la apariencia a sus puertas."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid ""
+"Our impact window installation service provides residential and commercial "
+"properties with superior protection against hurricanes and severe weather. "
+"Enjoy peace of mind with our high-quality, certified windows, expertly "
+"installed for your safety."
+msgstr ""
+"Nuestro servicio de instalación de ventanas de impacto da a casas y "
+"comercios una protección superior contra huracanes y mal tiempo. Viva "
+"tranquilo con ventanas certificadas de alta calidad, instaladas por "
+"expertos."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Our skilled team delivers professional installation services, ensuring "
+"efficiency and perfection for every project we undertake."
+msgstr ""
+"Nuestro equipo realiza instalaciones profesionales, con eficiencia y "
+"perfección en cada proyecto."
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_lang
+msgid "Page language"
+msgstr "Idioma de la página"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Patio doors with a view of the water"
+msgstr "Puertas de patio con vista al agua"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Patio doors with impact glass facing the water"
+msgstr "Puertas de patio con vidrio de impacto frente al agua"
+
+#. module: swd_website
+#. odoo-python
+#: code:addons/swd_website/models/swd_web_request.py:0
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Photo"
+msgstr "Foto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid ""
+"Photos of impact windows and doors installed by SF Window and Door Supply "
+"Corp in South Florida."
+msgstr ""
+"Fotos de ventanas y puertas de impacto instaladas por SF Window and Door "
+"Supply Corp en el sur de Florida."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Post-installation maintenance plans"
+msgstr "Planes de mantenimiento después de instalar"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Pre-qualification assistance"
+msgstr "Ayuda para precalificar"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Previous photo"
+msgstr "Foto anterior"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Professional customization options"
+msgstr "Opciones de personalización profesional"
+
+#. module: swd_website
+#: model:ir.model,name:swd_website.model_project_project
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Protect your home with quality windows and doors"
+msgstr "Proteja su casa con ventanas y puertas de calidad"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "Protecting your home"
+msgstr "Protegemos su casa"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "Quality assurance"
+msgstr "Garantía de calidad"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_layout
+msgid "Quick contact"
+msgstr "Contacto rápido"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_form
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_list
+msgid "Received on"
+msgstr "Recibido el"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "SF Window and Door Supply Corp"
+msgstr "SF Window and Door Supply Corp"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"SF Window and Door Supply Corp has established itself as the leading "
+"provider of impact windows and doors in West Palm Beach and South Florida. "
+"Our expert team ensures every installation meets the highest standards of "
+"quality and durability."
+msgstr ""
+"SF Window and Door Supply Corp se ha consolidado como el proveedor líder de "
+"ventanas y puertas de impacto en West Palm Beach y el sur de Florida. "
+"Nuestro equipo experto se asegura de que cada instalación cumpla los más "
+"altos estándares de calidad y durabilidad."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid ""
+"SF Window and Door Supply Corp offers top-quality impact windows and doors "
+"for your protection."
+msgstr ""
+"SF Window and Door Supply Corp ofrece ventanas y puertas de impacto de la "
+"mejor calidad para su protección."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid ""
+"SF Window and Door Supply Corp: impact windows and doors for South Florida "
+"homes, with expert installation and certified quality."
+msgstr ""
+"SF Window and Door Supply Corp: ventanas y puertas de impacto para casas del"
+" sur de Florida, con instalación experta y calidad certificada."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Secure French doors"
+msgstr "Puertas francesas seguras"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "See our work"
+msgstr "Ver trabajos"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "Send request"
+msgstr "Enviar solicitud"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"Send the form or call. You say which windows or doors you want to change."
+msgstr ""
+"Envíe el formulario o llame. Usted dice qué ventanas o puertas quiere "
+"cambiar."
+
+#. module: swd_website
+#. odoo-python
+#: code:addons/swd_website/models/swd_web_request.py:0
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_service
+msgid "Service"
+msgstr "Servicio"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.website_footer
+msgid "Services"
+msgstr "Servicios"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Single-hung window"
+msgstr "Ventana de guillotina"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Sliding doors around the pool"
+msgstr "Puertas corredizas alrededor de la piscina"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Sliding glass patio doors"
+msgstr "Puertas corredizas de vidrio para patio"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_service__other
+msgid "Something else"
+msgstr "Otra cosa"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_form
+msgid "Start estimate"
+msgstr "Iniciar estimado"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Start your project today"
+msgstr "Empiece su proyecto hoy"
+
+#. module: swd_website
+#: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_state
+msgid "Status"
+msgstr "Estado"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Stylish entry doors"
+msgstr "Puertas de entrada con estilo"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Tell us about your home"
+msgstr "Cuéntenos de su casa"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.block_cta
+msgid ""
+"Tell us what you want to replace. We come back to you with the next step."
+msgstr "Díganos qué quiere cambiar. Le respondemos con el siguiente paso."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Three arched windows"
+msgstr "Tres ventanas en arco"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_state__new
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_search
+msgid "To answer"
+msgstr "Por responder"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Trusted impact solutions"
+msgstr "Soluciones de impacto de confianza"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Two-story house with corner windows"
+msgstr "Casa de dos pisos con ventanas en esquina"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Two-story impact window"
+msgstr "Ventana de impacto de dos pisos"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "Unmatched quality and service in impact protection solutions"
+msgstr "Calidad y servicio sin igual en protección contra impactos"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "Values that drive our commitment to you"
+msgstr "Valores que guían nuestro compromiso con usted"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "We cannot take more requests online right now. Please call us."
+msgstr ""
+"En este momento no podemos recibir más solicitudes en línea. Por favor, "
+"llámenos."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "We handle the order"
+msgstr "Nos encargamos del pedido"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"We install, clean up and review every opening with you before closing the "
+"job."
+msgstr ""
+"Instalamos, limpiamos y revisamos cada abertura con usted antes de cerrar el"
+" trabajo."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"We measure each opening and email you a clear price. You can approve it "
+"online."
+msgstr ""
+"Medimos cada abertura y le enviamos un precio claro por correo. Puede "
+"aprobarlo en línea."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid ""
+"We offer flexible financing options to make your investment in impact "
+"windows and doors more manageable. Choose a plan that fits your budget while"
+" securing your home against severe weather."
+msgstr ""
+"Ofrecemos opciones de financiamiento flexibles para que su inversión en "
+"ventanas y puertas de impacto sea más llevadera. Elija un plan que se ajuste"
+" a su presupuesto mientras protege su casa del mal tiempo."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"We offer only the highest certified products that guarantee protection and "
+"quality for your home against hurricanes and severe weather."
+msgstr ""
+"Ofrecemos solo productos con la más alta certificación, que garantizan "
+"protección y calidad para su casa contra huracanes y mal tiempo."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid ""
+"We operate with honesty and transparency, building trust with our clients "
+"through ethical practices and reliable service."
+msgstr ""
+"Trabajamos con honestidad y transparencia, y ganamos la confianza de "
+"nuestros clientes con prácticas éticas y un servicio confiable."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid ""
+"We prioritize exceptional quality in our products and services, ensuring "
+"that your home is well-protected against the toughest conditions."
+msgstr ""
+"Damos prioridad a la calidad excepcional en productos y servicios, para que "
+"su casa esté bien protegida en las condiciones más duras."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid ""
+"We provide flexible financing options to make it convenient for you to "
+"invest in the safety and security of your home."
+msgstr ""
+"Ofrecemos opciones de financiamiento flexibles para que le resulte cómodo "
+"invertir en la seguridad de su casa."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "We received your request"
+msgstr "Recibimos su solicitud"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid ""
+"We specialize in installing hurricane-resistant doors that secure your home "
+"while enhancing its beauty. Our doors offer excellent durability and style, "
+"designed to withstand strong winds and flying debris."
+msgstr ""
+"Nos especializamos en instalar puertas resistentes a huracanes que protegen "
+"su casa y realzan su belleza. Son duraderas y con estilo, diseñadas para "
+"soportar vientos fuertes y objetos lanzados por el viento."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "We use these details only to answer your request."
+msgstr "Usamos estos datos solo para responder a su solicitud."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid ""
+"We will write or call you with the next step. If you need us sooner, call"
+msgstr ""
+"Le escribiremos o llamaremos con el siguiente paso. Si nos necesita antes, "
+"llame al"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "Weatherstripping replacement"
+msgstr "Cambio de burletes"
+
+#. module: swd_website
+#: model:ir.model,name:swd_website.model_website
+msgid "Website"
+msgstr "Sitio web"
+
+#. module: swd_website
+#: model:ir.model,name:swd_website.model_swd_web_request
+msgid "Website Request"
+msgstr "Solicitud del sitio web"
+
+#. module: swd_website
+#. odoo-python
+#: code:addons/swd_website/models/swd_web_request.py:0
+msgid "Website request: %s"
+msgstr "Solicitud del sitio web: %s"
+
+#. module: swd_website
+#: model:ir.actions.act_window,name:swd_website.action_swd_web_request
+#: model:ir.ui.menu,name:swd_website.menu_swd_web_request
+msgid "Website requests"
+msgstr "Solicitudes del sitio web"
+
+#. module: swd_website
+#. odoo-python
+#: code:addons/swd_website/models/project_project.py:0
+msgid "Website requests to answer"
+msgstr "Solicitudes del sitio web por responder"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid "We’re here to assist you with your needs"
+msgstr "Estamos aquí para ayudarle"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_home
+msgid "What is an impact window?"
+msgstr "¿Qué es una ventana de impacto?"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.block_reviews
+msgid "What our clients say"
+msgstr "Lo que dicen nuestros clientes"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_form
+msgid "What they wrote"
+msgstr "Lo que escribió"
+
+#. module: swd_website
+#: model_terms:ir.actions.act_window,help:swd_website.action_swd_web_request
+msgid ""
+"When someone fills in the free estimate form on your website, the request "
+"arrives here and in the console."
+msgstr ""
+"Cuando alguien llena el formulario de estimado gratis en su sitio web, la "
+"solicitud llega aquí y a la consola."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "White French doors"
+msgstr "Puertas francesas blancas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_services
+msgid "White French doors to the patio"
+msgstr "Puertas francesas blancas hacia el patio"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_about
+msgid "Who we are"
+msgstr "Quiénes somos"
+
+#. module: swd_website
+#: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_service__both
+msgid "Windows and doors"
+msgstr "Ventanas y puertas"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Windows and doors we have installed"
+msgstr "Ventanas y puertas que hemos instalado"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
+msgid "Wood-tone double entry door"
+msgstr "Puerta de entrada doble en tono madera"
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.request_form
+msgid "Write your name so we know who to ask for."
+msgstr "Escriba su nombre para saber por quién preguntar."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.page_contact
+msgid "to see your project and write to us there."
+msgstr "para ver su proyecto y escribirnos desde ahí."
+
+#. module: swd_website
+#: model_terms:ir.ui.view,arch_db:swd_website.block_reviews
+msgid "{{0}} / 5"
+msgstr "{{0}} / 5"

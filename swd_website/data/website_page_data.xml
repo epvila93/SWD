@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Mismas direcciones que el sitio actual: los enlaces y los resultados de Google siguen sirviendo -->
+    <record id="website_page_about" model="website.page">
+        <field name="url">/about-us</field>
+        <field name="view_id" ref="page_about"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+    </record>
+    <record id="website_page_services" model="website.page">
+        <field name="url">/services</field>
+        <field name="view_id" ref="page_services"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+    </record>
+</odoo>

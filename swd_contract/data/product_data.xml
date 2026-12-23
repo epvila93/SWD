@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_uom_lump_sum" model="uom.uom">
+        <field name="name">Lump sum</field>
+    </record>
+    <record id="product_swd_milestone" model="product.product">
+        <field name="name">Contract Milestone</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="supplier_taxes_id" eval="[Command.clear()]"/>
+        <field name="default_code">SWD-MILESTONE</field>
+    </record>
+    <!-- Línea libre de un estimado: se escribe el trabajo y su precio, sin elegir producto. -->
+    <record id="product_swd_work" model="product.product">
+        <field name="name">Work item</field>
+        <field name="type">service</field>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_ids" eval="[Command.set([ref('product_uom_lump_sum'), ref('uom.product_uom_square_foot'), ref('uom.product_uom_foot'), ref('uom.product_uom_day'), ref('uom.product_uom_hour')])]"/>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="supplier_taxes_id" eval="[Command.clear()]"/>
+    </record>
+    <record id="product_swd_fee" model="product.product">
+        <field name="name">Contractor fee</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="taxes_id" eval="[Command.clear()]"/>
+        <field name="supplier_taxes_id" eval="[Command.clear()]"/>
+    </record>
+</odoo>

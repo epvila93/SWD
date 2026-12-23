@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Permits -->
+    <record id="swd_permit_view_list" model="ir.ui.view">
+        <field name="name">swd.permit.list</field>
+        <field name="model">swd.permit</field>
+        <field name="arch" type="xml">
+            <list decoration-success="x_state == 'approved'" decoration-danger="x_state == 'rejected'" decoration-warning="x_state == 'corrections'">
+                <field name="x_project_id" optional="show"/>
+                <field name="x_name"/>
+                <field name="x_kind"/>
+                <field name="x_authority"/>
+                <field name="x_permit_number" optional="show"/>
+                <field name="x_request_date" optional="show"/>
+                <field name="x_deadline" optional="show"/>
+                <field name="x_next_action" optional="show"/>
+                <field name="x_state" widget="badge" width="180px"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_permit_view_form" model="ir.ui.view">
+        <field name="name">swd.permit.form</field>
+        <field name="model">swd.permit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submitted" invisible="x_state not in ('draft', 'corrections')"/>
+                    <button name="action_corrections" type="object" string="Corrections requested" invisible="x_state != 'submitted'"/>
+                    <button name="action_approve" type="object" string="Approved (with evidence)" class="btn-primary" invisible="x_state not in ('submitted', 'corrections')"/>
+                    <button name="action_reject" type="object" string="Rejected" invisible="x_state not in ('submitted', 'corrections')"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="x_name" placeholder="Building permit — Town of Palm Shores"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="x_project_id"/>
+                            <field name="x_contract_id"/>
+                            <field name="x_kind"/>
+                            <field name="x_authority"/>
+                            <field name="x_contact_id"/>
+                            <field name="x_permit_number"/>
+                        </group>
+                        <group>
+                            <field name="x_request_date"/>
+                            <field name="x_deadline"/>
+                            <field name="x_next_action"/>
+                            <field name="x_milestone_id"/>
+                            <field name="x_approved_date"/>
+                            <field name="x_currency_id" invisible="1"/>
+                            <field name="x_fee_paid" groups="swd_base.group_swd_accounting,swd_base.group_swd_manager"/>
+                            <field name="x_portal_visible" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <field name="x_response" placeholder="What the authority answered or asked to correct…"/>
+                    <notebook>
+                        <page string="Approval evidence" name="evidence">
+                            <field name="x_evidence_ids" widget="many2many_binary"/>
+                        </page>
+                        <page string="Affected openings" name="openings">
+                            <field name="x_opening_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_permit" model="ir.actions.act_window">
+        <field name="name">Permits &amp; inspections</field>
+        <field name="res_model">swd.permit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Punch list -->
+    <record id="swd_punch_item_view_list" model="ir.ui.view">
+        <field name="name">swd.punch.item.list</field>
+        <field name="model">swd.punch.item</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-success="x_state == 'accepted'" decoration-muted="x_state == 'done'">
+                <field name="x_project_id" optional="show"/>
+                <field name="x_location"/>
+                <field name="x_description"/>
+                <field name="x_responsible_id" widget="many2one_avatar_user"/>
+                <field name="x_priority" widget="priority"/>
+                <field name="x_deadline"/>
+                <field name="x_blocking_milestone_id" optional="show"/>
+                <field name="x_state" widget="badge" width="180px"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_swd_punch_item" model="ir.actions.act_window">
+        <field name="name">Punch list</field>
+        <field name="res_model">swd.punch.item</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_swd_contract" model="ir.actions.report">
+        <field name="name">Construction contract</field>
+        <field name="model">swd.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">swd_contract.report_swd_contract</field>
+        <field name="report_file">swd_contract.report_swd_contract</field>
+        <field name="print_report_name">'%s - %s' % (object.x_name, object.x_title)</field>
+        <field name="binding_model_id" ref="model_swd_contract"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_swd_contract_document">
+        <t t-call="web.external_layout">
+            <t t-set="company" t-value="doc.x_company_id"/>
+            <t t-set="project" t-value="doc.x_project_id"/>
+            <t t-set="contractor" t-value="doc.x_contractor_id"/>
+            <t t-call="swd_contract.swd_doc_style"/>
+            <div class="page swd-doc">
+                <div class="swd-band">
+                    <h2>Contract Agreement — <t t-out="doc.x_title"/></h2>
+                    <div class="swd-meta">
+                        <t t-out="doc.x_name"/> · <t t-out="project.x_code"/> ·
+                        <t t-out="doc.x_date" t-options="{'widget': 'date'}"/>
+                        <t t-if="doc.x_state in ('signed', 'closed')"> · signed
+                            <t t-out="doc.x_signed_date" t-options="{'widget': 'date'}"/></t>
+                    </div>
+                </div>
+                <div class="swd-sec"><h4>Contract summary</h4>
+                    <t t-call="swd_contract.swd_parties_block"/>
+                    <p t-if="doc.x_duration_text" class="mt-2">Estimated duration: <t t-out="doc.x_duration_text"/></p>
+                </div>
+                <div class="swd-sec"><h4>Contract sum and pricing</h4>
+                    <table class="swd-t">
+                        <thead><tr><th>Work component</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="doc.x_line_ids.filtered('x_included')" t-as="line">
+                                <td><span t-out="line.x_name"/>
+                                    <div class="swd-note" t-if="line.x_reference or line.x_location">
+                                        <t t-out="line.x_location"/> <t t-out="line.x_reference"/></div></td>
+                                <td class="num"><t t-out="'%g' % line.x_quantity"/> <t t-out="line._swd_uom_label()"/></td>
+                                <td class="num" t-out="line.x_subtotal" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
+                            </tr>
+                            <tr t-if="doc.x_fee_amount">
+                                <td colspan="2" t-out="doc._swd_fee_label(doc.x_fee_percent)"/>
+                                <td class="num" t-out="doc.x_fee_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
+                            </tr>
+                        </tbody>
+                        <tfoot><tr><td colspan="2">Contract sum</td>
+                            <td class="num" t-out="doc.x_signed_amount or doc.x_proposed_amount"
+                                t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/></tr></tfoot>
+                    </table>
+                    <t t-set="options" t-value="doc.x_line_ids.filtered(lambda l: l.x_is_optional and not l.x_option_accepted)"/>
+                    <div t-if="options" class="swd-note mt-2">Options not accepted (not included in the contract sum):
+                        <t t-foreach="options" t-as="opt"><t t-out="opt.x_name"/> (<t t-out="opt.x_subtotal" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>); </t>
+                    </div>
+                </div>
+                <div class="swd-sec" t-if="doc.x_scope_html"><h4>Scope of work</h4><div t-out="doc.x_scope_html"/></div>
+                <div class="swd-sec" t-if="doc.x_exclusions_html"><h4>Exclusions</h4><div t-out="doc.x_exclusions_html"/></div>
+                <div class="swd-sec"><h4>Payment schedule</h4>
+                    <table class="swd-t">
+                        <thead><tr><th>#</th><th>Milestone / release condition</th><th class="num">%</th><th class="num">Amount</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="doc.x_milestone_ids" t-as="m">
+                                <td t-out="m_index + 1"/>
+                                <td><b t-out="m.x_name"/><div class="swd-note" t-out="m.x_trigger_note or ''"/></td>
+                                <td class="num"><t t-if="m.x_amount_type == 'percent'" t-out="('%g' % m.x_percent) + '%'"/></td>
+                                <td class="num" t-out="m.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="swd-sec" t-if="doc.x_warranty_html"><h4>Warranty</h4><div t-out="doc.x_warranty_html"/></div>
+                <div class="swd-sec" t-if="doc.x_terms_html"><h4>Terms and conditions</h4><div t-out="doc.x_terms_html"/></div>
+                <div class="swd-sec"><h4>Signatures</h4>
+                    <div class="row">
+                        <div class="col-6"><div class="swd-sign">
+                            <div class="swd-role">Owner — <t t-out="project.partner_id.name"/></div>
+                            <img t-if="doc.x_signature" t-att-src="image_data_uri(doc.x_signature)" style="max-height:60px"/>
+                            <div class="swd-meta" t-if="doc.x_signed_by_name">Signed by <t t-out="doc.x_signed_by_name"/>
+                                · <t t-out="doc.x_signed_date" t-options="{'widget': 'datetime', 'format': 'short'}"/> <t t-if="doc.x_signed_ip">· IP <t t-out="doc.x_signed_ip"/></t></div>
+                        </div></div>
+                        <div class="col-6"><div class="swd-sign">
+                            <div class="swd-role">Contractor — <t t-out="(doc.x_contractor_id or company).name"/></div>
+                            <div style="font-size:18px;font-style:italic;margin-top:20px" t-out="company.x_swd_signer_name or ''"/>
+                        </div></div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_swd_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="swd_contract.report_swd_contract_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

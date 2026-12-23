@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_opening_view_list" model="ir.ui.view">
+        <field name="name">swd.opening.list</field>
+        <field name="model">swd.opening</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="x_revision_alert" decoration-success="x_state == 'installed'" decoration-info="x_state in ('backorder', 'production')">
+                <field name="x_project_id" optional="show"/>
+                <field name="x_code"/>
+                <field name="x_location"/>
+                <field name="x_system"/>
+                <field name="x_configuration"/>
+                <field name="x_size_label"/>
+                <field name="x_quantity" sum="Units"/>
+                <field name="x_approval_ref" optional="show"/>
+                <field name="x_unit_cost" optional="hide" groups="swd_base.group_swd_manager,swd_base.group_swd_purchasing"/>
+                <field name="x_cost_total" optional="show" sum="Cost" groups="swd_base.group_swd_manager,swd_base.group_swd_purchasing"/>
+                <field name="x_purchase_id" optional="show"/>
+                <field name="x_delivery_state" widget="badge" width="120px" optional="show"/>
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_revision_alert" column_invisible="1"/>
+                <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'installed'"
+                       decoration-warning="x_state in ('backorder', 'production')" decoration-info="x_state in ('ordered', 'received')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Diálogo corto: lo mínimo para agregar una apertura; el resto se completa en la ficha. -->
+    <record id="swd_opening_view_form_quick" model="ir.ui.view">
+        <field name="name">swd.opening.form.quick</field>
+        <field name="model">swd.opening</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Add product">
+                <group>
+                    <group>
+                        <field name="x_project_id" options="{'no_create': True}"/>
+                        <field name="x_contract_id" options="{'no_create': True}"/>
+                        <field name="x_code" placeholder="W01"/>
+                        <field name="x_location" placeholder="Master bath"/>
+                        <field name="x_product_id" string="From catalog" domain="[('x_is_swd_system', '=', True)]" options="{'no_create': True}"/>
+                        <field name="x_system"/>
+                        <field name="x_configuration" placeholder="XO"/>
+                    </group>
+                    <group>
+                        <field name="x_opening_type"/>
+                        <field name="x_width_estimated"/>
+                        <field name="x_height_estimated"/>
+                        <field name="x_quantity"/>
+                        <field name="x_currency_id" invisible="1"/>
+                        <field name="x_unit_cost" groups="swd_base.group_swd_sales,swd_base.group_swd_purchasing"/>
+                        <field name="x_unit_price" groups="swd_base.group_swd_sales"/>
+                        <field name="x_approval_ref"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_opening_quick" model="ir.actions.act_window">
+        <field name="name">Add product</field>
+        <field name="res_model">swd.opening</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="swd_opening_view_form_quick"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="swd_opening_view_form" model="ir.ui.view">
+        <field name="name">swd.opening.form</field>
+        <field name="model">swd.opening</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_installed" type="object" string="Mark installed" class="btn-primary"
+                            invisible="x_state in ('installed', 'to_measure', 'verified', 'approved')"/>
+                    <button name="action_acknowledge_revision" type="object" string="Revision reviewed" invisible="not x_revision_alert"/>
+                    <field name="x_state" widget="statusbar" options="{'clickable': '1'}"
+                           statusbar_visible="to_measure,verified,approved,ordered,received,installed"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not x_revision_alert">
+                        Measurements changed after the product was ordered. Check the purchase order before installing.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="x_code" placeholder="W01"/></h1>
+                        <field name="x_location" placeholder="Master bath"/>
+                    </div>
+                    <group>
+                        <group string="Product">
+                            <field name="x_project_id"/>
+                            <field name="x_contract_id"/>
+                            <field name="x_opening_type"/>
+                            <field name="x_product_id"/>
+                            <field name="x_system"/>
+                            <field name="x_configuration"/>
+                            <field name="x_manufacturer_id"/>
+                            <field name="x_frame_finish"/>
+                            <field name="x_glass"/>
+                            <field name="x_impact" widget="boolean_toggle"/>
+                            <field name="x_low_e" widget="boolean_toggle"/>
+                            <field name="x_approval_ref"/>
+                            <field name="x_design_pressure"/>
+                        </group>
+                        <group string="Measurements">
+                            <field name="x_level"/>
+                            <field name="x_width_estimated"/>
+                            <field name="x_height_estimated"/>
+                            <field name="x_width_verified"/>
+                            <field name="x_height_verified"/>
+                            <field name="x_size_label"/>
+                            <field name="x_quantity"/>
+                            <field name="x_currency_id" invisible="1"/>
+                            <field name="x_unit_cost" groups="swd_base.group_swd_manager,swd_base.group_swd_purchasing"/>
+                            <field name="x_unit_price" groups="swd_base.group_swd_sales"/>
+                            <field name="x_portal_visible" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ordering &amp; delivery" name="delivery">
+                            <group>
+                                <group>
+                                    <field name="x_purchase_line_id" readonly="1"/>
+                                    <field name="x_purchase_id"/>
+                                    <field name="x_qty_received"/>
+                                    <field name="x_delivery_state"/>
+                                    <field name="x_expected_date"/>
+                                </group>
+                                <group>
+                                    <field name="x_defect_note"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Installation checklist" name="checklist">
+                            <group>
+                                <group>
+                                    <field name="x_chk_removal" widget="boolean_toggle"/>
+                                    <field name="x_chk_preparation" widget="boolean_toggle"/>
+                                    <field name="x_chk_installation" widget="boolean_toggle"/>
+                                </group>
+                                <group>
+                                    <field name="x_chk_waterproofing" widget="boolean_toggle"/>
+                                    <field name="x_chk_inspection" widget="boolean_toggle"/>
+                                    <field name="x_chk_finishes" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                            <field name="x_install_condition" placeholder="Buck, sill/recess, anchors per approved documents…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_opening_view_search" model="ir.ui.view">
+        <field name="name">swd.opening.search</field>
+        <field name="model">swd.opening</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_code"/>
+                <field name="x_project_id"/>
+                <field name="x_system"/>
+                <filter name="pending_delivery" string="Pending / backorder" domain="[('x_state', 'in', ('ordered', 'production', 'backorder'))]"/>
+                <filter name="revised" string="Revised after ordering" domain="[('x_revision_alert', '=', True)]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_opening" model="ir.actions.act_window">
+        <field name="name">Openings &amp; products</field>
+        <field name="res_model">swd.opening</field>
+        <field name="view_mode">list,form</field>
+        <!-- Cada obra tiene su propio calendario de aberturas: se agrupan por expediente -->
+        <field name="context">{'search_default_group_project': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No openings yet</p>
+            <p>Openings come from the accepted estimate or the supplier quote: mark, location, size, product approval and status.</p>
+        </field>
+    </record>
+</odoo>

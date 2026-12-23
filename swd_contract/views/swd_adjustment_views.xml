@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_adjustment_view_form" model="ir.ui.view">
+        <field name="name">swd.adjustment.form</field>
+        <field name="model">swd.adjustment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="x_state != 'draft'" groups="swd_base.group_swd_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="x_state == 'cancelled'"/>
+                    <field name="x_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="x_contract_id" readonly="x_state != 'draft'"/>
+                            <field name="x_name"/>
+                            <field name="x_kind"/>
+                            <field name="x_milestone_id" readonly="x_state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="x_original_amount"/>
+                            <field name="x_amount" readonly="x_state != 'draft'"/>
+                            <field name="x_date"/>
+                            <field name="x_approved_by_id"/>
+                            <field name="x_approved_date"/>
+                            <field name="x_portal_visible" widget="boolean_toggle"/>
+                            <field name="x_currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="swd_adjustment_view_list" model="ir.ui.view">
+        <field name="name">swd.adjustment.list</field>
+        <field name="model">swd.adjustment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="x_date"/>
+                <field name="x_project_id"/>
+                <field name="x_contract_id"/>
+                <field name="x_name"/>
+                <field name="x_original_amount"/>
+                <field name="x_amount" sum="Total"/>
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_swd_adjustment" model="ir.actions.act_window">
+        <field name="name">Credits &amp; adjustments</field>
+        <field name="res_model">swd.adjustment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

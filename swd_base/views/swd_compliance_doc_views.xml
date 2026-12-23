@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_compliance_doc_view_list" model="ir.ui.view">
+        <field name="name">swd.compliance.doc.list</field>
+        <field name="model">swd.compliance.doc</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-danger="x_status == 'expired'" decoration-warning="x_status == 'expiring'">
+                <field name="x_name"/>
+                <field name="x_kind"/>
+                <field name="x_reference"/>
+                <field name="x_holder_id"/>
+                <field name="x_expiration_date"/>
+                <field name="x_days_left" string="Days left"/>
+                <field name="x_status" widget="badge" width="100px"
+                       decoration-danger="x_status == 'expired'"
+                       decoration-warning="x_status == 'expiring'"
+                       decoration-success="x_status == 'current'"/>
+                <field name="x_required_for_contracts" widget="boolean_toggle"/>
+                <field name="x_portal_visible" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_swd_compliance_doc" model="ir.actions.act_window">
+        <field name="name">Compliance documents</field>
+        <field name="res_model">swd.compliance.doc</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Track insurance, licenses and exemptions</p>
+            <p>The dashboard warns when a required document expires.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_swd_compliance" name="Compliance documents" parent="menu_swd_config"
+              action="action_swd_compliance_doc" sequence="20"/>
+</odoo>

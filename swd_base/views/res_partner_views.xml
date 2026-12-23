@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_swd" model="ir.ui.view">
+        <field name="name">res.partner.form.swd</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_swd_open_properties" type="object" class="oe_stat_button" icon="fa-home"
+                        invisible="not x_swd_property_count">
+                    <field name="x_swd_property_count" widget="statinfo" string="Properties"/>
+                </button>
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="Construction" name="swd_construction">
+                    <group>
+                        <field name="x_swd_role"/>
+                        <field name="x_swd_licenses" invisible="x_swd_role not in ('contractor', 'subcontractor')"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

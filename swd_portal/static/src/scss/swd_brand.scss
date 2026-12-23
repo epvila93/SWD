@@ -1,0 +1,187 @@
+// SWD · Capa de marca. Se carga después de swd_carbon.scss y solo cambia variables y superficies.
+// Idea: vidrio de impacto. El color de la empresa (--edge) manda en botones y avances; su versión
+// profunda viste el menú y la cabecera, donde las ventanas del cliente se ven como vidrio iluminado.
+
+@mixin swd-brand-light {
+    --cds-background: #ECF2F1;
+    --cds-layer-hover: #F3F8F7;
+    --cds-layer-accent: #DFE9E7;
+    --cds-border-subtle: #DCE6E4;
+    --cds-border-strong: #7C908C;
+    --cds-text-primary: #12211F;
+    --cds-text-secondary: #435C57;
+    --cds-text-helper: #56706A;
+    --cds-interactive: var(--edge);
+    --cds-interactive-hover: color-mix(in srgb, var(--edge), black 20%);
+    --cds-interactive-active: color-mix(in srgb, var(--edge), black 40%);
+    --cds-link: color-mix(in srgb, var(--edge), black 8%);
+    --cds-link-hover: color-mix(in srgb, var(--edge), black 30%);
+    --cds-focus: var(--edge);
+    --cds-secondary: #2B4641;
+    --cds-secondary-hover: #1E3531;
+    --cds-secondary-active: #14272A;
+    --cds-ghost-hover: #E4EEEC;
+    --cds-ghost-active: #CFDEDB;
+    --cds-info-text: #17596B;
+    --cds-info-bg: #E1EFF3;
+    --cds-field: #F2F6F5;
+    --cds-field-hover: #E8EFED;
+    --cds-neutral-bg: #E1EAE8;
+    --cds-neutral-text: #2B4641;
+}
+@mixin swd-brand-dark {
+    --cds-background: #0D1514;
+    --cds-layer: #172321;
+    --cds-layer-hover: #1F2E2B;
+    --cds-layer-accent: #263633;
+    --cds-border-subtle: #263633;
+    --cds-interactive: color-mix(in srgb, var(--edge), white 8%);
+    --cds-interactive-hover: color-mix(in srgb, var(--edge), white 18%);
+    --cds-interactive-active: color-mix(in srgb, var(--edge), black 20%);
+    --cds-link: color-mix(in srgb, var(--edge), white 58%);
+    --cds-link-hover: color-mix(in srgb, var(--edge), white 74%);
+    --cds-secondary: #45605A;
+    --cds-secondary-hover: #385049;
+    --cds-ghost-hover: #1F2E2B;
+    --cds-ghost-active: #2F423E;
+    --cds-info-text: #A5D8E6;
+    --cds-info-bg: #12333C;
+    --cds-field: #22312E;
+    --cds-field-hover: #2A3B38;
+    --cds-neutral-bg: #2A3B38;
+}
+// Texto y líneas sobre vidrio oscuro: igual en modo claro y en modo oscuro
+@mixin swd-on-glass {
+    --cds-layer: transparent;
+    --cds-layer-hover: rgba(255, 255, 255, .07);
+    --cds-layer-accent: rgba(255, 255, 255, .13);
+    --cds-border-subtle: rgba(255, 255, 255, .13);
+    --cds-border-strong: rgba(255, 255, 255, .42);
+    --cds-text-primary: #F3F9F8;
+    --cds-text-secondary: #BCD2CE;
+    --cds-text-helper: #A3BDB8;
+    --cds-link: #B4E6DC;
+    --cds-link-hover: #FFFFFF;
+    --cds-interactive: #7FD3C4;
+    --cds-ghost-hover: rgba(255, 255, 255, .09);
+    --cds-ghost-active: rgba(255, 255, 255, .16);
+    --cds-focus: #FFFFFF;
+    background: var(--swd-deep);
+    color: var(--cds-text-primary);
+}
+
+.swd-portal {
+    @include swd-brand-light;
+    --swd-deep: color-mix(in srgb, var(--edge) 42%, #06100F);
+    --swd-corner: 6px;
+    --cds-radius: 4px;
+    --cds-text-xl: 22px;
+}
+.swd-portal.swd-theme-dark { @include swd-brand-dark; }
+@media (prefers-color-scheme: dark) { .swd-portal:not(.swd-theme-light) { @include swd-brand-dark; } }
+
+// ───── Menú ─────
+.swd-portal .swd-rail {
+    @include swd-on-glass;
+    border-right: 0;
+
+    .swd-brand { padding: var(--cds-space-5) var(--cds-space-4); border-bottom-color: transparent; }
+    .swd-nav a { gap: var(--cds-space-3); margin: 0 var(--cds-space-2); padding: 0 var(--cds-space-3); border-left: 0; border-radius: 4px; }
+    .swd-nav a .cds-icon { opacity: .75; }
+    .swd-nav a.sel .cds-icon { opacity: 1; }
+    .swd-nav a .swd-dot { margin-left: auto; background: #F1C21B; }
+    .swd-nav-lbl { padding-left: var(--cds-space-5); }
+}
+.swd-portal .swd-top { h1 { font-weight: 600; } }
+.swd-portal .swd-lang, .swd-portal .swd-psel { border-radius: 4px; overflow: hidden; }
+.swd-portal .swd-lang a.sel { background: var(--swd-deep); color: #FFFFFF; }
+.swd-portal .swd-avatar { background: var(--edge); color: #FFFFFF; }
+
+// ───── Superficies ─────
+.swd-carbon {
+    .cds-tile, .swd-card, .swd-sheet, .swd-notes, .cds-table-wrap, .cds-notice, .swd-banner, .swd-box, .swd-signbox, .swd-modal { border-radius: var(--swd-corner); }
+    .swd-card, .swd-sheet, .swd-modal, .swd-grid:has(> .swd-kpi) { overflow: hidden; }
+    .swd-grid:has(> .swd-kpi) { border-radius: var(--swd-corner); }
+    .cds-table-title { border-radius: var(--swd-corner) var(--swd-corner) 0 0; }
+    .cds-table-title + .cds-table-wrap { border-radius: 0 0 var(--swd-corner) var(--swd-corner); }
+    .swd-btn, .swd-field input, .swd-field select, .swd-field textarea, .swd-filter button, .swd-doc .ic, .swd-thumb { border-radius: 4px; }
+    .swd-modal-f .swd-btn { border-radius: 0; }
+    .cds-tile { padding: var(--cds-space-5); }
+    .swd-card-h, .swd-card-b, .swd-sheet-b { padding: var(--cds-space-5); }
+    .swd-card-h { padding-block: var(--cds-space-4); }
+    .swd-sheet-h { padding: var(--cds-space-5); }
+    .cds-table-title { padding: var(--cds-space-5) var(--cds-space-5) var(--cds-space-4); h3 { font-size: 18px; font-weight: 600; } }
+
+    // Tablas: el encabezado acompaña, los datos mandan
+    table th, .cds-table th { background: transparent; border-bottom: 1px solid var(--cds-border-strong); color: var(--cds-text-secondary); font-size: 13px; font-weight: 500; }
+    table tr > :first-child { padding-left: var(--cds-space-5); }
+    table tr > :last-child { padding-right: var(--cds-space-5); }
+    .swd-sec table tr > :first-child { padding-left: 0; }
+    .swd-sec table tr > :last-child { padding-right: 0; }
+    table tbody tr:last-child td { border-bottom-color: transparent; }
+
+    // Cifras y barras
+    .cds-statement__total { font-size: 42px; font-weight: 600; letter-spacing: -.02em; }
+    .cds-kpi__value, .swd-kpi .v, .swd-amount { font-weight: 600; letter-spacing: -.01em; }
+    .cds-stack, .swd-pane { border-radius: 6px; overflow: hidden; }
+    .swd-pane i { border-radius: 6px; }
+    .cds-legend dt i { border-radius: 2px; }
+    .cds-label { letter-spacing: normal; font-size: 13px; }
+    .swd-works img, .swd-photos img { border-radius: var(--swd-corner); }
+}
+@media (max-width: 672px) {
+    .swd-carbon .cds-statement__total { font-size: 32px; }
+    .swd-carbon table tr > :first-child { padding-left: var(--cds-space-4); }
+    .swd-carbon table tr > :last-child { padding-right: var(--cds-space-4); }
+}
+
+// ───── Cabecera: la casa del cliente vista por sus ventanas ─────
+.swd-carbon .swd-hero {
+    @include swd-on-glass;
+    margin-bottom: var(--cds-space-4); padding: var(--cds-space-6) var(--cds-space-6) 0; border-radius: var(--swd-corner); overflow: hidden;
+
+    h2 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+    &__head { display: flex; flex-wrap: wrap; gap: var(--cds-space-4) var(--cds-space-6); align-items: flex-start; padding-bottom: var(--cds-space-6); > :first-child { flex: 1 1 320px; } }
+    &__place { margin: var(--cds-space-2) 0 0; color: var(--cds-text-secondary); font-size: var(--cds-text-lg); }
+    &__facts { display: flex; flex-wrap: wrap; gap: var(--cds-space-3) var(--cds-space-6); margin: 0;
+        dt { font-weight: 400; font-size: 13px; color: var(--cds-text-helper); }
+        dd { margin: 2px 0 0; font-size: var(--cds-text-lg); font-weight: 600; } }
+    &__wall { padding-bottom: var(--cds-space-5); }
+    &__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-space-2) var(--cds-space-4); margin: 0 calc(-1 * var(--cds-space-6)); padding: var(--cds-space-2) var(--cds-space-6);
+        background: rgba(0, 0, 0, .2); color: var(--cds-text-secondary); font-size: 13px; }
+
+    .swd-elev { gap: var(--cds-space-5); }
+    .swd-elev-code { border-top-color: var(--cds-border-strong); }
+    .swd-elev-svg { stroke: rgba(255, 255, 255, .6);
+        &.is-installed { stroke: var(--swd-deep); .glass { fill: color-mix(in srgb, var(--edge) 48%, #D9FFF6); } .move { stroke: var(--swd-deep); } }
+        &.is-delivered .glass { fill: rgba(255, 255, 255, .2); } }
+    a:hover .swd-elev-svg .glass { filter: brightness(1.12); }
+}
+@media (max-width: 672px) {
+    .swd-carbon .swd-hero { padding: var(--cds-space-5) var(--cds-space-4) 0; h2 { font-size: 24px; } &__note { margin: 0 calc(-1 * var(--cds-space-4)); padding-inline: var(--cds-space-4); } }
+}
+
+// ───── Páginas sin usuario: estimado, galería ─────
+.swd-portal.swd-solo {
+    .swd-top { @include swd-on-glass; border-bottom: 0; padding-block: var(--cds-space-4); h1 { font-size: var(--cds-text-lg); } }
+    .swd-main { background: linear-gradient(var(--swd-deep) 0 190px, transparent 190px); }
+    .swd-cover { padding: var(--cds-space-6) var(--cds-space-5); border-bottom: 0;
+        h2 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+        .swd-amount { font-size: 34px; } }
+    .swd-gallery-title { color: #FFFFFF; font-size: 28px; font-weight: 600; letter-spacing: -.015em; }
+    .swd-back { color: #B4E6DC; padding-left: 0; &:hover { background: transparent; color: #FFFFFF; } }
+}
+@media (max-width: 672px) { .swd-portal.swd-solo .swd-cover h2 { font-size: 22px; } }
+
+// Cuenta general de Odoo, para quien no tiene obra: el icono no debe llenar la tarjeta
+.o_portal_docs a[href^="/my/swd"] img { max-width: 64px; height: auto; }
+
+// ───── Acceso: la puerta del portal, con los colores de la empresa ─────
+body:has(form.oe_login_form), body:has(form.oe_reset_password_form), body:has(form.oe_signup_form) {
+    background: linear-gradient(#092C27 0 46%, #ECF2F1 46%) !important;
+
+    .card { border: 0; border-radius: 8px; }
+    .btn-primary { background: #0E6F63; border-color: #0E6F63; color: #FFFFFF; &:hover, &:focus { background: #0A564D; border-color: #0A564D; } }
+    .btn-link, .card a:not(.btn) { color: #0E6F63; }
+    .form-control:focus { border-color: #0E6F63; box-shadow: 0 0 0 3px rgba(14, 111, 99, .2); }
+}

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Página del estimado: se abre desde el correo, sin iniciar sesión -->
+    <template id="estimate_notice">
+        <div t-if="message == 'approved'" class="swd-banner g" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'check'"/></t><div>Thank you. The estimate is approved; we will prepare the agreement for your signature.</div></div>
+        <div t-elif="message == 'question'" class="swd-banner g" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'check'"/></t><div>Your message was sent. We will get back to you.</div></div>
+        <div t-elif="message == 'changed'" class="swd-banner w" role="alert"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>The estimate changed while you were reviewing it. Please check the current price.</div></div>
+        <div t-elif="message == 'name'" class="swd-banner w" role="alert"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>Type your full name to approve the estimate.</div></div>
+        <div t-elif="message == 'refused'" class="swd-banner w" role="alert"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>This estimate can no longer be answered online. Please contact us.</div></div>
+    </template>
+
+    <!-- Marco de las páginas que se abren con el enlace, sin usuario -->
+    <template id="solo_layout">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="title" t-value="'%s — %s' % (page_title, company.name)"/>
+            <t t-call="swd_portal.fonts"/>
+            <t t-set="swd_scheme" t-value="request.httprequest.cookies.get('color_scheme')"/>
+            <div t-attf-class="swd-portal swd-solo #{'swd-theme-dark' if swd_scheme == 'dark' else 'swd-theme-light' if swd_scheme == 'light' else ''}" t-attf-style="--edge: #{company.x_swd_accent_color or '#0E6F63'}">
+                <div class="swd-main">
+                    <header class="swd-top">
+                        <t t-call="swd_portal.swd_mark"/>
+                        <div><h1 t-out="company.name"/><div class="swd-sub" t-out="company.phone or company.email or ''"/></div>
+                    </header>
+                    <div class="swd-wrap"><div class="swd-carbon">
+                        <t t-out="0"/>
+                    </div></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_estimate" name="SWD: Estimate">
+        <t t-call="swd_portal.solo_layout">
+            <t t-set="page_title" t-value="order.name"/>
+                        <t t-call="swd_portal.estimate_notice"/>
+                        <div class="swd-sheet">
+                            <div class="swd-sheet-h swd-cover">
+                                <div class="t"><h2 t-out="order.x_title or order.name"/>
+                                    <div class="meta">Estimate <t t-out="order.name"/> · <t t-out="order.date_order" t-options="{'widget': 'date'}"/>
+                                        <t t-if="order.validity_date"> · valid until <t t-out="order.validity_date" t-options="{'widget': 'date'}"/></t></div></div>
+                                <div class="text-end"><div class="swd-mono swd-amount" t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                    <span t-if="order.x_estimate_state != 'sent'" class="swd-tag t-ok">Approved</span></div>
+                            </div>
+                            <div class="swd-sheet-b">
+                                <div class="swd-sec"><h4>Prepared for</h4>
+                                    <b t-out="order.partner_id.name"/>
+                                    <div t-if="order.x_property_id" class="swd-note" t-out="order.x_property_id.sudo().x_full_address"/></div>
+                                <div class="swd-sec"><h4>Scope and price</h4>
+                                    <div class="swd-tbl"><table class="sm">
+                                        <thead><tr><th>Description</th><th class="num">Amount</th></tr></thead>
+                                        <tbody>
+                                            <tr t-foreach="lines" t-as="line">
+                                                <td><t t-if="line.x_opening_ref"><b t-out="line.x_opening_ref"/> · </t><t t-out="line.name"/>
+                                                    <div t-if="line.product_uom_qty != 1" class="swd-note swd-mini"><t t-out="'%g' % line.product_uom_qty"/> × <t t-out="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div></td>
+                                                <td class="num" t-out="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': currency}"/></tr>
+                                            <tr t-if="order.amount_tax"><td>Sales tax</td><td class="num" t-out="order.amount_tax" t-options="{'widget': 'monetary', 'display_currency': currency}"/></tr>
+                                        </tbody>
+                                        <tfoot><tr><td>Estimate total</td><td class="num" t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': currency}"/></tr></tfoot>
+                                    </table></div></div>
+                                <div t-if="notes" class="swd-sec"><h4>Notes and options</h4><p t-foreach="notes" t-as="note" t-out="note.name"/></div>
+                                <t t-set="milestones" t-value="order.x_template_id.sudo().x_milestone_ids"/>
+                                <div t-if="milestones" class="swd-sec"><h4>Payment schedule</h4>
+                                    <div class="swd-tbl"><table class="sm"><tbody>
+                                        <tr t-foreach="milestones" t-as="m"><td><b t-out="m.x_name"/><div class="swd-note swd-mini" t-out="m.x_trigger_note or ''"/></td>
+                                            <td class="num"><t t-out="'%g' % m.x_percent"/>%</td></tr>
+                                    </tbody></table></div></div>
+                                <p class="swd-note">This is an estimate, not a contract. Work starts after a signed agreement.</p>
+                                <p class="swd-fineprint">This estimate opens with a link, without a password: anyone you share the link with can see it. Once the contract is signed, your documents are private: only you and <t t-out="company.name"/> can open them, with your own user and password.</p>
+                                <a class="swd-btn swd-btn-ghost" t-attf-href="/my/estimate/#{order.id}/pdf?access_token=#{token}">Download estimate (PDF)</a>
+                            </div>
+                        </div>
+                        <div t-if="can_answer" class="swd-sheet swd-mt"><div class="swd-sheet-b swd-answer">
+                            <form method="post" t-attf-action="/my/estimate/#{order.id}/approve?access_token=#{token}">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="total" t-att-value="order.amount_total"/>
+                                <h4>Ready to go ahead?</h4>
+                                <label class="swd-field"><span>Full name</span><input name="name" required="required" maxlength="120" autocomplete="name"/></label>
+                                <button type="submit" class="swd-btn swd-btn-p">Approve estimate</button>
+                            </form>
+                            <form method="post" t-attf-action="/my/estimate/#{order.id}/question?access_token=#{token}">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <h4>Questions or changes?</h4>
+                                <label class="swd-field"><span>Message</span><textarea name="comment" rows="3" required="required" maxlength="4000"/></label>
+                                <button type="submit" class="swd-btn swd-btn-sec">Send message</button>
+                            </form>
+                        </div></div>
+                        <section t-if="works" class="swd-sheet swd-mt" id="gallery"><div class="swd-sheet-b">
+                            <div class="cds-tile__head"><h4>Our completed projects</h4>
+                                <a class="swd-btn swd-btn-s swd-btn-ghost swd-push" t-attf-href="/my/estimate/#{order.id}/gallery?access_token=#{token}">See them all (<t t-out="len(works)"/>)</a></div>
+                            <div class="swd-works"><a t-foreach="works[:3]" t-as="work" class="swd-work" t-attf-href="/my/estimate/#{order.id}/gallery?access_token=#{token}#work_#{work.id}">
+                                <img t-attf-src="/my/estimate/#{order.id}/photo/#{work.id}/#{work._swd_photos()[:1].id}?access_token=#{token}" t-att-alt="work.x_name" loading="lazy"/>
+                                <b t-out="work.x_name"/><span class="swd-note" t-out="' · '.join(filter(None, [work.x_city, work.x_year]))"/></a></div>
+                        </div></section>
+        </t>
+    </template>
+
+    <!-- Galería completa: fotos y reseñas de trabajos terminados -->
+    <template id="page_gallery" name="SWD: Completed projects">
+        <t t-call="swd_portal.solo_layout">
+            <t t-set="page_title">Completed projects</t>
+            <a class="swd-btn swd-btn-s swd-btn-ghost swd-back" t-attf-href="/my/estimate/#{order.id}?access_token=#{token}">← Back to the estimate</a>
+            <h2 class="swd-gallery-title">Our completed projects</h2>
+            <article t-foreach="works" t-as="work" class="swd-sheet swd-mb" t-attf-id="work_#{work.id}"><div class="swd-sheet-b">
+                <h4 t-out="work.x_name"/>
+                <div class="swd-note" t-out="' · '.join(filter(None, [work.x_city, work.x_year]))"/>
+                <p t-if="work.x_description" t-out="work.x_description"/>
+                <div class="swd-photos"><a t-foreach="work._swd_photos()" t-as="photo" target="_blank" t-attf-href="/my/estimate/#{order.id}/photo/#{work.id}/#{photo.id}?access_token=#{token}">
+                    <img t-attf-src="/my/estimate/#{order.id}/photo/#{work.id}/#{photo.id}?access_token=#{token}" t-attf-alt="#{work.x_name} — #{photo_index + 1}" loading="lazy"/></a></div>
+                <t t-set="review" t-value="work._swd_review()"/>
+                <blockquote t-if="review" class="swd-review">
+                    <span class="swd-stars" role="img" t-attf-aria-label="#{review.x_review_rating} / 5"><t t-out="'★' * int(review.x_review_rating)"/><i t-out="'★' * (5 - int(review.x_review_rating))"/></span>
+                    <p t-out="review.x_review_text"/>
+                    <footer class="swd-note"><b t-out="review.x_review_partner_id.name"/> · <t t-out="review.x_review_date" t-options="{'widget': 'date'}"/></footer>
+                </blockquote>
+            </div></article>
+        </t>
+    </template>
+
+    <!-- Lo que ve quien abre el enlace viejo cuando el acuerdo ya está firmado -->
+    <template id="page_estimate_private" name="SWD: Estimate is now private">
+        <t t-call="swd_portal.solo_layout">
+            <t t-set="page_title">Private document</t>
+            <div class="swd-sheet"><div class="swd-sheet-b">
+                <h2>This document is now private</h2>
+                <p>The agreement was signed, so this link no longer shows it. The owner can open it with their own user and password.</p>
+                <a class="swd-btn swd-btn-p" href="/web/login?redirect=/my/swd">Sign in</a>
+                <p class="swd-fineprint">Do you need your access? Contact <t t-out="company.name"/><t t-if="company.phone"> · <t t-out="company.phone"/></t><t t-if="company.email"> · <t t-out="company.email"/></t></p>
+            </div></div>
+        </t>
+    </template>
+</odoo>

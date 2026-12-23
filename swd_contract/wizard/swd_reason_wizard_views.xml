@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_reason_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.reason.wizard.form</field>
+        <field name="model">swd.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="x_action" readonly="1"/>
+                    <field name="x_res_model" invisible="1"/>
+                    <field name="x_res_ids" invisible="1"/>
+                    <field name="x_reason" placeholder="Who asked, why, and what evidence supports it…"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

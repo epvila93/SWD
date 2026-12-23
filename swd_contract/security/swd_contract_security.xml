@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Site managers see scope and schedule; never internal costs (hidden in views by group). -->
+    <record id="rule_swd_contract_company" model="ir.rule">
+        <field name="name">SWD contracts: company</field>
+        <field name="model_id" ref="model_swd_contract"/>
+        <field name="domain_force">[('x_company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_swd_change_order_company" model="ir.rule">
+        <field name="name">SWD change orders: company</field>
+        <field name="model_id" ref="model_swd_change_order"/>
+        <field name="domain_force">[('x_company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_swd_milestone_company" model="ir.rule">
+        <field name="name">SWD milestones: company</field>
+        <field name="model_id" ref="model_swd_milestone"/>
+        <field name="domain_force">['|', ('x_contract_id.x_company_id', 'in', company_ids), '|', ('x_change_order_id.x_company_id', 'in', company_ids), '&amp;', ('x_contract_id', '=', False), ('x_change_order_id', '=', False)]</field>
+    </record>
+    <record id="rule_swd_document_version_company" model="ir.rule">
+        <field name="name">SWD document versions: company</field>
+        <field name="model_id" ref="model_swd_document_version"/>
+        <field name="domain_force">['|', ('x_contract_id.x_company_id', 'in', company_ids), '|', ('x_change_order_id.x_company_id', 'in', company_ids), '&amp;', ('x_contract_id', '=', False), ('x_change_order_id', '=', False)]</field>
+    </record>
+    <record id="rule_swd_payment_allocation_company" model="ir.rule">
+        <field name="name">SWD allocations: company</field>
+        <field name="model_id" ref="model_swd_payment_allocation"/>
+        <field name="domain_force">['|', ('x_contract_id.x_company_id', 'in', company_ids), '|', ('x_change_order_id.x_company_id', 'in', company_ids), '&amp;', ('x_contract_id', '=', False), ('x_change_order_id', '=', False)]</field>
+    </record>
+    <record id="rule_swd_adjustment_company" model="ir.rule">
+        <field name="name">SWD adjustments: company</field>
+        <field name="model_id" ref="model_swd_adjustment"/>
+        <field name="domain_force">[('x_contract_id.x_company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_swd_contract_line_company" model="ir.rule">
+        <field name="name">SWD contract lines: company</field>
+        <field name="model_id" ref="model_swd_contract_line"/>
+        <field name="domain_force">[('x_contract_id.x_company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_swd_change_order_line_company" model="ir.rule">
+        <field name="name">SWD change order lines: company</field>
+        <field name="model_id" ref="model_swd_change_order_line"/>
+        <field name="domain_force">[('x_change_order_id.x_company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

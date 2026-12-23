@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_swd_estimates" name="Estimates" parent="swd_base.menu_swd_root" action="action_swd_estimate" sequence="20"
+              groups="swd_base.group_swd_sales"/>
+    <menuitem id="menu_swd_contracts" name="Contracts" parent="swd_base.menu_swd_commercial" action="action_swd_contract" sequence="10"/>
+    <menuitem id="menu_swd_change_orders" name="Change orders" parent="swd_base.menu_swd_commercial" action="action_swd_change_order" sequence="20"/>
+    <menuitem id="menu_swd_adjustments" name="Credits &amp; adjustments" parent="swd_base.menu_swd_commercial" action="action_swd_adjustment" sequence="30"/>
+
+    <menuitem id="menu_swd_ready_to_invoice" name="Ready to invoice" parent="swd_base.menu_swd_finance" action="action_swd_milestone_eligible" sequence="5"/>
+    <menuitem id="menu_swd_milestones" name="Payment milestones" parent="swd_base.menu_swd_finance" action="action_swd_milestone" sequence="10"/>
+    <menuitem id="menu_swd_invoices" name="Invoices" parent="swd_base.menu_swd_finance" action="action_swd_invoice" sequence="20"/>
+    <menuitem id="menu_swd_record_payment" name="Record payment" parent="swd_base.menu_swd_finance" action="action_swd_payment_split_wizard" sequence="25"/>
+    <menuitem id="menu_swd_payments" name="Client payments" parent="swd_base.menu_swd_finance" action="action_swd_payment" sequence="30"/>
+    <menuitem id="menu_swd_allocations" name="Payment allocations" parent="swd_base.menu_swd_finance" action="action_swd_payment_allocation" sequence="40"/>
+
+    <menuitem id="menu_swd_templates" name="Contract templates" parent="swd_base.menu_swd_config" action="action_swd_terms_template" sequence="10"/>
+</odoo>

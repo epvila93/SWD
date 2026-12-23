@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_swd_catalog" name="Product catalog" parent="swd_base.menu_swd_operations" action="action_swd_product_catalog" sequence="90"
+              groups="swd_base.group_swd_sales,swd_base.group_swd_purchasing"/>
+    <menuitem id="menu_swd_openings" name="Openings &amp; products" parent="swd_base.menu_swd_operations" action="action_swd_opening" sequence="10"/>
+    <menuitem id="menu_swd_purchases" name="Supplier orders" parent="swd_base.menu_swd_operations" action="action_swd_purchase" sequence="20"
+              groups="swd_base.group_swd_purchasing,swd_base.group_swd_manager"/>
+    <menuitem id="menu_swd_permits" name="Permits &amp; inspections" parent="swd_base.menu_swd_operations" action="action_swd_permit" sequence="30"/>
+    <menuitem id="menu_swd_punch" name="Punch list" parent="swd_base.menu_swd_operations" action="action_swd_punch_item" sequence="50"/>
+    <menuitem id="menu_swd_updates" name="Timeline &amp; photos" parent="swd_base.menu_swd_operations" action="action_swd_project_update" sequence="70"/>
+    <menuitem id="menu_swd_documents" name="Project documents" parent="swd_base.menu_swd_operations" action="action_swd_document" sequence="80"/>
+
+    <menuitem id="menu_swd_client_notes" name="Client notes" parent="swd_base.menu_swd_files" action="action_swd_client_note" sequence="20"
+              groups="swd_base.group_swd_site_manager,swd_base.group_swd_accounting"/>
+
+    <menuitem id="menu_swd_costs" name="Receipts &amp; expenses" parent="swd_base.menu_swd_expenses" action="action_swd_cost_entry" sequence="60"
+              groups="swd_base.group_swd_purchasing,swd_base.group_swd_accounting"/>
+    <menuitem id="menu_swd_labor" name="Weekly labor" parent="swd_base.menu_swd_expenses" action="action_swd_labor_line" sequence="70"
+              groups="swd_base.group_swd_accounting"/>
+
+    <menuitem id="menu_swd_report_expenses" name="Project expense report" parent="swd_base.menu_swd_expenses" action="action_swd_cost_allocation" sequence="80"
+              groups="swd_base.group_swd_manager"/>
+</odoo>

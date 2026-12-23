@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Window-pane mark: four panes, one dark. Accent comes from company settings. -->
+    <template id="swd_mark">
+        <svg class="swd-mark" width="30" height="30" viewBox="0 0 60 60" aria-hidden="true">
+            <rect x="4" y="4" width="25" height="25" t-att-fill="accent or '#0E6F63'"/>
+            <rect x="31" y="4" width="25" height="25" t-att-fill="accent or '#0E6F63'"/>
+            <rect x="4" y="31" width="25" height="25" t-att-fill="accent or '#0E6F63'"/>
+            <rect x="31" y="31" width="25" height="25" class="swd-mark-dark"/>
+            <rect x="2" y="2" width="56" height="56" fill="none" stroke="#3C4E57" stroke-width="3"/>
+        </svg>
+    </template>
+
+    <!-- Iconos de una sola familia: trazo de 1.5 sobre 16 px. Sustituyen a letras usadas como iconos. -->
+    <template id="icon">
+        <svg class="cds-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path t-if="name == 'check'" d="M3 8.5l3.2 3.2L13 5"/>
+            <path t-elif="name == 'warning'" d="M8 2L14.5 13.5h-13zM8 6.5v3.5M8 11.4v1"/>
+            <path t-elif="name == 'arrow'" d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/>
+            <path t-elif="name == 'download'" d="M8 2v8.5M4.5 7L8 10.5 11.5 7M2.5 13.5h11"/>
+            <path t-elif="name == 'home'" d="M2.5 7.5L8 2.75l5.5 4.75v5.75h-11zM6.5 13.25v-4h3v4"/>
+            <path t-elif="name == 'file'" d="M3.5 1.75h6l3 3v9.5h-9zM9.5 1.75v3h3M5.75 8h4.5M5.75 10.75h4.5"/>
+            <path t-elif="name == 'change'" d="M2.5 5h10M9.5 2l3 3-3 3M13.5 11h-10M6.5 8l-3 3 3 3"/>
+            <path t-elif="name == 'card'" d="M1.75 3.5h12.5v9H1.75zM1.75 6.5h12.5M4 10h3"/>
+            <path t-elif="name == 'window'" d="M2.5 2.5h11v11h-11zM8 2.5v11M2.5 8h11"/>
+            <path t-elif="name == 'progress'" d="M2 13.5h12M3.5 11V8M8 11V5M12.5 11V2.5"/>
+            <path t-elif="name == 'folder'" d="M1.75 3.5h4.5l1.5 1.75h6.5v7.75H1.75z"/>
+            <path t-elif="name == 'chat'" d="M2 2.75h12v8.5H7.5L4.5 14v-2.75H2z"/>
+            <path t-elif="name == 'grid'" d="M2.5 2.5h4.25v4.25H2.5zM9.25 2.5h4.25v4.25H9.25zM2.5 9.25h4.25v4.25H2.5zM9.25 9.25h4.25v4.25H9.25z"/>
+            <path t-elif="name == 'lock'" d="M3.5 7h9v6.75h-9zM5.5 7V4.75a2.5 2.5 0 0 1 5 0V7"/>
+            <path t-elif="name == 'out'" d="M6.5 2.5h-4v11h4M6 8h8M11 5l3 3-3 3"/>
+            <path t-else="" d="M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5zM8 7.2v4M8 4.6v1"/>
+        </svg>
+    </template>
+
+    <!-- Una pieza del pedido, a escala y con sus hojas reales. El texto lo lleva la tabla. -->
+    <template id="opening_drawing">
+        <svg t-attf-class="swd-elev-svg is-#{stage}" t-att-width="drawing['width'] + 2" t-att-height="drawing['height'] + 2"
+             t-attf-viewBox="-1 -1 #{drawing['width'] + 2} #{drawing['height'] + 2}" aria-hidden="true">
+            <t t-foreach="drawing['panels']" t-as="panel">
+                <rect class="glass" t-att-x="panel['x']" t-att-y="panel['y']" t-att-width="panel['w']" t-att-height="panel['h']"/>
+                <path t-if="panel['arrow']" class="move" t-att-d="panel['arrow']"/>
+            </t>
+        </svg>
+    </template>
+
+    <!-- Alzado: todas las piezas a la misma escala, apoyadas en la misma línea de piso -->
+    <template id="elevation">
+        <ul class="swd-elev" t-att-aria-label="elevation_label">
+            <t t-foreach="units" t-as="unit">
+                <t t-set="drawing" t-value="unit._swd_drawing()"/>
+                <li t-if="drawing" t-att-data-swd-stage="unit._swd_portal_stage()">
+                    <a t-attf-href="#{elevation_base or ''}#unit_#{unit.id}" t-attf-title="#{unit.x_code} · #{unit.x_location or ''} · #{unit.x_size_label or ''}">
+                        <span class="swd-elev-set">
+                            <t t-foreach="range(min(unit.x_quantity, 6))" t-as="copy">
+                                <t t-call="swd_portal.opening_drawing"><t t-set="stage" t-value="unit._swd_portal_stage()"/></t>
+                            </t>
+                        </span>
+                        <span class="swd-elev-code" t-out="unit.x_code"/>
+                    </a>
+                </li>
+            </t>
+        </ul>
+    </template>
+
+    <!-- Una sola cuenta: total, de qué se compone y qué parte está pagada -->
+    <template id="statement">
+        <section class="cds-tile cds-statement cds-span-2" aria-labelledby="swd-statement-title">
+            <h3 class="cds-label" id="swd-statement-title" t-out="statement_title"/>
+            <div class="cds-statement__total" t-out="fin['current']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+            <p t-if="statement_detail" class="cds-statement__made">
+                <span t-out="fin['original']" t-options="{'widget': 'monetary', 'display_currency': currency}"/> original contract
+                <t t-if="fin['changes'] &gt;= 0">+</t><t t-else="">−</t>
+                <span t-out="abs(fin['changes'])" t-options="{'widget': 'monetary', 'display_currency': currency}"/> approved changes and credits</p>
+            <t t-set="base" t-value="fin['current'] or 1.0"/>
+            <t t-set="paid_w" t-value="max(0.0, min(fin['applied'] / base * 100.0, 100.0))"/>
+            <t t-set="due_w" t-value="max(0.0, min(fin['invoice_balance'] / base * 100.0, 100.0 - paid_w))"/>
+            <div class="cds-stack" aria-hidden="true"><i class="is-paid" t-attf-style="width: #{'%.2f' % paid_w}%"/><i class="is-due" t-attf-style="width: #{'%.2f' % due_w}%"/></div>
+            <dl class="cds-legend">
+                <div><dt><i class="is-paid"/>Paid <span class="cds-helper" t-out="('%.0f' % paid_w) + '%'"/></dt>
+                    <dd t-out="fin['applied']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                <div t-if="fin['invoice_balance'] &gt; 0.005"><dt><i class="is-due"/>Invoiced, pending payment</dt>
+                    <dd t-out="fin['invoice_balance']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    <span t-if="fin['overdue'] &gt; 0.005" class="cds-helper swd-red">Past due: <t t-out="fin['overdue']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></span></div>
+                <div><dt><i/>Not yet invoiced</dt>
+                    <dd t-out="fin['to_invoice']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    <span class="cds-helper">Depends on work milestones — not due</span></div>
+                <div t-if="fin['unapplied'] &gt; 0.005"><dt>Received, pending allocation</dt>
+                    <dd t-out="fin['unapplied']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+            </dl>
+        </section>
+    </template>
+
+    <template id="state_tag">
+        <t t-set="tag_cls" t-value="{'signed': 't-ok', 'approved': 't-ok', 'closed': 't-draft', 'sent': 't-wait', 'negotiation': 't-wait', 'revision_requested': 't-wait', 'rejected': 't-red', 'superseded': 't-draft', 'paid': 't-ok', 'partially_paid': 't-wait', 'invoiced': 't-wait', 'partially_invoiced': 't-wait', 'eligible': 't-wait', 'blocked': 't-red', 'planned': 't-draft', 'not_paid': 't-wait', 'partial': 't-wait', 'in_payment': 't-ok', 'reversed': 't-draft', 'approved_permit': 't-ok', 'submitted': 't-wait', 'corrections': 't-wait', 'draft': 't-draft', 'expired': 't-red', 'passed': 't-ok', 'failed': 't-red', 'scheduled': 't-draft', 'open': 't-wait', 'in_progress': 't-wait', 'done': 't-ok', 'accepted': 't-ok', 'installed': 't-ok', 'received': 't-ok', 'ordered': 't-wait', 'production': 't-wait', 'backorder': 't-wait', 'verified': 't-draft', 'to_measure': 't-draft', 'corrected': 't-ok', 'not_started': 't-draft', 'on_hold': 't-red', 'credit_open': 't-ok', 'credit_applied': 't-draft'}.get(state, 't-draft')"/>
+        <span t-attf-class="swd-tag #{tag_cls}">
+            <t t-if="state == 'signed'">Signed</t>
+            <t t-elif="state == 'approved'">Signed</t>
+            <t t-elif="state == 'closed'">Closed</t>
+            <t t-elif="state == 'sent'">Awaiting your signature</t>
+            <t t-elif="state == 'negotiation'">In negotiation</t>
+            <t t-elif="state == 'revision_requested'">Revision requested</t>
+            <t t-elif="state == 'rejected'">Declined</t>
+            <t t-elif="state == 'superseded'">Superseded</t>
+            <t t-elif="state == 'paid'">Paid</t>
+            <t t-elif="state == 'partially_paid'">Partially paid</t>
+            <t t-elif="state == 'invoiced'">Invoiced</t>
+            <t t-elif="state == 'partially_invoiced'">Partially invoiced</t>
+            <t t-elif="state == 'eligible'">Ready to bill</t>
+            <t t-elif="state == 'blocked'">On hold</t>
+            <t t-elif="state == 'planned'">Upcoming</t>
+            <t t-elif="state == 'not_paid'">Open</t>
+            <t t-elif="state == 'partial'">Partially paid</t>
+            <t t-elif="state == 'in_payment'">Payment received</t>
+            <t t-elif="state == 'reversed'">Reversed</t>
+            <t t-elif="state == 'approved_permit'">Approved</t>
+            <t t-elif="state == 'submitted'">Under review</t>
+            <t t-elif="state == 'corrections'">Corrections requested</t>
+            <t t-elif="state == 'draft'">In preparation</t>
+            <t t-elif="state == 'expired'">Expired</t>
+            <t t-elif="state == 'passed'">Passed</t>
+            <t t-elif="state == 'failed'">Failed</t>
+            <t t-elif="state == 'scheduled'">Scheduled</t>
+            <t t-elif="state == 'open'">Open</t>
+            <t t-elif="state == 'in_progress'">In progress</t>
+            <t t-elif="state == 'done'">Done</t>
+            <t t-elif="state == 'accepted'">Accepted</t>
+            <t t-elif="state == 'installed'">Installed</t>
+            <t t-elif="state == 'received'">Delivered</t>
+            <t t-elif="state == 'ordered'">Ordered</t>
+            <t t-elif="state == 'production'">In production</t>
+            <t t-elif="state == 'backorder'">Backorder</t>
+            <t t-elif="state == 'verified'">Measured</t>
+            <t t-elif="state == 'to_measure'">To measure</t>
+            <t t-elif="state == 'corrected'">Corrected</t>
+            <t t-elif="state == 'not_started'">Not started</t>
+            <t t-elif="state == 'on_hold'">On hold</t>
+            <t t-elif="state == 'credit_open'">Credit available</t>
+            <t t-elif="state == 'credit_applied'">Credit applied</t>
+            <t t-else="" t-out="state"/>
+        </span>
+    </template>
+
+    <template id="pane_bar">
+        <t t-set="pct_value" t-value="max(0.0, min(pct or 0.0, 100.0))"/>
+        <div class="swd-pane-row">
+            <div t-attf-class="swd-pane #{'amber' if amber else ''}"><i t-attf-style="width: #{'%.1f' % pct_value}%"/></div>
+            <div class="swd-pct" t-out="('%.0f' % (pct or 0.0)) + '%'"/>
+        </div>
+    </template>
+
+    <template id="fonts">
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"/>
+    </template>
+
+    <template id="swd_layout" name="SWD Client Portal Layout">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="title" t-value="(company.x_swd_short_name or company.name) + ' — Client Portal'"/>
+            <t t-set="accent" t-value="company.x_swd_accent_color or '#0E6F63'"/>
+            <t t-call="swd_portal.fonts"/>
+            <!-- Mismo modo de color que el usuario eligió en Odoo; sin elección, el del dispositivo -->
+            <t t-set="swd_scheme" t-value="request.httprequest.cookies.get('color_scheme') if request else False"/>
+            <div t-attf-class="swd-portal #{'swd-theme-dark' if swd_scheme == 'dark' else 'swd-theme-light' if swd_scheme == 'light' else ''}" t-attf-style="--edge: #{accent}">
+                <aside class="swd-rail">
+                    <a class="swd-brand" href="/my/swd?all=1">
+                        <t t-call="swd_portal.swd_mark"/>
+                        <div><b t-out="company.name"/><span><t t-if="company.x_swd_licenses" t-out="company.x_swd_licenses"/><t t-else="">Client portal</t></span></div>
+                    </a>
+                    <nav class="swd-nav">
+                        <div class="swd-nav-lbl">My account</div>
+                        <a t-attf-class="#{'sel' if page == 'projects' else ''}" t-att-aria-current="'page' if page == 'projects' else None" href="/my/swd?all=1"><t t-call="swd_portal.icon"><t t-set="name" t-value="'grid'"/></t><span>My projects</span></a>
+                        <t t-if="project">
+                            <div class="swd-nav-lbl" t-out="project.x_short_name or project.name"/>
+                            <a t-attf-class="#{'sel' if page == 'overview' else ''}" t-att-aria-current="'page' if page == 'overview' else None" t-attf-href="/my/swd/#{project.id}"><t t-call="swd_portal.icon"><t t-set="name" t-value="'home'"/></t><span>Overview</span></a>
+                            <t t-if="access.x_can_view_financials">
+                                <a t-attf-class="#{'sel' if page == 'contracts' else ''}" t-att-aria-current="'page' if page == 'contracts' else None" t-attf-href="/my/swd/#{project.id}/contracts"><t t-call="swd_portal.icon"><t t-set="name" t-value="'file'"/></t><span>Contracts</span></a>
+                                <a t-attf-class="#{'sel' if page == 'orders' else ''}" t-att-aria-current="'page' if page == 'orders' else None" t-attf-href="/my/swd/#{project.id}/orders"><t t-call="swd_portal.icon"><t t-set="name" t-value="'change'"/></t><span>Change orders</span>
+                                    <i t-if="pending_orders" class="swd-dot"/></a>
+                                <a t-attf-class="#{'sel' if page == 'payments' else ''}" t-att-aria-current="'page' if page == 'payments' else None" t-attf-href="/my/swd/#{project.id}/payments"><t t-call="swd_portal.icon"><t t-set="name" t-value="'card'"/></t><span>Payments</span></a>
+                            </t>
+                            <a t-if="has_units" t-attf-class="#{'sel' if page == 'schedule' else ''}" t-att-aria-current="'page' if page == 'schedule' else None" t-attf-href="/my/swd/#{project.id}/schedule"><t t-call="swd_portal.icon"><t t-set="name" t-value="'window'"/></t><span>Window &amp; door schedule</span></a>
+                            <a t-attf-class="#{'sel' if page == 'progress' else ''}" t-att-aria-current="'page' if page == 'progress' else None" t-attf-href="/my/swd/#{project.id}/progress"><t t-call="swd_portal.icon"><t t-set="name" t-value="'progress'"/></t><span>Progress</span></a>
+                            <a t-attf-class="#{'sel' if page == 'documents' else ''}" t-att-aria-current="'page' if page == 'documents' else None" t-attf-href="/my/swd/#{project.id}/documents"><t t-call="swd_portal.icon"><t t-set="name" t-value="'folder'"/></t><span>Documents</span></a>
+                            <div class="swd-nav-lbl">Help</div>
+                            <a t-attf-class="#{'sel' if page == 'contact' else ''}" t-att-aria-current="'page' if page == 'contact' else None" t-attf-href="/my/swd/#{project.id}/contact"><t t-call="swd_portal.icon"><t t-set="name" t-value="'chat'"/></t><span>Contact</span></a>
+                        </t>
+                        <div class="swd-nav-lbl">My access</div>
+                        <a href="/my/security"><t t-call="swd_portal.icon"><t t-set="name" t-value="'lock'"/></t><span>Password and security</span></a>
+                        <a href="/web/session/logout" class="swd-logout"><t t-call="swd_portal.icon"><t t-set="name" t-value="'out'"/></t><span>Sign out</span></a>
+                    </nav>
+                    <div class="swd-rail-foot">
+                        <t t-out="partner.commercial_partner_id.name"/><br/>
+                        <t t-out="len(accesses)"/> <t t-if="len(accesses) == 1">project</t><t t-else="">projects</t>
+                    </div>
+                </aside>
+                <div class="swd-main">
+                    <header class="swd-top">
+                        <div>
+                            <h1 t-out="swd_title or ''"/>
+                            <div class="swd-sub" t-out="swd_sub or ''"/>
+                        </div>
+                        <div class="swd-spacer"/>
+                        <select t-if="project and len(accesses) &gt; 1" class="swd-psel" data-swd-switch="1" aria-label="Project">
+                            <t t-foreach="accesses" t-as="acc">
+                                <option t-att-value="'/my/swd/%s' % acc.x_project_id.id" t-att-selected="acc.x_project_id == project"
+                                        t-out="acc.x_project_id.name"/>
+                            </t>
+                        </select>
+                        <div class="swd-lang">
+                            <a t-attf-class="#{'sel' if lang_code == 'en' else ''}" t-attf-href="/my/swd/lang/en?redirect=#{request.httprequest.path}">EN</a>
+                            <a t-attf-class="#{'sel' if lang_code == 'es' else ''}" t-attf-href="/my/swd/lang/es?redirect=#{request.httprequest.path}">ES</a>
+                        </div>
+                        <div class="swd-avatar" t-out="''.join(w[:1] for w in (partner.name or '?').split()[:2]).upper()"/>
+                    </header>
+                    <div class="swd-wrap">
+                        <t t-out="0"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

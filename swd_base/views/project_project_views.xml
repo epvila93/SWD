@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_project_view_list" model="ir.ui.view">
+        <field name="name">project.project.swd.list</field>
+        <field name="model">project.project</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="x_code"/>
+                <field name="name"/>
+                <field name="partner_id" string="Client"/>
+                <field name="x_property_id"/>
+                <field name="x_project_type" optional="show"/>
+                <field name="user_id" string="Manager" widget="many2one_avatar_user" optional="show"/>
+                <field name="x_physical_status" widget="badge" width="185px"
+                       decoration-success="x_physical_status == 'completed'"
+                       decoration-warning="x_physical_status == 'on_hold'"
+                       decoration-info="x_physical_status == 'in_progress'"/>
+                <field name="x_target_date" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="swd_project_view_form" model="ir.ui.view">
+        <field name="name">project.project.swd.form</field>
+        <field name="model">project.project</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Project" class="o_swd_wide">
+                <header>
+                    <field name="x_physical_status" widget="statusbar" options="{'clickable': '1'}"
+                           statusbar_visible="preparation,in_progress,substantially_complete,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <div class="oe_title mw-100">
+                        <field name="x_code" readonly="1" class="text-muted"/>
+                        <h1><field name="name" placeholder="19 Sandpiper Curve — Exterior envelope"/></h1>
+                    </div>
+                    <group name="swd_head">
+                        <group name="swd_head_client">
+                            <field name="x_is_swd" invisible="1"/>
+                            <field name="partner_id" string="Client" required="1"/>
+                            <field name="x_property_id" required="1"/>
+                            <field name="x_project_type"/>
+                        </group>
+                        <group name="swd_head_status">
+                            <field name="user_id" string="Project manager" widget="many2one_avatar_user"/>
+                            <field name="x_start_date"/>
+                            <field name="x_target_date"/>
+                        </group>
+                    </group>
+                    <notebook name="swd_notebook">
+                        <page string="Details" name="swd_details">
+                            <group>
+                                <group>
+                                    <field name="x_property_address"/>
+                                    <field name="x_permit_authority"/>
+                                    <field name="x_duration_text"/>
+                                </group>
+                                <group>
+                                    <field name="x_short_name"/>
+                                    <field name="x_documentary_status"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="x_status_note" placeholder="What the client sees about blockers (backorder, building review)…"/>
+                                <field name="description" string="Description"/>
+                            </group>
+                            <separator string="Portal access" groups="swd_base.group_swd_sales"/>
+                            <field name="x_portal_access_ids" context="{'default_x_project_id': id}" groups="swd_base.group_swd_sales">
+                                <list editable="bottom" decoration-muted="not x_active">
+                                    <field name="x_partner_id"/>
+                                    <field name="x_role"/>
+                                    <field name="x_email_docs" widget="boolean_toggle"/>
+                                    <field name="x_can_view_financials" widget="boolean_toggle"/>
+                                    <field name="x_can_sign" widget="boolean_toggle"/>
+                                    <field name="x_user_id" readonly="1" optional="hide"/>
+                                    <field name="x_active" widget="boolean_toggle" readonly="1"/>
+                                    <field name="x_revoked_date" optional="hide"/>
+                                    <button name="action_invite" type="object" string="Invite" icon="fa-envelope" invisible="x_user_id"/>
+                                    <button name="action_revoke" type="object" string="Revoke" icon="fa-ban" invisible="not x_active"/>
+                                    <button name="action_restore" type="object" string="Restore" icon="fa-undo" invisible="x_active"/>
+                                </list>
+                            </field>
+                            <p class="text-muted small" groups="swd_base.group_swd_sales">Access is granted per project and contact. Revoking takes effect immediately on the portal.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_project_view_search" model="ir.ui.view">
+        <field name="name">project.project.swd.search</field>
+        <field name="model">project.project</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('x_code', 'ilike', self)]"/>
+                <field name="partner_id" string="Client"/>
+                <field name="x_property_id"/>
+                <field name="user_id" string="Manager"/>
+                <filter name="active_work" string="Active work" domain="[('x_physical_status', 'in', ('preparation', 'not_started', 'in_progress', 'on_hold', 'substantially_complete'))]"/>
+                <filter name="completed" string="Work completed" domain="[('x_physical_status', '=', 'completed')]"/>
+                <filter name="closeout" string="Closeout pending" domain="[('x_documentary_status', '=', 'pending_closeout')]"/>
+                <group>
+                    <filter name="group_client" string="Client" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_status" string="Physical status" context="{'group_by': 'x_physical_status'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'x_project_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_swd', '=', True)]</field>
+        <field name="context">{'default_x_is_swd': True}</field>
+        <field name="search_view_id" ref="swd_project_view_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('swd_project_view_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('swd_project_view_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Open the first project</p>
+            <p>Each property file groups its contracts, change orders, payments, purchases and progress.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_swd_projects" name="All projects" parent="menu_swd_files" action="action_swd_project" sequence="10"/>
+</odoo>

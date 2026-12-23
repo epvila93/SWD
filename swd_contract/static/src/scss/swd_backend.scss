@@ -1,0 +1,92 @@
+// Piezas propias dentro de los formularios de Odoo, con el mismo lenguaje del portal (Carbon).
+// Los colores van en variables: el modo oscuro (web.assets_web_dark) las cambia.
+:root {
+    --swd-fill: #0E6F63;
+    --swd-danger: #DA1E28;
+    --swd-line: #DCE6E4;
+    --swd-glass: #DFE9E7;
+    --swd-paper: #ECF2F1;
+    --swd-muted: #435C57;
+}
+
+.o_swd_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 8px 0 24px;
+
+    .o_swd_kpi {
+        padding: 12px 16px;
+        background: var(--swd-paper);
+        border-radius: 6px;
+
+        > span { display: block; font-size: 12px; color: var(--swd-muted); }
+        .o_field_widget, .o_field_monetary { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+        &.o_swd_due .o_field_widget { color: var(--swd-danger); }
+    }
+}
+
+.o_swd_due_note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin: -16px 0 24px;
+    color: var(--swd-muted);
+
+    .o_swd_late { color: var(--swd-danger); }
+}
+
+.o_swd_tab_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.o_swd_pane {
+    position: relative;
+    height: 8px;
+    background: var(--swd-glass);
+    border-radius: 4px;
+    overflow: hidden;
+
+    i, .o_swd_fill { position: absolute; inset: 0 auto 0 0; background: var(--swd-fill); display: block; }
+}
+
+.o_swd_ledger td { vertical-align: top; }
+
+// Proyecto, contrato y orden de cambio llevan tablas anchas: el historial va
+// debajo hasta que la pantalla da para las dos columnas sin cortar pestañas.
+@media (max-width: 1799.98px) {
+    .o_form_view.o_swd_wide.o_xxl_form_view, .o_swd_wide .o_form_view.o_xxl_form_view {
+        .o_form_renderer {
+            flex-direction: column;
+            flex-wrap: nowrap !important;
+            height: auto !important;
+            overflow: visible;
+        }
+
+        .o_form_sheet_bg {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: none;
+            overflow: visible;
+        }
+
+        .o_form_sheet {
+            max-width: none;
+        }
+
+        .o-mail-Form-chatter.o-aside {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: none;
+            height: auto;
+            border-left: 0;
+        }
+
+        .o_content {
+            overflow: auto;
+        }
+    }
+}

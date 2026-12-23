@@ -1,0 +1,272 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* swd_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:04+0000\n"
+"PO-Revision-Date: 2026-12-20 20:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish (US)\n"
+"Language: es_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "%s past due"
+msgstr "%s vencidos"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Active projects"
+msgstr "Proyectos activos"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "Add product"
+msgstr "Agregar producto"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Approved estimates to convert"
+msgstr "Estimados aprobados por convertir"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Change orders waiting for the client"
+msgstr "Órdenes de cambio en espera del cliente"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Client notes to answer"
+msgstr "Notas de clientes por responder"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Collected"
+msgstr "Cobrado"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Company documents expired or about to expire"
+msgstr "Documentos de la empresa vencidos o por vencer"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "Confirmed payments applied"
+msgstr "Pagos confirmados aplicados"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Contracted"
+msgstr "Contratado"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Contracts waiting for signature"
+msgstr "Contratos en espera de firma"
+
+#. module: swd_dashboard
+#: model:ir.model.fields,field_description:swd_dashboard.field_project_project__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Estimates waiting for the client"
+msgstr "Estimados en espera del cliente"
+
+#. module: swd_dashboard
+#: model:ir.model.fields,field_description:swd_dashboard.field_project_project__id
+msgid "ID"
+msgstr "ID"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Late supplier orders"
+msgstr "Pedidos atrasados a proveedores"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Measurements changed after ordering"
+msgstr "Medidas cambiadas después de pedir"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Milestones ready to invoice"
+msgstr "Hitos listos para facturar"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Needs attention"
+msgstr "Requiere atención"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "New change order"
+msgstr "Nueva orden de cambio"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "New client"
+msgstr "Nuevo cliente"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "New estimate"
+msgstr "Nuevo estimado"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "New project"
+msgstr "Nuevo proyecto"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "No active projects. Create the first one with “New project”."
+msgstr "No hay proyectos activos. Cree el primero con “Nuevo proyecto”."
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "Not necessarily due today"
+msgstr "No necesariamente vence hoy"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "Not yet invoiced"
+msgstr "Por facturar"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Nothing needs attention today."
+msgstr "Hoy no hay nada pendiente."
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "Nothing past due"
+msgstr "Nada vencido"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+#: model:ir.actions.client,name:swd_dashboard.action_swd_dashboard
+#: model:ir.ui.menu,name:swd_dashboard.menu_swd_dashboard
+msgid "Office console"
+msgstr "Consola de oficina"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "Open invoices"
+msgstr "Facturas abiertas"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Open punch list items"
+msgstr "Pendientes de obra abiertos"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "Payments to verify"
+msgstr "Pagos por verificar"
+
+#. module: swd_dashboard
+#: model_terms:ir.ui.view,arch_db:swd_dashboard.swd_project_view_list_pane
+msgid "Physical"
+msgstr "Físico"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+#: model:ir.model,name:swd_dashboard.model_project_project
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.js:0
+msgid "Record payment"
+msgstr "Registrar pago"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Status"
+msgstr "Estado"
+
+#. module: swd_dashboard
+#. odoo-python
+#: code:addons/swd_dashboard/models/project_project.py:0
+msgid "The office console is for sales, accounting and managers."
+msgstr "La consola de oficina es para ventas, contabilidad y gerencia."
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Urgent"
+msgstr "Urgente"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Value"
+msgstr "Valor"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "Work done"
+msgstr "Avance"
+
+#. module: swd_dashboard
+#. odoo-javascript
+#: code:addons/swd_dashboard/static/src/dashboard/swd_dashboard.xml:0
+msgid "· cut-off"
+msgstr "· fecha de corte"

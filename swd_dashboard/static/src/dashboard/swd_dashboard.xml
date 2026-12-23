@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="swd_dashboard.Dashboard">
+        <!-- Odoo fija overflow:hidden en .o_action (escritorio); por eso el desplazamiento va en un contenedor propio. -->
+        <div class="o_action"><div class="o_swd_console">
+            <t t-if="state.data">
+                <t t-set="data" t-value="state.data"/>
+                <div class="o_swd_head">
+                    <div class="o_swd_head_title">
+                        <h2>Office console</h2>
+                        <div class="o_swd_sub"><t t-esc="data.company"/> · cut-off <t t-esc="this.cutoff"/></div>
+                    </div>
+                    <div class="o_swd_quick">
+                        <button t-foreach="quickActions" t-as="qa" t-key="qa.kind" class="btn btn-secondary"
+                                t-on-click="() => this.quick(qa.kind)" t-esc="qa.label"/>
+                        <button t-if="data.allowed.includes('estimate')" class="btn btn-secondary o_swd_strong"
+                                t-on-click="() => this.quick('estimate')">New estimate</button>
+                        <button t-if="data.allowed.includes('file')" class="btn btn-primary"
+                                t-on-click="() => this.quick('file')">New project</button>
+                    </div>
+                </div>
+
+                <section class="o_swd_card o_swd_statement" aria-labelledby="swd-contracted">
+                    <div class="o_swd_statement_main">
+                        <h3 id="swd-contracted" class="o_swd_sub">Contracted</h3>
+                        <div class="o_swd_total" t-esc="money(data.totals.current)"/>
+                        <div class="o_swd_stack" aria-hidden="true">
+                            <i t-foreach="account" t-as="part" t-key="part.key" t-attf-class="is_{{ part.key }}" t-attf-style="width: {{ part.width }}%"/>
+                        </div>
+                    </div>
+                    <dl class="o_swd_legend">
+                        <div t-foreach="account" t-as="part" t-key="part.key" t-attf-class="{{ part.alert ? 'o_swd_alert' : '' }}">
+                            <dt><i t-attf-class="is_{{ part.key }}"/><t t-esc="part.label"/></dt>
+                            <dd t-esc="money(part.value)"/>
+                            <span t-if="part.hint" class="o_swd_sub" t-esc="part.hint"/>
+                        </div>
+                    </dl>
+                </section>
+
+                <section t-if="data.attention.length" class="o_swd_card" aria-labelledby="swd-attention">
+                    <div class="o_swd_card_h"><h3 id="swd-attention">Needs attention</h3></div>
+                    <button t-foreach="data.attention" t-as="item" t-key="item.kind" type="button"
+                            t-attf-class="o_swd_todo o_swd_todo_{{ item.level }}" t-att-disabled="!item.can_open"
+                            t-on-click="() => this.openAlert(item.kind)">
+                        <span class="o_swd_todo_count" t-esc="item.count"/>
+                        <span class="o_swd_todo_text"><b><t t-esc="item.label"/>
+                            <span t-if="item.level === 'danger'" class="o_swd_urgent">Urgent</span></b><small t-if="item.detail" t-esc="item.detail"/></span>
+                        <span t-if="item.amount" class="o_swd_todo_amount" t-esc="money(item.amount)"/>
+                        <i t-if="item.can_open" class="fa fa-angle-right" aria-hidden="true"/>
+                    </button>
+                </section>
+                <div t-else="" class="o_swd_card o_swd_empty">Nothing needs attention today.</div>
+
+                <section class="o_swd_card" aria-labelledby="swd-projects">
+                    <div class="o_swd_card_h"><h3 id="swd-projects">Active projects</h3></div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 o_swd_projects">
+                            <thead><tr>
+                                <th>Project</th><th>Status</th>
+                                <th class="text-end">Value</th><th class="text-end">Collected</th>
+                                <th class="text-end">Balance</th><th class="o_swd_bar_col">Paid</th><th class="o_swd_bar_col">Work done</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="data.projects" t-as="row" t-key="row.id" class="o_swd_row" t-on-click="() => this.openProject(row.id)">
+                                    <td>
+                                        <button type="button" class="o_swd_link" t-esc="row.name" t-on-click.stop="() => this.openProject(row.id)"/>
+                                        <div class="o_swd_sub"><t t-esc="row.code"/> · <t t-esc="row.client"/></div>
+                                    </td>
+                                    <td><span class="o_swd_tag" t-esc="row.status"/></td>
+                                    <td class="text-end o_swd_num" t-esc="money(row.fin.current)"/>
+                                    <td class="text-end o_swd_num" t-esc="money(row.fin.applied)"/>
+                                    <td class="text-end o_swd_num" t-esc="money(row.fin.contract_balance)"/>
+                                    <td><PaneBar value="row.fin.paid_pct"/></td>
+                                    <td><PaneBar value="row.progress" amber="true"/></td>
+                                </tr>
+                                <tr t-if="!data.projects.length"><td colspan="7" class="o_swd_empty">No active projects. Create the first one with “New project”.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </t>
+        </div></div>
+    </t>
+</templates>

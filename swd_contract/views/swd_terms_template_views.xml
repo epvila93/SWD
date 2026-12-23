@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_terms_template_view_list" model="ir.ui.view">
+        <field name="name">swd.terms.template.list</field>
+        <field name="model">swd.terms.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="x_sequence" widget="handle"/>
+                <field name="x_name"/>
+                <field name="x_schedule_label"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_terms_template_view_form" model="ir.ui.view">
+        <field name="name">swd.terms.template.form</field>
+        <field name="model">swd.terms.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="x_name"/></h1></div>
+                    <notebook>
+                        <page string="Payment schedule" name="schedule">
+                            <field name="x_milestone_ids">
+                                <list editable="bottom">
+                                    <field name="x_sequence" widget="handle"/>
+                                    <field name="x_name"/>
+                                    <field name="x_percent" sum="Total"/>
+                                    <field name="x_trigger_type"/>
+                                    <field name="x_trigger_note"/>
+                                    <field name="x_due_days"/>
+                                    <field name="x_due_business_days" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Texts" name="texts">
+                            <group>
+                                <field name="x_scope_html"/>
+                                <field name="x_exclusions_html"/>
+                                <field name="x_warranty_html"/>
+                                <field name="x_terms_html"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_terms_template" model="ir.actions.act_window">
+        <field name="name">Contract templates</field>
+        <field name="res_model">swd.terms.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

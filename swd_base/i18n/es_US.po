@@ -1,0 +1,1285 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* swd_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:43+0000\n"
+"PO-Revision-Date: 2026-12-21 13:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: swd_base
+#. odoo-python
+#: code:addons/swd_base/models/swd_portal_access.py:0
+msgid "%s needs an email to receive the portal invitation."
+msgstr ""
+"%s necesita un correo electrónico para recibir la invitación al portal."
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "19 Sandpiper Curve — Exterior envelope"
+msgstr "19 Sandpiper Curve — Envolvente exterior"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_form
+msgid "19 Sandpiper Curve, Palm Shores"
+msgstr "19 Sandpiper Curve, Palm Shores"
+
+#. module: swd_base
+#: model_terms:ir.actions.act_window,help:swd_base.action_swd_property
+msgid ""
+"A property can hold several projects over time; each project keeps its own "
+"contracts."
+msgstr ""
+"Una propiedad puede tener varios proyectos a lo largo del tiempo; cada "
+"proyecto conserva sus propios contratos."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_accent_color
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_accent_color
+msgid "Accent color"
+msgstr "Color de acento"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid ""
+"Access is granted per project and contact. Revoking takes effect immediately"
+" on the portal."
+msgstr ""
+"El acceso se otorga por proyecto y contacto. La revocación se aplica de "
+"inmediato en el portal."
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_property__x_notes
+msgid "Access, schedules and building requirements."
+msgstr "Acceso, horarios y requisitos del edificio."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_account_masked
+msgid "Account masked"
+msgstr "Cuenta enmascarada"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_bank_account
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_bank_account
+msgid "Account number"
+msgstr "Número de cuenta"
+
+#. module: swd_base
+#: model:res.groups,name:swd_base.group_swd_accounting
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_needaction
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_needaction
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_active
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Active work"
+msgstr "Trabajo activo"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ícono del tipo de actividad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_property_address
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_form
+msgid "Address"
+msgstr "Dirección"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_projects
+msgid "All projects"
+msgstr "Todos los proyectos"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_form
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_association_id
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__association
+msgid "Association / HOA"
+msgstr "Asociación / HOA"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_attachment_count
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_attachment_count
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_attachment_count
+msgid "Attachment Count"
+msgstr "Cantidad de adjuntos"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_signer_name
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_signer_name
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_can_sign
+msgid "Authorized signer"
+msgstr "Firmante autorizado"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_bank_name
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_bank_name
+msgid "Bank name"
+msgstr "Nombre del banco"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_finance
+msgid "Billing & payments"
+msgstr "Facturación y pagos"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Branding"
+msgstr "Imagen de marca"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_building_manager_id
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_portal_access__x_role__manager
+msgid "Building manager"
+msgstr "Administrador del edificio"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_markup_cap
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_markup_cap
+msgid "CO markup cap (%)"
+msgstr "Tope de margen de OC (%)"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_kind__certificate
+msgid "Certificate"
+msgstr "Certificado"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Change order markup"
+msgstr "Margen de la orden de cambio"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_res_company__x_swd_markup_cap
+#: model:ir.model.fields,help:swd_base.field_res_config_settings__x_swd_markup_cap
+msgid ""
+"Change orders above this markup show a warning: most contracts cap overhead "
+"and profit."
+msgstr ""
+"Las órdenes de cambio con un margen superior a este muestran una "
+"advertencia: la mayoría de los contratos limitan los gastos generales y la "
+"utilidad."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_city
+msgid "City"
+msgstr "Ciudad"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__client
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_list
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Client"
+msgstr "Cliente"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_swd_portal_access
+msgid "Client Portal Access"
+msgstr "Acceso al portal del cliente"
+
+#. module: swd_base
+#: model:ir.actions.act_window,name:swd_base.action_swd_client
+#: model:ir.ui.menu,name:swd_base.menu_swd_clients
+msgid "Clients"
+msgstr "Clientes"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Clients receive estimates from this address and reply to it"
+msgstr "Los clientes reciben los estimados desde este correo y responden a él"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_documentary_status__pending_closeout
+msgid "Closeout documents pending"
+msgstr "Documentos de cierre pendientes"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Closeout pending"
+msgstr "Cierre pendiente"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_property__x_property_type__commercial
+msgid "Commercial"
+msgstr "Comercial"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_company_id
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Company identity"
+msgstr "Identidad de la compañía"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_target_date
+msgid "Completion target"
+msgstr "Meta de finalización"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_swd_compliance_doc
+msgid "Compliance Document (insurance, license, exemption)"
+msgstr "Documento de cumplimiento (seguro, licencia, exención)"
+
+#. module: swd_base
+#: model:ir.actions.act_window,name:swd_base.action_swd_compliance_doc
+#: model:ir.ui.menu,name:swd_base.menu_swd_compliance
+msgid "Compliance documents"
+msgstr "Documentos de cumplimiento"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__condo
+msgid "Condominium"
+msgstr "Condominio"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_property__x_property_type__condo
+msgid "Condominium unit"
+msgstr "Unidad de condominio"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_search
+msgid "Condominiums"
+msgstr "Condominios"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_config
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_root
+#: model:res.groups.privilege,name:swd_base.privilege_swd_construction
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+#: model_terms:ir.ui.view,arch_db:swd_base.res_partner_view_form_swd
+msgid "Construction"
+msgstr "Construcción"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__construction
+msgid "Construction / remodeling"
+msgstr "Construcción / remodelación"
+
+#. module: swd_base
+#: model:res.groups.privilege,name:swd_base.privilege_swd_accounting
+msgid "Construction Accounting"
+msgstr "Contabilidad de obra"
+
+#. module: swd_base
+#: model:res.groups.privilege,name:swd_base.privilege_swd_purchasing
+msgid "Construction Purchasing"
+msgstr "Compras de obra"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_partner__x_swd_role
+#: model:ir.model.fields,field_description:swd_base.field_res_users__x_swd_role
+msgid "Construction role"
+msgstr "Rol en la obra"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_start_date
+msgid "Construction start"
+msgstr "Inicio de obra"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_res_partner
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_partner_id
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_partner__x_swd_licenses
+#: model:ir.model.fields,field_description:swd_base.field_res_users__x_swd_licenses
+msgid "Contractor licenses"
+msgstr "Licencias de contratista"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_commercial
+msgid "Contracts & changes"
+msgstr "Contratos y cambios"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_res_partner__x_swd_email_docs
+#: model:ir.model.fields,help:swd_base.field_res_users__x_swd_email_docs
+#: model:ir.model.fields,help:swd_base.field_swd_portal_access__x_email_docs
+msgid ""
+"Contracts, change orders and project updates are also emailed. The client "
+"can change it on the portal."
+msgstr ""
+"También se le envían por correo contratos, órdenes de cambio y avances. El "
+"cliente puede cambiarlo en el portal."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_country_id
+msgid "Country"
+msgstr "País"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__create_uid
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__create_uid
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__create_date
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__create_date
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_status__current
+msgid "Current"
+msgstr "Vigente"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_days_left
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_compliance_doc_view_list
+msgid "Days left"
+msgstr "Días restantes"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_default_markup
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_default_markup
+msgid "Default CO markup (%)"
+msgstr "Margen predeterminado de OC (%)"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Default markup and the cap agreed in contract addenda"
+msgstr "Margen predeterminado y el tope acordado en los anexos del contrato"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Description"
+msgstr "Descripción"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Details"
+msgstr "Detalles"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__display_name
+#: model:ir.model.fields,field_description:swd_base.field_res_company__display_name
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:swd_base.field_res_partner__display_name
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__display_name
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__display_name
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_name
+msgid "Document"
+msgstr "Documento"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_documentary_status
+msgid "Documentary status"
+msgstr "Estado documental"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_documentary_status__complete
+msgid "Documentation complete"
+msgstr "Documentación completa"
+
+#. module: swd_base
+#: model_terms:ir.actions.act_window,help:swd_base.action_swd_project
+msgid ""
+"Each property file groups its contracts, change orders, payments, purchases "
+"and progress."
+msgstr ""
+"Cada expediente de propiedad agrupa sus contratos, órdenes de cambio, pagos,"
+" compras y avance."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_email_docs
+msgid "Emails"
+msgstr "Correos"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__engineer
+msgid "Engineer / architect"
+msgstr "Ingeniero / arquitecto"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_duration_text
+msgid "Estimated duration"
+msgstr "Duración estimada"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Estimates"
+msgstr "Estimados"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_res_company__x_swd_estimate_email
+#: model:ir.model.fields,help:swd_base.field_res_config_settings__x_swd_estimate_email
+msgid "Estimates are sent from this address and replies come back to it."
+msgstr "Los estimados salen de este correo y las respuestas regresan a él."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_estimate_email
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_estimate_email
+msgid "Estimates email"
+msgstr "Correo de estimados"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_estimate_from
+msgid "Estimates sender"
+msgstr "Remitente de estimados"
+
+#. module: swd_base
+#: model:res.groups,comment:swd_base.group_swd_sales
+msgid ""
+"Estimates, contracts, change orders and drafts; publishes authorized "
+"information."
+msgstr ""
+"Estimados, contratos, órdenes de cambio y borradores; publica la información"
+" autorizada."
+
+#. module: swd_base
+#: model:res.groups,comment:swd_base.group_swd_manager
+msgid "Everything, including approvals, costs and profitability."
+msgstr "Todo, incluidas las aprobaciones, los costos y la rentabilidad."
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_kind__exemption
+msgid "Exemption"
+msgstr "Exención"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_expenses
+msgid "Expenses"
+msgstr "Gastos"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_status__expired
+msgid "Expired"
+msgstr "Vencido"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_expiration_date
+msgid "Expires"
+msgstr "Vence"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_status__expiring
+msgid "Expiring soon"
+msgstr "Por vencer"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_project_project__x_status_note
+msgid ""
+"Explains blockers (backorder, building review) without promising dates."
+msgstr ""
+"Explica los obstáculos (pedido pendiente, revisión del edificio) sin "
+"prometer fechas."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_attachment_id
+msgid "File"
+msgstr "Expediente"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_code
+msgid "File code"
+msgstr "Código del expediente"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_follower_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_follower_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_partner_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_partner_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_property__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ícono Font Awesome, p. ej., fa-tasks"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_full_address
+msgid "Full address"
+msgstr "Dirección completa"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_granted_by_id
+msgid "Granted by"
+msgstr "Otorgado por"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__has_message
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__has_message
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_holder_id
+msgid "Holder"
+msgstr "Titular"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__id
+#: model:ir.model.fields,field_description:swd_base.field_res_company__id
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__id
+#: model:ir.model.fields,field_description:swd_base.field_res_partner__id
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__id
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__id
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__id
+msgid "ID"
+msgstr "ID"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_exception_icon
+msgid "Icon"
+msgstr "Ícono"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_property__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ícono que indica una actividad de excepción."
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__message_needaction
+#: model:ir.model.fields,help:swd_base.field_swd_portal_access__message_needaction
+#: model:ir.model.fields,help:swd_base.field_swd_property__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__message_has_error
+#: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__message_has_sms_error
+#: model:ir.model.fields,help:swd_base.field_swd_portal_access__message_has_error
+#: model:ir.model.fields,help:swd_base.field_swd_portal_access__message_has_sms_error
+#: model:ir.model.fields,help:swd_base.field_swd_property__message_has_error
+#: model:ir.model.fields,help:swd_base.field_swd_property__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_physical_status__in_progress
+msgid "In progress"
+msgstr "En curso"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__inspector
+msgid "Inspector / authority"
+msgstr "Inspector / autoridad"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__install_only
+msgid "Installation only"
+msgstr "Solo instalación"
+
+#. module: swd_base
+#: model:res.groups,name:swd_base.group_swd_installer
+msgid "Installer / Crew"
+msgstr "Instalador / cuadrilla"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_kind__insurance
+msgid "Insurance"
+msgstr "Seguro"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Invite"
+msgstr "Invitar"
+
+#. module: swd_base
+#: model:res.groups,comment:swd_base.group_swd_accounting
+msgid ""
+"Invoices, payments, allocations, credit notes. Cannot edit signed scope."
+msgstr ""
+"Facturas, pagos, asignaciones y notas de crédito. No puede editar el alcance"
+" firmado."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_is_follower
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_is_follower
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_kind
+msgid "Kind"
+msgstr "Clase"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__write_uid
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__write_uid
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__write_date
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__write_date
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_kind__license
+msgid "License"
+msgstr "Licencia"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__contractor
+msgid "Licensed contractor"
+msgstr "Contratista con licencia"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_licenses
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_licenses
+msgid "Licenses"
+msgstr "Licencias"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_list
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Manager"
+msgstr "Gerente"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_operations
+msgid "Materials & site"
+msgstr "Materiales y obra"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_has_error
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_has_error
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_property__x_property_type__multifamily
+msgid "Multi-family / duplex"
+msgstr "Multifamiliar / dúplex"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la próxima actividad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la próxima actividad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la próxima actividad"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_physical_status__not_started
+msgid "Not started"
+msgstr "No iniciado"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_needaction_counter
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_needaction_counter
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_has_error_counter
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_has_error_counter
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__message_needaction_counter
+#: model:ir.model.fields,help:swd_base.field_swd_portal_access__message_needaction_counter
+#: model:ir.model.fields,help:swd_base.field_swd_property__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__message_has_error_counter
+#: model:ir.model.fields,help:swd_base.field_swd_portal_access__message_has_error_counter
+#: model:ir.model.fields,help:swd_base.field_swd_property__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_physical_status__on_hold
+msgid "On hold"
+msgstr "En espera"
+
+#. module: swd_base
+#: model:res.groups,comment:swd_base.group_swd_installer
+msgid "Only assigned tasks, labor days, checklists, photos and notes."
+msgstr ""
+"Solo tareas asignadas, días de trabajo, listas de verificación, fotos y "
+"notas."
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_documentary_status__open
+msgid "Open"
+msgstr "Abierto"
+
+#. module: swd_base
+#: model_terms:ir.actions.act_window,help:swd_base.action_swd_project
+msgid "Open the first project"
+msgstr "Abra el primer proyecto"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_kind__other
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_property__x_property_type__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_partner__x_swd_property_ids
+#: model:ir.model.fields,field_description:swd_base.field_res_users__x_swd_property_ids
+msgid "Owned properties"
+msgstr "Propiedades que posee"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_portal_access__x_role__owner
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_search
+msgid "Owner"
+msgstr "Propietario"
+
+#. module: swd_base
+#: model:res.groups,name:swd_base.group_swd_manager
+msgid "Owner / Manager"
+msgstr "Propietario / administrador"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_partner_id
+msgid "Owner / legal client"
+msgstr "Propietario / cliente legal"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__representative
+msgid "Owner representative"
+msgstr "Representante del propietario"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_form
+msgid "Ownership"
+msgstr "Titularidad"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Payment instructions"
+msgstr "Instrucciones de pago"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_fraud_phone
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_fraud_phone
+msgid "Payment verification phone"
+msgstr "Teléfono de verificación de pagos"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_permit_authority
+msgid "Permit authority"
+msgstr "Autoridad de permisos"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_physical_status
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Physical status"
+msgstr "Estado físico"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_reference
+msgid "Policy / number"
+msgstr "Póliza / número"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_portal_access_ids
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Portal access"
+msgstr "Acceso al portal"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_user_id
+msgid "Portal user"
+msgstr "Usuario del portal"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_project_project
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_is_swd
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_project_id
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_project_count
+msgid "Project count"
+msgstr "Cantidad de proyectos"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Project manager"
+msgstr "Gerente de proyecto"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_project_type
+msgid "Project type"
+msgstr "Tipo de proyecto"
+
+#. module: swd_base
+#. odoo-python
+#: code:addons/swd_base/models/swd_property.py:0
+#: model:ir.actions.act_window,name:swd_base.action_swd_project
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_project_ids
+#: model:ir.ui.menu,name:swd_base.menu_swd_files
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_form
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_list
+msgid "Projects"
+msgstr "Proyectos"
+
+#. module: swd_base
+#. odoo-python
+#: code:addons/swd_base/models/res_partner.py:0
+#: model:ir.actions.act_window,name:swd_base.action_swd_property
+#: model:ir.ui.menu,name:swd_base.menu_swd_properties
+#: model_terms:ir.ui.view,arch_db:swd_base.res_partner_view_form_swd
+msgid "Properties"
+msgstr "Propiedades"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_swd_property
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_property_id
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_name
+msgid "Property"
+msgstr "Propiedad"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_partner__x_swd_property_count
+#: model:ir.model.fields,field_description:swd_base.field_res_users__x_swd_property_count
+msgid "Property count"
+msgstr "Cantidad de propiedades"
+
+#. module: swd_base
+#: model:res.groups,name:swd_base.group_swd_purchasing
+msgid "Purchasing"
+msgstr "Compras"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__rating_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__rating_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__rating_ids
+msgid "Ratings"
+msgstr "Calificaciones"
+
+#. module: swd_base
+#: model_terms:ir.actions.act_window,help:swd_base.action_swd_property
+msgid "Register the first property"
+msgstr "Registrar la primera propiedad"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__repair
+msgid "Repair / service"
+msgstr "Reparación / servicio"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_reporting
+msgid "Reports"
+msgstr "Informes"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_portal_access__x_role__representative
+msgid "Representative"
+msgstr "Representante"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_required_for_contracts
+msgid "Required to sign new contracts"
+msgstr "Requerido para firmar contratos nuevos"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Revoke"
+msgstr "Revocar"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_revoked_date
+msgid "Revoked on"
+msgstr "Revocado el"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_role
+msgid "Role"
+msgstr "Rol"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_routing_masked
+msgid "Routing masked"
+msgstr "Ruta enmascarada"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_bank_routing
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_bank_routing
+msgid "Routing number"
+msgstr "Número de ruta"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_has_sms_error
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__message_has_sms_error
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: swd_base
+#: model:ir.module.category,name:swd_base.module_category_swd
+msgid "SWD Construction"
+msgstr "SWD Construcción"
+
+#. module: swd_base
+#: model:res.groups,name:swd_base.group_swd_sales
+msgid "Sales / Administration"
+msgstr "Ventas / administración"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__x_can_view_financials
+msgid "Sees contracts & payments"
+msgstr "Ve contratos y pagos"
+
+#. module: swd_base
+#: model:ir.actions.act_window,name:swd_base.action_swd_settings
+#: model:ir.ui.menu,name:swd_base.menu_swd_settings
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_short_name
+#: model:ir.model.fields,field_description:swd_base.field_res_company__x_swd_short_name
+#: model:ir.model.fields,field_description:swd_base.field_res_config_settings__x_swd_short_name
+msgid "Short name"
+msgstr "Nombre corto"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_portal_visible
+msgid "Show on client portal"
+msgstr "Mostrar en el portal del cliente"
+
+#. module: swd_base
+#: model:res.groups,name:swd_base.group_swd_standard_apps
+msgid "Show standard Odoo apps"
+msgstr "Mostrar aplicaciones estándar de Odoo"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_project_project__x_short_name
+msgid "Shown in the client portal navigation."
+msgstr "Se muestra en la navegación del portal del cliente."
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Shown on contracts, change orders and the client portal"
+msgstr "Se muestra en contratos, órdenes de cambio y el portal del cliente"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_res_company__x_swd_fraud_phone
+#: model:ir.model.fields,help:swd_base.field_res_config_settings__x_swd_fraud_phone
+msgid "Shown to clients next to the wire-fraud warning on the portal."
+msgstr ""
+"Se muestra al cliente junto al aviso de fraude en transferencias del portal."
+
+#. module: swd_base
+#: model:res.groups,comment:swd_base.group_swd_standard_apps
+msgid ""
+"Shows Sales, Purchase, Inventory, Project and Link Tracker. Daily work "
+"happens in the Construction app."
+msgstr ""
+"Muestra Ventas, Compras, Inventario, Proyecto y Rastreador de enlaces. El "
+"trabajo diario se hace en la app Construcción."
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_property__x_property_type__house
+msgid "Single-family house"
+msgstr "Casa unifamiliar"
+
+#. module: swd_base
+#: model:res.groups,name:swd_base.group_swd_site_manager
+msgid "Site Manager"
+msgstr "Encargado de obra"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_notes
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_form
+msgid "Site notes"
+msgstr "Notas del sitio"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_state_id
+msgid "State"
+msgstr "Estado"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_status
+msgid "Status"
+msgstr "Estado"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_property__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado basado en las actividades\n"
+"Vencida: la fecha límite ya pasó\n"
+"Hoy: la fecha de la actividad es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_status_note
+msgid "Status note for client"
+msgstr "Nota de estado para el cliente"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_street
+msgid "Street"
+msgstr "Calle"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__subcontractor
+msgid "Subcontractor"
+msgstr "Subcontratista"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_physical_status__substantially_complete
+msgid "Substantially complete"
+msgstr "Sustancialmente terminado"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__supplier
+msgid "Supplier / manufacturer"
+msgstr "Proveedor / fabricante"
+
+#. module: swd_base
+#: model:res.groups,comment:swd_base.group_swd_purchasing
+msgid "Supplier orders, costs, receipts and follow-up."
+msgstr "Pedidos a proveedores, costos, recepciones y seguimiento."
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__supply_install
+msgid "Supply & install windows/Doors"
+msgstr "Suministro e instalación de ventanas y puertas"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__supply_only
+msgid "Supply only"
+msgstr "Solo suministro"
+
+#. module: swd_base
+#: model:res.groups,comment:swd_base.group_swd_site_manager
+msgid "Tasks, schedule, progress, inspections and evidence."
+msgstr "Tareas, programación, avance, inspecciones y evidencia."
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_physical_status__preparation
+msgid "Technical preparation"
+msgstr "Preparación técnica"
+
+#. module: swd_base
+#: model_terms:ir.actions.act_window,help:swd_base.action_swd_compliance_doc
+msgid "The dashboard warns when a required document expires."
+msgstr "El tablero avisa cuando vence un documento requerido."
+
+#. module: swd_base
+#: model:ir.model.constraint,message:swd_base.constraint_project_project_unique_x_code
+msgid "The file code must be unique."
+msgstr "El código del expediente debe ser único."
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "The portal shows them masked and never emails them"
+msgstr "El portal los muestra enmascarados y nunca los envía por correo"
+
+#. module: swd_base
+#: model:ir.model.constraint,message:swd_base.constraint_swd_portal_access_unique_access
+msgid "This contact already has access to the project."
+msgstr "Este contacto ya tiene acceso al proyecto."
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_property__x_property_type__townhouse
+msgid "Townhouse"
+msgstr "Casa adosada"
+
+#. module: swd_base
+#: model_terms:ir.actions.act_window,help:swd_base.action_swd_compliance_doc
+msgid "Track insurance, licenses and exemptions"
+msgstr "Dar seguimiento a seguros, licencias y exenciones"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_property_type
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_search
+msgid "Type"
+msgstr "Tipo"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_property__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción registrada."
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__swd_portal_access__x_role__viewer
+msgid "Viewer"
+msgstr "Visor"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_res_partner__x_swd_email_docs
+#: model:ir.model.fields,field_description:swd_base.field_res_users__x_swd_email_docs
+msgid "Wants documents by email"
+msgstr "Quiere recibir documentos por correo"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__website_message_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_portal_access__website_message_ids
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: swd_base
+#: model:ir.model.fields,help:swd_base.field_swd_compliance_doc__website_message_ids
+#: model:ir.model.fields,help:swd_base.field_swd_portal_access__website_message_ids
+#: model:ir.model.fields,help:swd_base.field_swd_property__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "What the client sees about blockers (backorder, building review)…"
+msgstr ""
+"Lo que ve el cliente sobre bloqueos (pedido pendiente, revisión municipal)…"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "Wire instructions"
+msgstr "Instrucciones de transferencia"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_physical_status__completed
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Work completed"
+msgstr "Trabajo terminado"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_swd_property__x_zip
+msgid "ZIP"
+msgstr "Código postal"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.res_config_settings_view_form_swd
+msgid "estimates@yourcompany.com"
+msgstr "estimados@suempresa.com"
+
+#. module: swd_base
+#. odoo-python
+#: code:addons/swd_base/models/res_partner.py:0
+msgid "x_partner_id"
+msgstr ""
+
+#. module: swd_base
+#. odoo-python
+#: code:addons/swd_base/models/swd_property.py:0
+msgid "x_property_id"
+msgstr ""

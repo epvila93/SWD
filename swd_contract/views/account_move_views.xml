@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_view_form_swd" model="ir.ui.view">
+        <field name="name">account.move.form.swd</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']" position="inside">
+                <field name="x_project_id" invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')"
+                       readonly="state != 'draft'"/>
+                <field name="x_swd_show_contract_balance" widget="boolean_toggle" invisible="not x_swd_is_payment_request"/>
+                <field name="x_swd_is_payment_request" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='name']" position="after">
+                <field name="x_milestone_id" optional="show" readonly="1" column_invisible="parent.move_type not in ('out_invoice', 'out_refund')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_move_view_search_swd" model="ir.ui.view">
+        <field name="name">account.move.search.swd</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="x_project_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_swd_invoice" model="ir.actions.act_window">
+        <field name="name">Construction invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', 'in', ('out_invoice', 'out_refund')), ('x_project_id', '!=', False)]</field>
+        <field name="context">{'default_move_type': 'out_invoice'}</field>
+    </record>
+</odoo>

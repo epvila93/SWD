@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ───────── Window & door schedule ───────── -->
+    <template id="page_schedule" name="SWD: Window and door schedule">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">Window and door schedule</t>
+            <t t-set="swd_sub" t-value="company.name"/>
+            <div class="swd-carbon">
+            <t t-call="swd_portal.notice"/>
+            <section class="cds-tile swd-mb" aria-label="Units by status">
+                <div class="swd-filter" role="group" aria-label="Filter by status">
+                    <button type="button" aria-pressed="true" data-swd-filter="all"><b t-out="qty"/> All units</button>
+                    <button type="button" aria-pressed="false" data-swd-filter="installed"><i class="is-installed"/><b t-out="by_stage['installed']"/> Installed</button>
+                    <button t-if="by_stage['delivered']" type="button" aria-pressed="false" data-swd-filter="delivered"><i class="is-delivered"/><b t-out="by_stage['delivered']"/> Delivered to site</button>
+                    <button t-if="by_stage['pending']" type="button" aria-pressed="false" data-swd-filter="pending"><i class="is-pending"/><b t-out="by_stage['pending']"/> Pending / production</button>
+                </div>
+                <t t-call="swd_portal.elevation"><t t-set="elevation_label">Units by status</t></t>
+                <p class="cds-helper">Drawn to the same scale from the measurements on file. Arrows mark the panels that open.
+                    <t t-if="undrawn"><t t-out="undrawn"/> without a drawing (mullions or size pending) are in the list below.</t></p>
+            </section>
+            <div class="swd-card"><div class="swd-card-h"><h3>Unit schedule</h3></div>
+                <div class="swd-tbl"><table class="sm swd-wide">
+                    <thead><tr><th>Mark</th><th>Location</th><th>System</th><th>Config</th><th>Size</th><th class="num">Qty</th><th>Approval</th><th>Status</th></tr></thead>
+                    <tbody><tr t-foreach="units" t-as="u" t-attf-id="unit_#{u.id}" t-att-data-swd-stage="u._swd_portal_stage()">
+                        <td class="swd-mono" t-out="u.x_code"/>
+                        <td><b t-out="u.x_location"/></td>
+                        <td t-out="u.x_system"/>
+                        <td class="swd-mono swd-mini" t-out="u.x_configuration"/>
+                        <td class="swd-mono swd-mini" t-out="u.x_size_label"/>
+                        <td class="num" t-out="u.x_quantity"/>
+                        <td class="swd-mono swd-mini" t-out="u.x_approval_ref or '—'"/>
+                        <td><t t-call="swd_portal.state_tag"><t t-set="state" t-value="u.x_state"/></t></td>
+                    </tr></tbody>
+                </table></div>
+            </div>
+            <t t-if="units" t-call="swd_portal.notes"><t t-set="note_kind" t-value="'opening'"/><t t-set="note_options" t-value="[(u.id, '%s — %s' % (u.x_code, u.x_location or '')) for u in units]"/></t>
+            <t t-set="specs" t-value="units.filtered(lambda u: u.x_glass or u.x_frame_finish)[:1]"/>
+            <div t-if="specs" class="swd-card swd-mt"><div class="swd-card-h"><h3>Glass and finish</h3></div><div class="swd-card-b">
+                <p class="swd-note">The delivery milestone triggers on actual delivery, not on a calendar date</p>
+                <div class="swd-split"><span>Frame finish</span><b t-out="specs.x_frame_finish or '—'"/></div>
+                <div class="swd-split"><span>Typical glass</span><b class="swd-mini" t-out="specs.x_glass or '—'"/></div>
+                <div class="swd-split"><span>Impact rated</span><b><t t-if="specs.x_impact">Yes — Florida product approval on every unit</t><t t-else="">No</t></b></div>
+            </div></div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ───────── Progress ───────── -->
+    <template id="page_progress" name="SWD: Progress">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">Progress by trade</t>
+            <t t-set="swd_sub">Physical progress is independent from payments</t>
+            <div class="swd-carbon">
+            <div t-if="project.x_status_note" class="swd-banner i"><t t-call="swd_portal.icon"><t t-set="name" t-value="'info'"/></t><div t-out="project.x_status_note"/></div>
+            <t t-set="open_trades" t-value="trades.filtered(lambda t: t.x_progress &lt; 100)"/>
+            <t t-set="done_trades" t-value="trades - open_trades"/>
+            <div t-if="not trades" class="swd-card swd-mb"><div class="swd-empty"><b>Work has not started</b>Progress by trade appears here once the crew begins.</div></div>
+            <section t-if="open_trades" class="cds-tile swd-mb"><h3 class="cds-tile__title">Work under way</h3>
+                <div t-foreach="open_trades" t-as="trade" class="swd-trade">
+                    <div><b t-out="trade.x_name"/><div class="swd-note" t-out="trade.x_note or ''"/></div>
+                    <t t-call="swd_portal.pane_bar"><t t-set="pct" t-value="trade.x_progress"/><t t-set="amber" t-value="trade.x_status == 'on_hold'"/></t>
+                </div>
+            </section>
+            <section t-if="done_trades" class="cds-tile swd-mb"><h3 class="cds-tile__title">Completed work</h3>
+                <ul class="swd-done"><li t-foreach="done_trades" t-as="trade"><t t-call="swd_portal.icon"><t t-set="name" t-value="'check'"/></t>
+                    <div><b t-out="trade.x_name"/><div class="swd-note" t-out="trade.x_note or ''"/></div></li></ul>
+            </section>
+            <div class="swd-grid swd-g2 swd-mb">
+                <div class="swd-card"><div class="swd-card-h"><h3>Permits and approvals</h3></div><div class="swd-card-b">
+                    <div t-foreach="permits" t-as="permit" class="swd-split swd-line"><span><b t-out="permit.x_name"/>
+                        <div class="swd-mini swd-muted"><t t-out="permit.x_authority or ''"/><t t-if="permit.x_permit_number"> · <t t-out="permit.x_permit_number"/></t></div></span>
+                        <t t-call="swd_portal.state_tag"><t t-set="state" t-value="'approved_permit' if permit.x_state == 'approved' else permit.x_state"/></t></div>
+                    <div t-if="not permits" class="swd-note">No permits required so far.</div>
+                </div></div>
+                <div class="swd-card"><div class="swd-card-h"><h3>Inspections and punch list</h3></div><div class="swd-card-b">
+                    <div t-foreach="inspections" t-as="insp" class="swd-split swd-line"><span><b t-out="insp.x_name"/>
+                        <div class="swd-mini swd-muted" t-out="insp.x_approved_date or insp.x_deadline" t-options="{'widget': 'date'}"/></span>
+                        <t t-call="swd_portal.state_tag"><t t-set="state" t-value="{'approved': 'passed', 'submitted': 'scheduled', 'draft': 'scheduled'}.get(insp.x_state, insp.x_state)"/></t></div>
+                    <div t-foreach="punch" t-as="item" class="swd-split swd-line"><span><t t-out="item.x_description"/>
+                        <div class="swd-mini swd-muted" t-out="item.x_location or ''"/></span>
+                        <t t-call="swd_portal.state_tag"><t t-set="state" t-value="item.x_state"/></t></div>
+                    <div t-if="not inspections and not punch" class="swd-note">Nothing pending.</div>
+                </div></div>
+            </div>
+            <div class="swd-card"><div class="swd-card-h"><h3>Timeline</h3></div><div class="swd-card-b swd-timeline">
+                <div t-foreach="updates" t-as="upd" class="swd-timeline-item">
+                    <div class="swd-mono swd-muted swd-date" t-out="upd.x_date" t-options="{'widget': 'date'}"/>
+                    <div><b t-out="upd.x_title"/><div class="swd-note" t-out="upd.x_body or ''"/>
+                        <t t-set="pics" t-value="upd.x_photo_ids.filtered(lambda a: a.x_swd_published and a.x_swd_project_id == project)"/>
+                        <div t-if="pics" class="swd-grid swd-g4 swd-mt">
+                            <a t-foreach="pics" t-as="ph" class="swd-thumb" t-attf-href="/my/swd/#{project.id}/file/#{ph.id}" target="_blank">
+                                <img t-attf-src="/my/swd/#{project.id}/file/#{ph.id}" t-att-alt="ph.name"/></a>
+                        </div></div>
+                </div>
+                <div t-if="not updates" class="swd-empty"><b>No updates yet</b>Your project manager publishes photos and notes here as the job advances.</div>
+            </div></div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ───────── Documents ───────── -->
+    <template id="page_documents" name="SWD: Documents">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">Documents</t>
+            <t t-set="swd_sub" t-value="project.name"/>
+            <div class="swd-carbon">
+            <div class="swd-card"><div class="swd-card-h"><h3>Project files</h3>
+                <span class="swd-note swd-push">Only documents published for you are listed here</span></div>
+                <div class="swd-card-b">
+                    <div t-foreach="docs" t-as="doc" class="swd-doc">
+                        <div class="ic" t-out="(doc.name or '').rsplit('.', 1)[-1][:4].upper() if '.' in (doc.name or '') else 'FILE'"/>
+                        <div class="swd-grow"><div t-out="doc.x_swd_title or doc.name"/>
+                            <div class="swd-mono swd-mini swd-muted"><t t-out="dict(doc._fields['x_swd_doc_type']._description_selection(doc.env)).get(doc.x_swd_doc_type)"/>
+                                <t t-if="doc.x_swd_doc_date"> · <t t-out="doc.x_swd_doc_date" t-options="{'widget': 'date'}"/></t></div></div>
+                        <a class="swd-btn swd-btn-s swd-btn-ghost" t-attf-href="/my/swd/#{project.id}/file/#{doc.id}?download=1" t-att-aria-label="'Download %s' % (doc.x_swd_title or doc.name)">Download <t t-call="swd_portal.icon"><t t-set="name" t-value="'download'"/></t></a>
+                    </div>
+                    <div t-if="project.x_warranty_product_end" class="swd-split swd-line"><span>Product warranty until</span><b t-out="project.x_warranty_product_end" t-options="{'widget': 'date'}"/></div>
+                    <div t-if="project.x_warranty_labor_end" class="swd-split swd-line"><span>Workmanship warranty until</span><b t-out="project.x_warranty_labor_end" t-options="{'widget': 'date'}"/></div>
+                    <div t-if="not docs" class="swd-empty"><b>No documents published yet</b>Permits, approvals, plans, inspections and warranties will appear here.</div>
+                </div>
+            </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ───────── Contact ───────── -->
+    <template id="page_contact" name="SWD: Contact">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">Contact</t>
+            <t t-set="swd_sub" t-value="company.name"/>
+            <div class="swd-carbon">
+            <t t-call="swd_portal.notice"><t t-set="message" t-value="'sent' if sent else False"/></t>
+            <div class="swd-grid swd-g2">
+                <div class="swd-card"><div class="swd-card-h"><h3>Your contractor</h3></div><div class="swd-card-b">
+                    <div class="swd-contact-head">
+                        <div class="swd-mark-box"><t t-call="swd_portal.swd_mark"/></div>
+                        <div><b class="swd-display" t-out="company.name"/><div class="swd-mono swd-mini swd-muted" t-out="company.x_swd_licenses or ''"/></div>
+                    </div>
+                    <div class="swd-split" t-if="project.user_id"><span>Project manager</span><b t-out="project.user_id.name"/></div>
+                    <div class="swd-split"><span>Phone</span><b t-out="company.phone or '—'"/></div>
+                    <div class="swd-split"><span>Email</span><b class="swd-mini" t-out="company.email or '—'"/></div>
+                    <div class="swd-split"><span>Office</span><b class="swd-mini" t-out="', '.join(filter(None, [company.street, company.city, company.state_id.code, company.zip]))"/></div>
+                    <t t-set="compliance" t-value="request.env['swd.compliance.doc'].sudo().search([('x_portal_visible', '=', True)])"/>
+                    <div t-if="compliance" class="swd-hr"/>
+                    <div t-foreach="compliance" t-as="doc" class="swd-split"><span t-out="doc.x_name"/>
+                        <b><t t-out="doc.x_reference or ''"/> · <t t-out="doc.x_expiration_date" t-options="{'widget': 'date'}"/></b></div>
+                </div></div>
+                <div class="swd-card"><div class="swd-card-h"><h3>Send a message</h3></div><div class="swd-card-b">
+                    <form method="post" t-attf-action="/my/swd/#{project.id}/contact" data-swd-busy="1">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <label class="swd-field"><span>Subject</span><select name="subject">
+                            <option>Question about an invoice</option>
+                            <option>Question about a change order</option>
+                            <option>Schedule or site access</option>
+                            <option>Selections and approvals</option>
+                            <option>Other</option></select></label>
+                        <label class="swd-field"><span>Message</span><textarea name="message" rows="5" required="required" maxlength="4000"/>
+                            <em class="swd-field-error">Write your message before sending it.</em></label>
+                        <button type="submit" class="swd-btn swd-btn-p swd-btn-block">Send message</button>
+                    </form>
+                    <form method="post" t-attf-action="/my/swd/#{project.id}/email-preference" class="swd-mt">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input t-if="not email_docs" type="hidden" name="email_docs" value="1"/>
+                        <div class="swd-split"><span><b>Documents by email</b>
+                            <div class="swd-mini swd-muted" t-if="email_docs">You receive contracts, change orders and project updates by email.</div>
+                            <div class="swd-mini swd-muted" t-else="">You only see them here, on the portal.</div></span>
+                            <button type="submit" class="swd-btn swd-btn-s"><t t-if="email_docs">Turn off</t><t t-else="">Turn on</t></button></div>
+                    </form>
+                    <div class="swd-note swd-mt">Messages are attached to the project so nothing gets lost in a text thread.</div>
+                </div></div>
+            </div>
+            <t t-set="own_notes" t-value="client_notes.filtered(lambda n: n.x_kind == 'project')"/>
+            <section t-if="own_notes" class="cds-tile swd-mt"><h3 class="cds-tile__title">Your messages</h3>
+                <t t-call="swd_portal.note_items"><t t-set="note_kind" t-value="'project'"/></t></section>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_contract_view_list" model="ir.ui.view">
+        <field name="name">swd.contract.list</field>
+        <field name="model">swd.contract</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="x_state in ('cancelled', 'superseded', 'rejected')" decoration-info="x_state in ('sent', 'negotiation')">
+                <field name="x_name"/>
+                <field name="x_title"/>
+                <field name="x_project_id"/>
+                <field name="x_partner_id" optional="show"/>
+                <field name="x_contract_type" optional="show"/>
+                <field name="x_signed_amount" sum="Total" optional="hide"/>
+                <field name="x_current_value" sum="Total"/>
+                <field name="x_invoiced_amount" sum="Total" optional="show"/>
+                <field name="x_paid_amount" sum="Total"/>
+                <field name="x_balance" sum="Total"/>
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_state" widget="badge" width="140px"
+                       decoration-success="x_state == 'signed'" decoration-info="x_state in ('sent', 'negotiation')"
+                       decoration-muted="x_state in ('closed', 'cancelled', 'superseded')" decoration-danger="x_state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="swd_contract_view_form" model="ir.ui.view">
+        <field name="name">swd.contract.form</field>
+        <field name="model">swd.contract</field>
+        <field name="arch" type="xml">
+            <form class="o_swd_wide">
+                <header>
+                    <button name="action_apply_template" type="object" string="Apply template" invisible="x_state not in ('draft', 'negotiation') or not x_template_id"/>
+                    <button name="action_send" type="object" string="Send for signature" class="btn-primary" invisible="x_state not in ('draft', 'negotiation')"/>
+                    <button name="action_open_sign_wizard" type="object" string="Record signature" class="btn-primary" invisible="x_state != 'sent'"/>
+                    <button name="action_email_client" type="object" string="Email to client" icon="fa-envelope-o" invisible="x_state not in ('sent', 'signed', 'closed')"/>
+                    <button name="action_negotiation" type="object" string="Client requests changes" invisible="x_state != 'sent'"/>
+                    <button name="action_reject" type="object" string="Rejected" invisible="x_state not in ('sent', 'negotiation')"/>
+                    <button name="action_new_change_order" type="object" string="New change order" invisible="x_state != 'signed'"/>
+                    <button name="action_close" type="object" string="Close" invisible="x_state != 'signed'"/>
+                    <button name="action_reset_draft" type="object" string="Back to draft" invisible="x_state not in ('sent', 'negotiation', 'rejected', 'cancelled')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="x_state in ('cancelled', 'closed')" confirm="Cancel this contract?"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="draft,sent,signed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_versions" type="object" class="oe_stat_button" icon="fa-files-o">
+                            <field name="x_version_count" widget="statinfo" string="Versions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <field name="x_name" readonly="1" class="text-muted"/>
+                        <h1><field name="x_title" placeholder="Main contract — exterior envelope"/></h1>
+                    </div>
+                    <group>
+                        <group string="Parties">
+                            <field name="x_project_id" readonly="x_state not in ('draft', 'negotiation')"/>
+                            <field name="x_partner_id"/>
+                            <field name="x_signer_id"/>
+                            <field name="x_contractor_id"/>
+                        </group>
+                        <group string="Dates &amp; terms">
+                            <field name="x_date"/>
+                            <field name="x_valid_until" invisible="x_state in ('signed', 'closed')"/>
+                            <field name="x_target_date"/>
+                            <field name="x_duration_text"/>
+                            <field name="x_template_id" invisible="x_state not in ('draft', 'negotiation')"/>
+                        </group>
+                    </group>
+                    <group class="o_swd_money_strip">
+                        <group>
+                            <field name="x_currency_id" invisible="1"/>
+                            <field name="x_fee_percent" readonly="x_state not in ('draft', 'negotiation')"
+                                   invisible="not x_fee_percent and x_state not in ('draft', 'negotiation')"/>
+                            <field name="x_fee_amount" invisible="not x_fee_amount"/>
+                            <field name="x_proposed_amount" invisible="x_state in ('signed', 'closed')"/>
+                            <field name="x_signed_amount" invisible="x_state not in ('signed', 'closed')"/>
+                            <field name="x_adjustment_amount" invisible="not x_adjustment_amount"/>
+                            <field name="x_co_amount" invisible="not x_co_amount"/>
+                            <field name="x_current_value" class="fw-bold"/>
+                        </group>
+                        <group>
+                            <field name="x_invoiced_amount"/>
+                            <field name="x_paid_amount"/>
+                            <field name="x_balance" class="fw-bold"/>
+                            <field name="x_internal_cost" groups="swd_base.group_swd_manager"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Scope &amp; pricing" name="lines">
+                            <field name="x_line_ids" readonly="x_state not in ('draft', 'negotiation')">
+                                <list editable="bottom">
+                                    <field name="x_sequence" widget="handle"/>
+                                    <field name="x_category" optional="hide"/>
+                                    <field name="x_product_id" optional="hide"/>
+                                    <field name="x_name"/>
+                                    <field name="x_location" optional="hide"/>
+                                    <field name="x_reference" optional="hide"/>
+                                    <field name="x_quantity"/>
+                                    <field name="x_uom"/>
+                                    <field name="x_price_unit"/>
+                                    <field name="x_discount" optional="hide"/>
+                                    <field name="x_unit_cost" optional="hide" groups="swd_base.group_swd_manager"/>
+                                    <field name="x_no_fee" widget="boolean_toggle" optional="hide"/>
+                                    <field name="x_is_optional" widget="boolean_toggle" optional="hide"/>
+                                    <field name="x_option_accepted" widget="boolean_toggle" optional="hide" invisible="not x_is_optional"/>
+                                    <field name="x_subtotal" sum="Total"/>
+                                    <field name="x_currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payment schedule" name="schedule">
+                            <button name="action_recompute_schedule" type="object" string="Recalculate amounts" class="btn-link"
+                                    invisible="x_state not in ('draft', 'negotiation', 'sent')"/>
+                            <field name="x_milestone_ids" context="{'default_x_contract_id': id}" readonly="x_state not in ('draft', 'negotiation')">
+                                <list editable="bottom" decoration-success="x_state == 'paid'" decoration-warning="x_state == 'eligible'"
+                                      decoration-danger="x_state == 'blocked'">
+                                    <field name="x_sequence" widget="handle"/>
+                                    <field name="x_name"/>
+                                    <field name="x_amount_type" optional="hide"/>
+                                    <field name="x_percent"/>
+                                    <field name="x_fixed_amount" optional="hide"/>
+                                    <field name="x_trigger_type"/>
+                                    <field name="x_trigger_note" optional="show"/>
+                                    <field name="x_due_days" optional="hide"/>
+                                    <field name="x_due_business_days" widget="boolean_toggle" optional="hide"/>
+                                    <field name="x_amount" sum="Scheduled" readonly="1"/>
+                                    <field name="x_adjustment_amount" optional="hide"/>
+                                    <field name="x_net_amount" sum="Net" optional="show"/>
+                                    <field name="x_invoiced_amount" sum="Invoiced" optional="show"/>
+                                    <field name="x_paid_amount" sum="Paid"/>
+                                    <field name="x_condition_met" widget="boolean_toggle" optional="show"/>
+                                    <field name="x_state" widget="badge" width="140px"/>
+                                    <field name="x_currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Change orders" name="change_orders">
+                            <field name="x_change_order_ids" readonly="1">
+                                <list>
+                                    <field name="x_name"/>
+                                    <field name="x_revision"/>
+                                    <field name="x_title"/>
+                                    <field name="x_amount"/>
+                                    <field name="x_approved_amount"/>
+                                    <field name="x_state" widget="badge" width="140px"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Credits" name="credits" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting">
+                            <field name="x_adjustment_ids" context="{'default_x_contract_id': id}">
+                                <list>
+                                    <field name="x_date"/>
+                                    <field name="x_name"/>
+                                    <field name="x_kind"/>
+                                    <field name="x_milestone_id"/>
+                                    <field name="x_amount"/>
+                                    <field name="x_state" widget="badge" width="140px"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Scope text" name="scope_text">
+                            <group>
+                                <field name="x_scope_html" readonly="x_state not in ('draft', 'negotiation')"/>
+                                <field name="x_exclusions_html" readonly="x_state not in ('draft', 'negotiation')"/>
+                                <field name="x_warranty_html" readonly="x_state not in ('draft', 'negotiation')"/>
+                                <field name="x_terms_html" readonly="x_state not in ('draft', 'negotiation')"/>
+                                <field name="x_payment_terms_note"/>
+                            </group>
+                        </page>
+                        <page string="Other details" name="other">
+                            <group>
+                                <field name="x_contract_type"/>
+                                <field name="x_responsible_id"/>
+                                <field name="x_estimate_id" readonly="1" invisible="not x_estimate_id"/>
+                                <field name="x_markup_cap" readonly="x_state not in ('draft', 'negotiation')"/>
+                                <field name="x_company_id" groups="base.group_multi_company"/>
+                                <field name="x_portal_visible" widget="boolean_toggle"/>
+                            </group>
+                        </page>
+                        <page string="Signature" name="signature" invisible="not x_signed_date">
+                            <group>
+                                <field name="x_signed_by_name"/>
+                                <field name="x_signed_partner_id"/>
+                                <field name="x_signed_date"/>
+                                <field name="x_signed_ip"/>
+                                <field name="x_signed_channel"/>
+                                <field name="x_signature" widget="image"/>
+                                <field name="x_sign_evidence_ids" widget="many2many_binary"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_contract_view_search" model="ir.ui.view">
+        <field name="name">swd.contract.search</field>
+        <field name="model">swd.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name"/>
+                <field name="x_title"/>
+                <field name="x_project_id"/>
+                <field name="x_partner_id"/>
+                <filter name="to_sign" string="Awaiting signature" domain="[('x_state', 'in', ('sent', 'negotiation'))]"/>
+                <filter name="active_contracts" string="Signed / active" domain="[('x_state', '=', 'signed')]"/>
+                <filter name="with_balance" string="With balance" domain="[('x_balance', '&gt;', 0.005)]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'x_contract_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">swd.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a contract</p>
+            <p>Draft → sent → signed. Once signed, price and text are frozen; changes go through change orders or credits.</p>
+        </field>
+    </record>
+
+    <record id="swd_document_version_view_list" model="ir.ui.view">
+        <field name="name">swd.document.version.list</field>
+        <field name="model">swd.document.version</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="x_display" string="Version"/>
+                <field name="x_project_id"/>
+                <field name="x_sent_date"/>
+                <field name="x_amount"/>
+                <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'accepted'" decoration-muted="x_state == 'superseded'"/>
+                <field name="x_signed_by_name"/>
+                <field name="x_signed_date"/>
+                <field name="x_attachment_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_document_version_view_form" model="ir.ui.view">
+        <field name="name">swd.document.version.form</field>
+        <field name="model">swd.document.version</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="x_contract_id"/>
+                            <field name="x_change_order_id"/>
+                            <field name="x_version"/>
+                            <field name="x_state"/>
+                            <field name="x_amount"/>
+                        </group>
+                        <group>
+                            <field name="x_sent_date"/>
+                            <field name="x_signed_by_name"/>
+                            <field name="x_signed_date"/>
+                            <field name="x_signed_ip"/>
+                            <field name="x_attachment_id"/>
+                        </group>
+                    </group>
+                    <field name="x_signature" widget="image" invisible="not x_signature"/>
+                    <field name="x_snapshot_html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

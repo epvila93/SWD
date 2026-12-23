@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_swd_property_installer,swd.property installer,model_swd_property,group_swd_installer,1,0,0,0
+access_swd_property_sales,swd.property sales,model_swd_property,group_swd_sales,1,1,1,0
+access_swd_property_manager,swd.property manager,model_swd_property,group_swd_manager,1,1,1,1
+access_swd_property_accounting,swd.property accounting,model_swd_property,group_swd_accounting,1,0,0,0
+access_swd_compliance_doc_user,swd.compliance.doc user,model_swd_compliance_doc,group_swd_sales,1,0,0,0
+access_swd_compliance_doc_manager,swd.compliance.doc manager,model_swd_compliance_doc,group_swd_manager,1,1,1,1
+access_swd_portal_access_site,swd.portal.access site,model_swd_portal_access,group_swd_site_manager,1,0,0,0
+access_swd_portal_access_sales,swd.portal.access sales,model_swd_portal_access,group_swd_sales,1,1,1,0
+access_swd_portal_access_manager,swd.portal.access manager,model_swd_portal_access,group_swd_manager,1,1,1,1
+access_project_project_swd_sales,project.project swd sales,project.model_project_project,group_swd_sales,1,1,1,0
+access_project_project_swd_site,project.project swd site manager,project.model_project_project,group_swd_site_manager,1,1,0,0

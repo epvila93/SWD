@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Formulario propio del estimado: cliente, dirección, líneas y total. Sin campos de facturación ni de entrega. -->
+    <record id="sale_order_view_form_swd_estimate" model="ir.ui.view">
+        <field name="name">sale.order.form.swd.estimate</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Estimate">
+                <header>
+                    <button name="action_swd_send" type="object" string="Send to client" class="btn-primary"
+                            invisible="x_estimate_state != 'draft'"/>
+                    <button name="action_swd_mark_sent" type="object" string="Mark as sent" invisible="x_estimate_state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="Client approved" class="btn-primary"
+                            invisible="x_estimate_state != 'sent'"/>
+                    <button name="action_confirm" type="object" string="Client approved" invisible="x_estimate_state != 'draft'"/>
+                    <button name="action_swd_send" type="object" string="Send again" invisible="x_estimate_state != 'sent'"/>
+                    <button name="action_swd_convert" type="object" string="Convert" class="btn-primary"
+                            invisible="x_estimate_state != 'approved'"/>
+                    <button name="action_swd_lost" type="object" string="Not approved"
+                            invisible="x_estimate_state not in ('sent', 'approved')"/>
+                    <button name="action_swd_reopen" type="object" string="Back to draft"
+                            invisible="x_estimate_state not in ('sent', 'approved', 'lost')"/>
+                    <field name="x_estimate_state" widget="statusbar" statusbar_visible="draft,sent,approved,converted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_swd_open_project" type="object" class="oe_stat_button" icon="fa-folder-open-o"
+                                invisible="not x_project_id">
+                            <span class="o_stat_text">Project</span>
+                        </button>
+                        <button name="action_swd_open_target" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="x_estimate_state != 'converted'">
+                            <span class="o_stat_text" invisible="not x_contract_id">Contract</span>
+                            <span class="o_stat_text" invisible="not x_change_order_id">Change order</span>
+                        </button>
+                    </div>
+                    <div class="oe_title mw-100">
+                        <field name="name" readonly="1" class="text-muted"/>
+                        <h1><field name="x_title" placeholder="Impact windows and doors — 5 openings" required="1"
+                                   readonly="x_estimate_state == 'converted'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="x_is_estimate" invisible="1"/>
+                            <field name="state" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="x_contract_id" invisible="1"/>
+                            <field name="x_change_order_id" invisible="1"/>
+                            <field name="partner_id" string="Client" context="{'default_x_swd_role': 'client', 'res_partner_search_mode': 'customer'}"
+                                   readonly="x_estimate_state != 'draft'"/>
+                            <field name="x_property_id" context="{'default_x_partner_id': partner_id}"
+                                   placeholder="12 Palm St, Jupiter, 33458" readonly="x_estimate_state in ('approved', 'converted')"/>
+                            <field name="x_project_id" placeholder="Only if it is extra work for an open project"
+                                   options="{'no_create': True}" readonly="x_estimate_state == 'converted'"/>
+                        </group>
+                        <group>
+                            <field name="validity_date" string="Valid until" readonly="x_estimate_state in ('approved', 'converted')"/>
+                            <field name="x_template_id" options="{'no_create': True}" readonly="x_estimate_state == 'converted'"/>
+                            <field name="x_fee_percent" readonly="x_estimate_state not in ('draft', 'sent')"/>
+                            <field name="user_id" string="Follow-up by" widget="many2one_avatar_user"/>
+                        </group>
+                    </group>
+                    <field name="order_line" context="{'swd_estimate': True}" readonly="x_estimate_state not in ('draft', 'sent')">
+                        <list editable="bottom" decoration-muted="x_is_fee">
+                            <control>
+                                <create name="add_line" string="Add a line"/>
+                                <create name="add_note" string="Add a note or option" context="{'default_display_type': 'line_note'}"/>
+                            </control>
+                            <field name="sequence" widget="handle"/>
+                            <field name="display_type" column_invisible="1"/>
+                            <field name="x_is_fee" column_invisible="1"/>
+                            <field name="company_id" column_invisible="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="allowed_uom_ids" column_invisible="1"/>
+                            <field name="x_opening_ref" optional="show" readonly="x_is_fee" invisible="display_type"/>
+                            <field name="name" string="Description" widget="text" readonly="x_is_fee"/>
+                            <field name="product_id" string="From catalog" optional="hide" readonly="x_is_fee" invisible="display_type"
+                                   required="not display_type"/>
+                            <field name="x_location" optional="hide" readonly="x_is_fee" invisible="display_type"/>
+                            <field name="product_uom_qty" string="Qty" readonly="x_is_fee" invisible="display_type"/>
+                            <field name="product_uom_id" string="Unit" readonly="x_is_fee" invisible="display_type"
+                                   domain="[('id', 'in', allowed_uom_ids)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="price_unit" string="Price" readonly="x_is_fee" invisible="display_type"/>
+                            <field name="discount" string="Disc. %" optional="hide" readonly="x_is_fee" invisible="display_type"/>
+                            <field name="x_no_fee" widget="boolean_toggle" optional="hide" readonly="x_is_fee" invisible="display_type"/>
+                            <field name="tax_ids" widget="many2many_tags" optional="hide" readonly="x_is_fee" invisible="display_type"/>
+                            <field name="price_subtotal" string="Amount" invisible="display_type"/>
+                        </list>
+                    </field>
+                    <group>
+                        <group>
+                            <p class="text-muted small" colspan="2">Notes and options are printed but never added to the price.</p>
+                        </group>
+                        <group class="oe_subtotal_footer">
+                            <field name="x_work_amount" invisible="not x_fee_percent"/>
+                            <field name="x_fee_amount" invisible="not x_fee_percent"/>
+                            <field name="x_estimate_total" class="fw-bold fs-4"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_order_view_list_swd_estimate" model="ir.ui.view">
+        <field name="name">sale.order.list.swd.estimate</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Estimates" decoration-muted="x_estimate_state in ('lost', 'converted')" sample="1">
+                <field name="name" string="Estimate"/>
+                <field name="x_title"/>
+                <field name="partner_id" string="Client"/>
+                <field name="x_property_id" optional="show"/>
+                <field name="date_order" string="Date" options="{'show_time': false}" optional="show"/>
+                <field name="validity_date" string="Valid until" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" string="Follow-up" optional="show"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" string="Total" sum="Total" widget="monetary"/>
+                <field name="x_project_id" optional="hide"/>
+                <field name="x_estimate_state" string="Status" widget="badge" width="120px"
+                       decoration-info="x_estimate_state == 'sent'" decoration-warning="x_estimate_state == 'approved'"
+                       decoration-success="x_estimate_state == 'converted'" decoration-danger="x_estimate_state == 'lost'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_order_view_search_swd_estimate" model="ir.ui.view">
+        <field name="name">sale.order.search.swd.estimate</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Estimates">
+                <field name="name" string="Estimate" filter_domain="['|', ('name', 'ilike', self), ('x_title', 'ilike', self)]"/>
+                <field name="partner_id" string="Client" operator="child_of"/>
+                <field name="x_property_id"/>
+                <field name="x_project_id"/>
+                <filter name="open" string="In progress" domain="[('x_estimate_state', 'in', ('draft', 'sent', 'approved'))]"/>
+                <filter name="sent" string="Waiting for the client" domain="[('x_estimate_state', '=', 'sent')]"/>
+                <filter name="approved" string="Approved, to convert" domain="[('x_estimate_state', '=', 'approved')]"/>
+                <filter name="converted" string="Converted" domain="[('x_estimate_state', '=', 'converted')]"/>
+                <separator/>
+                <filter name="mine" string="My estimates" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'x_estimate_state'}"/>
+                    <filter name="group_client" string="Client" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_estimate" model="ir.actions.act_window">
+        <field name="name">Estimates</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_estimate', '=', True)]</field>
+        <field name="context">{'default_x_is_estimate': True, 'search_default_open': 1}</field>
+        <field name="search_view_id" ref="sale_order_view_search_swd_estimate"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('sale_order_view_list_swd_estimate')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sale_order_view_form_swd_estimate')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first estimate</p>
+            <p>It does not need a project. Once the client approves it, convert it into a project, a contract or a change order.</p>
+        </field>
+    </record>
+
+    <record id="swd_estimate_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.estimate.wizard.form</field>
+        <field name="model">swd.estimate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Convert estimate">
+                <group>
+                    <field name="x_mode" widget="radio"/>
+                </group>
+                <group>
+                    <group>
+                        <field name="x_order_id" invisible="1"/>
+                        <field name="x_currency_id" invisible="1"/>
+                        <field name="x_partner_id" readonly="1" force_save="1"/>
+                        <field name="x_total" class="fw-bold"/>
+                        <field name="x_template_id" options="{'no_create': True}"/>
+                    </group>
+                    <group invisible="x_mode != 'project'">
+                        <field name="x_name" required="x_mode == 'project'"/>
+                        <field name="x_project_type" required="x_mode == 'project'"/>
+                        <field name="x_property_id" options="{'no_create': True}" placeholder="Leave empty for a new address"/>
+                        <field name="x_street" invisible="x_property_id" required="x_mode == 'project' and not x_property_id"/>
+                        <field name="x_city" invisible="x_property_id"/>
+                        <field name="x_zip" invisible="x_property_id"/>
+                        <field name="x_portal_access" widget="boolean_toggle"/>
+                    </group>
+                    <group invisible="x_mode == 'project'">
+                        <field name="x_project_id" options="{'no_create': True}" required="x_mode != 'project'"/>
+                        <field name="x_contract_id" options="{'no_create': True}" invisible="x_mode != 'change_order'"
+                               required="x_mode == 'change_order'"/>
+                    </group>
+                </group>
+                <p class="text-muted small">Lines, prices, fee and notes are copied. The document is created as a draft; nothing is sent to the client yet.</p>
+                <footer>
+                    <button name="action_convert" type="object" string="Convert" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_extra_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.extra.wizard.form</field>
+        <field name="model">swd.extra.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Extra work">
+                <group>
+                    <field name="x_title" placeholder="Seamless gutters and downspouts"/>
+                    <field name="x_project_id" options="{'no_create': True}"/>
+                    <field name="x_currency_id" invisible="1"/>
+                </group>
+                <field name="x_line_ids">
+                    <list editable="bottom">
+                        <field name="x_name"/>
+                        <field name="x_quantity"/>
+                        <field name="x_price_unit"/>
+                        <field name="x_no_fee" widget="boolean_toggle"/>
+                        <field name="x_subtotal"/>
+                        <field name="x_currency_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <p class="text-muted small">Write a credit as a negative price. Turn on “No fee” for what is billed at cost, such as a city permit.</p>
+                <group>
+                    <group>
+                        <field name="x_approved_by" placeholder="Full name"/>
+                        <field name="x_channel"/>
+                        <field name="x_evidence" filename="x_evidence_name"/>
+                        <field name="x_evidence_name" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="x_fee_percent"/>
+                        <field name="x_fee_amount" invisible="not x_fee_percent"/>
+                        <field name="x_total" class="fw-bold fs-4"/>
+                        <field name="x_invoice" widget="boolean_toggle" groups="swd_base.group_swd_accounting"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Record extra work" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_extra_wizard" model="ir.actions.act_window">
+        <field name="name">Extra work</field>
+        <field name="res_model">swd.extra.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

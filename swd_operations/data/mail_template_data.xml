@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_client_note" model="mail.template">
+        <field name="name">SWD: Reply to a client note</field>
+        <field name="model_id" ref="model_swd_client_note"/>
+        <field name="subject">Reply to your note — {{ object.x_subject }}</field>
+        <field name="email_from">{{ (user.company_id).email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ object.x_partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello,</p>
+    <p>We answered the note you left about <b><t t-out="object.x_subject">your project</t></b>:</p>
+    <p style="white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;" t-out="object.x_reply">Our reply</p>
+    <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/"
+          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+</div>
+        </field>
+    </record>
+</odoo>

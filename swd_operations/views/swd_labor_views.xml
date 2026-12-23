@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_labor_line_view_list" model="ir.ui.view">
+        <field name="name">swd.labor.line.list</field>
+        <field name="model">swd.labor.line</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-muted="x_state == 'paid'">
+                <field name="x_date"/>
+                <field name="x_week" optional="show"/>
+                <field name="x_employee_id"/>
+                <field name="x_project_id"/>
+                <field name="x_contract_id" optional="show"/>
+                <field name="x_task" optional="show"/>
+                <field name="x_line_type"/>
+                <field name="x_unit"/>
+                <field name="x_quantity"/>
+                <field name="x_rate"/>
+                <field name="x_amount" sum="Total"/>
+                <field name="x_overtime_verified" widget="boolean_toggle" optional="hide"/>
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_state" widget="badge" width="140px"/>
+                <button name="action_approve" type="object" icon="fa-check" title="Approve" invisible="x_state != 'draft'"/>
+                <button name="action_mark_paid" type="object" icon="fa-money" title="Mark paid" invisible="x_state != 'approved'"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_labor_line_view_pivot" model="ir.ui.view">
+        <field name="name">swd.labor.line.pivot</field>
+        <field name="model">swd.labor.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Weekly labor report">
+                <field name="x_week" type="row"/>
+                <field name="x_employee_id" type="row"/>
+                <field name="x_project_id" type="col"/>
+                <field name="x_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="swd_labor_line_view_search" model="ir.ui.view">
+        <field name="name">swd.labor.line.search</field>
+        <field name="model">swd.labor.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_employee_id"/>
+                <field name="x_project_id"/>
+                <field name="x_week"/>
+                <filter name="unpaid" string="Pending payment" domain="[('x_state', '!=', 'paid')]"/>
+                <group>
+                    <filter name="group_week" string="Week" context="{'group_by': 'x_week'}"/>
+                    <filter name="group_employee" string="Worker" context="{'group_by': 'x_employee_id'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_swd_labor_line" model="ir.actions.act_window">
+        <field name="name">Weekly labor</field>
+        <field name="res_model">swd.labor.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_group_week': 1, 'search_default_group_employee': 1}</field>
+    </record>
+
+    <record id="hr_employee_view_form_swd" model="ir.ui.view">
+        <field name="name">hr.employee.form.swd</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Crew" name="swd_crew">
+                    <group>
+                        <field name="x_swd_crew_role"/>
+                        <field name="x_swd_day_rate"/>
+                        <field name="x_swd_currency_id" invisible="1"/>
+                    </group>
+                    <p class="text-muted">Changing the rate affects new labor lines only; past weeks keep their frozen rate.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

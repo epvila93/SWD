@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_gallery_work_view_list" model="ir.ui.view">
+        <field name="name">swd.gallery.work.list</field>
+        <field name="model">swd.gallery.work</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not x_published">
+                <field name="x_sequence" widget="handle"/>
+                <field name="x_name"/>
+                <field name="x_city"/>
+                <field name="x_year"/>
+                <field name="x_project_type"/>
+                <field name="x_photo_count" string="Photos"/>
+                <field name="x_published"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_gallery_work_view_form" model="ir.ui.view">
+        <field name="name">swd.gallery.work.form</field>
+        <field name="model">swd.gallery.work</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_publish" type="object" string="Publish" class="btn-primary" invisible="x_published"/>
+                    <button name="action_unpublish" type="object" string="Remove from gallery" invisible="not x_published"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Published" invisible="not x_published"/>
+                    <div class="oe_title"><h1><field name="x_name" placeholder="Impact windows and sliding doors"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="x_city" placeholder="Jupiter, FL"/>
+                            <field name="x_year"/>
+                            <field name="x_project_type"/>
+                        </group>
+                        <group>
+                            <field name="x_project_id" options="{'no_create': True}" placeholder="Only if it was done in this system"/>
+                            <field name="x_client_ok"/>
+                        </group>
+                    </group>
+                    <field name="x_description" nolabel="1" placeholder="Replaced 12 openings with impact glass in 4 days…"/>
+                    <separator string="Photos"/>
+                    <field name="x_photo_ids" widget="many2many_binary" options="{'accepted_file_extensions': 'image/*'}"/>
+                    <p class="text-muted small">Clients see the title, city, year, text and photos inside the estimate. The address and the owner's name are never shown, unless the owner left a review and agreed to publish it.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_gallery_work" model="ir.actions.act_window">
+        <field name="name">Completed projects</field>
+        <field name="res_model">swd.gallery.work</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Show your completed projects</p>
+            <p>Published projects appear inside every estimate, with photos and the client's review.</p></field>
+    </record>
+    <menuitem id="menu_swd_gallery" name="Completed projects (gallery)" parent="swd_base.menu_swd_files" action="action_swd_gallery_work"
+              sequence="25" groups="swd_base.group_swd_sales"/>
+
+    <record id="sale_order_view_form_swd_estimate_gallery" model="ir.ui.view">
+        <field name="name">sale.order.form.swd.estimate.gallery</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="swd_contract.sale_order_view_form_swd_estimate"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="x_show_gallery" widget="boolean_toggle"/>
+            </field>
+        </field>
+    </record>
+    <record id="swd_project_view_form_gallery" model="ir.ui.view">
+        <field name="name">project.project.swd.form.gallery</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="swd_operations.swd_project_view_form_operations"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='swd_details']" position="inside">
+                <group string="Client review" invisible="not x_review_rating">
+                    <group>
+                        <field name="x_review_rating"/>
+                        <field name="x_review_partner_id"/>
+                        <field name="x_review_date"/>
+                        <field name="x_review_public"/>
+                    </group>
+                    <group><field name="x_review_text"/></group>
+                </group>
+                <button name="action_swd_gallery" type="object" string="Show in the gallery" class="btn-secondary" icon="fa-picture-o"
+                        invisible="x_physical_status not in ('substantially_complete', 'completed')" groups="swd_base.group_swd_sales"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

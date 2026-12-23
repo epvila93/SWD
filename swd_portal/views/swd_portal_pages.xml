@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- ───────── Reusable: fixed notices after an action (never free text from the URL) ───────── -->
+    <template id="notice">
+        <div t-if="message == 'signed'" class="swd-banner g" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'check'"/></t><div>Signed. The signed copy is stored in your portal.</div></div>
+        <div t-elif="message == 'declined'" class="swd-banner i" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'info'"/></t><div>Your answer was sent to the project team.</div></div>
+        <div t-elif="message == 'sent'" class="swd-banner g" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'check'"/></t><div>Message sent to the project team. It is attached to your project so nothing gets lost.</div></div>
+        <div t-elif="message == 'note'" class="swd-banner g" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'check'"/></t><div>Your note was saved. The project team was notified and will answer you here.</div></div>
+        <div t-elif="message == 'review'" class="swd-banner g" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'check'"/></t><div>Thank you for your review.</div></div>
+        <div t-elif="message == 'changed'" class="swd-banner w" role="alert"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>This document was updated while you were reviewing it. Please review the current version before signing.</div></div>
+        <div t-elif="message == 'signature'" class="swd-banner w" role="alert"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>To sign, type your full legal name, draw your signature and accept electronic signing.</div></div>
+        <div t-elif="message == 'reason'" class="swd-banner w" role="alert"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>Please tell us what you would like to change.</div></div>
+        <div t-elif="message == 'refused'" class="swd-banner w" role="alert"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>This document can no longer be signed or answered. It may already be approved; refresh the page or contact the project team.</div></div>
+    </template>
+
+    <!-- ───────── Reusable: notes already left, each with its answer ───────── -->
+    <template id="note_items">
+        <article t-foreach="own_notes" t-as="n" class="swd-client-note">
+                <header><b t-out="n.x_partner_id.name"/> <span class="swd-note" t-out="n.create_date" t-options="{'widget': 'datetime'}"/>
+                    <span t-if="note_options or note_kind == 'project'" class="swd-note" t-out="n.x_subject"/></header>
+                <p t-out="n.x_body"/>
+                <div t-if="n.x_state == 'answered'" class="swd-client-reply">
+                    <header><b t-out="company.name"/> <span class="swd-note" t-out="n.x_reply_date" t-options="{'widget': 'datetime'}"/></header>
+                    <p t-out="n.x_reply"/></div>
+                <p t-elif="n.x_state == 'read'" class="swd-note">Read by the project team</p>
+                <p t-else="" class="swd-note">Sent. Waiting for an answer.</p>
+            </article>
+    </template>
+
+    <!-- ───────── Reusable: client notes about one record, or about one of a list (note_options) ───────── -->
+    <template id="notes">
+        <t t-set="own_notes" t-value="client_notes.filtered(lambda n: n.x_kind == note_kind and (note_options or n.x_res_id == note_id))"/>
+        <details class="swd-notes" t-att-id="'notes_%s' % note_kind if note_kind != 'change_order' else 'notes_change_order_%s' % note_id" t-att-open="'open' if own_notes else None">
+            <summary><t t-if="own_notes">Your notes (<t t-out="len(own_notes)"/>)</t><t t-else="">Leave a note</t></summary>
+            <t t-call="swd_portal.note_items"/>
+            <form method="post" t-attf-action="/my/swd/#{project.id}/note" data-swd-busy="1">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="kind" t-att-value="note_kind"/>
+                <input t-if="not note_options" type="hidden" name="record_id" t-att-value="note_id"/>
+                <label t-else="" class="swd-field"><span>About</span><select name="record_id">
+                    <option t-foreach="note_options" t-as="option" t-att-value="option[0]" t-out="option[1]"/></select></label>
+                <label class="swd-field"><span>Your note</span><textarea name="body" rows="3" required="required" maxlength="4000"/>
+                    <em class="swd-field-error">Write your note before saving it.</em></label>
+                <button type="submit" class="swd-btn swd-btn-sec">Save note</button>
+            </form>
+        </details>
+    </template>
+
+    <!-- ───────── Reusable: signature modal (contracts and change orders) ───────── -->
+    <template id="sign_modal">
+        <div class="swd-veil" t-att-id="modal_id">
+            <form class="swd-modal" method="post" t-att-action="action_url" data-swd-sign-form="1"
+                  role="dialog" aria-modal="true" t-att-aria-labelledby="'%s_title' % modal_id">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="signature" value=""/>
+                <input type="hidden" name="token" t-att-value="sign_token"/>
+                <div class="swd-modal-h"><h3 t-att-id="'%s_title' % modal_id"><t t-out="modal_title"/></h3><button type="button" data-swd-close="1" aria-label="Close">×</button></div>
+                <div class="swd-modal-b">
+                    <div class="swd-split swd-split-top"><span t-out="doc_title"/><b class="swd-big" t-out="doc_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                    <p class="swd-note">By signing you approve the scope, price and schedule impact described in this document.
+                        A signed PDF copy is stored in your portal.</p>
+                    <label class="swd-field"><span>Full legal name</span>
+                        <input name="name" required="required" t-att-value="partner.name" autocomplete="name"
+                               t-att-aria-describedby="'%s_name_err' % modal_id"/>
+                        <em class="swd-field-error" t-att-id="'%s_name_err' % modal_id">Type your full legal name as it appears on your ID.</em></label>
+                    <p class="swd-eyebrow">Draw your signature</p>
+                    <canvas class="swd-pad"/>
+                    <div class="swd-pad-foot"><span class="swd-note">Use your finger or mouse</span>
+                        <button type="button" class="swd-btn swd-btn-s" data-swd-clear="1">Clear</button></div>
+                    <div class="swd-note swd-red d-none" data-swd-pad-error="1">Draw your signature before continuing.</div>
+                    <div class="swd-field swd-field-check"><label class="swd-check"><input type="checkbox" name="consent" value="1" required="required"/>
+                        <span>I agree to sign this document electronically. My electronic signature has the same effect as a handwritten one.</span></label>
+                        <em class="swd-field-error">Check this box to sign electronically.</em></div>
+                </div>
+                <div class="swd-modal-f">
+                    <button type="button" class="swd-btn" data-swd-close="1">Cancel</button>
+                    <button type="submit" class="swd-btn swd-btn-p" data-swd-submit="1">Sign and approve</button>
+                </div>
+            </form>
+        </div>
+    </template>
+
+    <!-- ───────── My projects ───────── -->
+    <template id="page_projects" name="SWD: My projects">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">My projects</t>
+            <t t-set="swd_sub" t-value="partner.commercial_partner_id.name"/>
+            <div class="swd-carbon">
+            <p class="swd-lead">Everything we are building for you, in one place. Each project keeps its own contracts,
+                change orders and balance — nothing is mixed together.</p>
+            <t t-if="totals['current']">
+                <t t-call="swd_portal.statement"><t t-set="fin" t-value="totals"/><t t-set="statement_title">Total contracted</t></t>
+            </t>
+            <div class="swd-card">
+                <div class="swd-card-h"><h3>Your projects</h3></div>
+                <div t-if="not projects" class="swd-empty"><b>No projects yet</b>Your contractor will invite you as soon as your file is open.</div>
+                <div t-else="" class="swd-tbl"><table>
+                    <thead><tr><th>Project</th><th>Address</th><th class="num">Value</th><th class="num">Paid</th><th class="num">Balance</th><th style="width:160px">% paid</th><th/></tr></thead>
+                    <tbody>
+                        <tr t-foreach="projects" t-as="item" class="swd-click" t-att-data-href="'/my/swd/%s' % item['project'].id">
+                            <t t-set="p" t-value="item['project']"/>
+                            <t t-set="f" t-value="item['fin']"/>
+                            <td><b t-out="p.name"/><div class="swd-mono swd-mini"><t t-out="p.x_code"/> · <t t-out="len(p.x_contract_ids.filtered(lambda c: c.x_state in ('signed', 'closed')))"/> agreements</div></td>
+                            <td class="swd-mini" t-out="p.x_property_address"/>
+                            <t t-if="f">
+                                <td class="num" t-out="f['current']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                <td class="num" t-out="f['applied']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                <td class="num"><b t-out="f['contract_balance']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                                <td><t t-call="swd_portal.pane_bar"><t t-set="pct" t-value="f['paid_pct']"/></t></td>
+                            </t>
+                            <t t-else=""><td colspan="4" class="swd-note">Progress and documents only</td></t>
+                            <td class="text-end"><a class="swd-btn swd-btn-s swd-btn-ghost" t-attf-href="/my/swd/#{p.id}">View</a></td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ───────── Overview ───────── -->
+    <template id="page_overview" name="SWD: Project overview">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">Project overview</t>
+            <t t-set="swd_sub" t-value="project.x_property_address or project.name"/>
+            <!-- Una sola acción principal: firmar si hay algo pendiente; si no, pagar lo facturado -->
+            <t t-set="pending" t-value="pending_orders[:1] if access.x_can_view_financials else False"/>
+            <t t-set="pay_is_primary" t-value="bool(fin and open_invoices and not pending)"/>
+            <div class="swd-carbon">
+                <t t-call="swd_portal.notice"/>
+                <div t-if="pending" class="cds-notice cds-notice--warning" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t>
+                    <div class="cds-notice__body">
+                        <span class="cds-notice__title">Your signature is needed.</span>
+                        Change Order <t t-out="'%03d' % pending.x_number"/> — <t t-out="pending.x_title"/> ·
+                        <span class="cds-num" t-out="pending.x_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    </div>
+                    <a class="cds-btn cds-btn--primary" data-cds-loading="1" t-attf-href="/my/swd/#{project.id}/orders">Review and sign</a>
+                </div>
+                <!-- La casa del cliente: sus propias ventanas, a escala, según lo que ya está puesto -->
+                <section class="swd-hero" aria-labelledby="swd-hero-title">
+                    <div class="swd-hero__head">
+                        <div><h2 id="swd-hero-title" t-out="project.name"/><p class="swd-hero__place" t-out="project.x_property_address or ''"/></div>
+                        <dl class="swd-hero__facts">
+                            <div><dt>Status</dt><dd><span t-field="project.x_physical_status"/></dd></div>
+                            <div t-if="project.x_target_date and not project._swd_can_review()"><dt>Completion target</dt><dd t-out="project.x_target_date" t-options="{'widget': 'date'}"/></div>
+                            <div t-if="units"><dt>Your windows and doors</dt><dd><t t-out="units_installed"/> of <t t-out="units_total"/> installed</dd></div>
+                        </dl>
+                    </div>
+                    <div t-if="units" class="swd-hero__wall">
+                        <t t-call="swd_portal.elevation"><t t-set="elevation_base" t-value="'/my/swd/%s/schedule' % project.id"/><t t-set="elevation_label">Your windows and doors</t></t>
+                    </div>
+                    <div t-if="units" class="swd-hero__note"><span>Drawn to scale. Filled glass is installed; an outline is still on its way.</span>
+                        <a class="cds-btn cds-btn--ghost" t-attf-href="/my/swd/#{project.id}/schedule">See each unit <t t-call="swd_portal.icon"><t t-set="name" t-value="'arrow'"/></t></a></div>
+                </section>
+                <div t-if="project.x_status_note" class="cds-notice cds-notice--info" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'info'"/></t>
+                    <div class="cds-notice__body"><span class="cds-notice__title">Project note.</span><t t-out="project.x_status_note"/></div>
+                </div>
+
+                <t t-if="fin">
+                    <div class="cds-grid cds-grid--3">
+                        <t t-call="swd_portal.statement"><t t-set="statement_title">Current project value</t><t t-set="statement_detail" t-value="True"/></t>
+                        <section t-if="open_invoices" class="cds-tile">
+                            <h3 class="cds-tile__title">Open invoices</h3>
+                            <div t-foreach="open_invoices" t-as="inv" class="cds-row"><span><t t-out="inv.name"/><br/>
+                                <span class="cds-helper">Due <t t-out="inv.invoice_date_due" t-options="{'widget': 'date'}"/></span></span>
+                                <span t-out="inv.amount_residual" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                            <div class="cds-tile__foot">
+                                <a t-attf-class="cds-btn cds-btn--block #{'cds-btn--primary' if pay_is_primary else 'cds-btn--tertiary'}"
+                                   data-cds-loading="1" t-attf-href="/my/swd/#{project.id}/payments">How to pay</a>
+                            </div>
+                        </section>
+                        <section t-else="" class="cds-tile">
+                            <h3 class="cds-tile__title">Next payment</h3>
+                            <t t-if="next_milestone">
+                                <div class="cds-row"><span t-out="next_milestone.display_name"/><span t-out="next_milestone.x_remaining_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                                <p class="cds-helper" t-out="next_milestone.x_trigger_note or ''"/>
+                                <t t-call="swd_portal.state_tag"><t t-set="state" t-value="next_milestone.x_state"/></t>
+                            </t>
+                            <div t-else="" class="cds-empty"><span class="cds-empty__title">Nothing scheduled</span>
+                                Upcoming payments appear here when a milestone of your contract is reached.</div>
+                        </section>
+                    </div>
+                </t>
+                <t t-if="fin" t-call="swd_portal.ledger_card_carbon"/>
+
+                <div class="cds-grid cds-grid--2">
+                    <section class="cds-tile">
+                        <h3 class="cds-tile__title">Where the project stands</h3>
+                        <div t-foreach="trades[:5]" t-as="trade" class="cds-row" style="display:block">
+                            <div class="cds-label" t-out="trade.x_name"/>
+                            <t t-call="swd_portal.pane_bar"><t t-set="pct" t-value="trade.x_progress"/><t t-set="amber" t-value="trade.x_status == 'on_hold'"/></t>
+                        </div>
+                        <div t-if="not trades" class="cds-empty"><span class="cds-empty__title">Work has not started</span>
+                            Progress by trade appears here once the crew begins.</div>
+                        <div t-if="trades" class="cds-tile__foot">
+                            <a class="cds-btn cds-btn--ghost" t-attf-href="/my/swd/#{project.id}/progress">See all trades <t t-call="swd_portal.icon"><t t-set="name" t-value="'arrow'"/></t></a>
+                        </div>
+                    </section>
+                    <section class="cds-tile">
+                        <h3 class="cds-tile__title">Recent activity</h3>
+                        <div t-foreach="updates" t-as="upd" class="cds-row"><span t-out="upd.x_title"/>
+                            <span class="cds-helper" t-out="upd.x_date" t-options="{'widget': 'date'}"/></div>
+                        <div t-if="not updates" class="cds-empty"><span class="cds-empty__title">No updates yet</span>
+                            Your project manager publishes photos and notes here as the job advances.</div>
+                    </section>
+                </div>
+                <details t-if="project._swd_can_review() and access.x_role in ('owner', 'representative')" class="swd-notes" id="review" t-att-open="'open' if not project.x_review_rating else None">
+                    <summary><t t-if="project.x_review_rating">Your review (<t t-out="project.x_review_rating"/>/5)</t><t t-else="">How was our work?</t></summary>
+                    <form method="post" t-attf-action="/my/swd/#{project.id}/review" data-swd-busy="1">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <label class="swd-field"><span>Rating</span><select name="rating" required="required">
+                            <option value="">Choose…</option>
+                            <option t-foreach="('5', '4', '3', '2', '1')" t-as="stars" t-att-value="stars" t-att-selected="'selected' if project.x_review_rating == stars else None"><t t-out="'★' * int(stars)"/> (<t t-out="stars"/>)</option></select></label>
+                        <label class="swd-field"><span>Your review</span><textarea name="body" rows="3" required="required" maxlength="4000" t-out="project.x_review_text or ''"/>
+                            <em class="swd-field-error">Write a few words before sending it.</em></label>
+                        <label class="swd-consent"><input type="checkbox" name="public" value="1" t-att-checked="'checked' if project.x_review_public else None"/>
+                            <span><t t-out="company.name"/> may show this review and my name to other clients.</span></label>
+                        <button type="submit" class="swd-btn swd-btn-sec">Send review</button>
+                    </form>
+                </details>
+                <t t-call="swd_portal.notes"><t t-set="note_kind" t-value="'project'"/><t t-set="note_id" t-value="project.id"/></t>
+            </div>
+        </t>
+    </template>
+
+    <!-- Saldo por acuerdo con estilo Carbon (pantallas migradas) -->
+    <template id="ledger_card_carbon">
+        <section class="cds-table-wrap" aria-labelledby="swd-ledger-title">
+            <div class="cds-table-title"><h3 id="swd-ledger-title">Balance by agreement</h3>
+                <span class="cds-helper">Contract payments are never mixed with change order payments.</span></div>
+            <table class="cds-table">
+                <thead><tr><th scope="col">Agreement</th><th scope="col" class="num">Value</th><th scope="col" class="num">Paid</th>
+                    <th scope="col" class="num">Balance</th><th scope="col" style="width:180px">% paid</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="rows" t-as="row">
+                        <td><t t-out="row['title']"/>
+                            <div class="cds-helper"><t t-out="row['code']"/> · <t t-out="row['date']" t-options="{'widget': 'date'}"/></div>
+                            <span t-if="row['pending']" class="cds-tag cds-tag--warning">Awaiting your signature</span>
+                            <span t-if="row['credit']" class="cds-tag cds-tag--success">Includes credit <t t-out="row['credit']" t-options="{'widget': 'monetary', 'display_currency': currency}"/></span></td>
+                        <td class="num" t-out="row['value']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                        <td class="num" t-out="row['paid']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                        <td class="num" t-out="row['balance']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                        <td><t t-call="swd_portal.pane_bar"><t t-set="pct" t-value="row['pct']"/></t></td>
+                    </tr>
+                </tbody>
+                <t t-set="firm" t-value="[r for r in rows if not r['pending']]"/>
+                <tfoot><tr><td>Project total</td>
+                    <td class="num" t-out="sum(r['value'] for r in firm)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    <td class="num" t-out="sum(r['paid'] for r in firm)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    <td class="num" t-out="sum(r['balance'] for r in firm)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                    <td><t t-call="swd_portal.pane_bar"><t t-set="pct" t-value="fin['paid_pct'] if fin else 0"/></t></td></tr></tfoot>
+            </table>
+        </section>
+    </template>
+
+    <!-- ───────── Contracts list ───────── -->
+    <template id="page_contracts" name="SWD: Contracts">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">Contracts</t>
+            <t t-set="swd_sub">Every agreement of this project, each with its own scope, schedule and balance</t>
+            <div class="swd-carbon">
+            <div class="swd-card">
+                <div t-if="not contracts" class="swd-empty"><b>No contracts yet</b>Your contract will appear here when it is sent for signature.</div>
+                <div t-else="" class="swd-tbl"><table>
+                    <thead><tr><th>Agreement</th><th class="num">Value</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th><th/></tr></thead>
+                    <tbody>
+                        <tr t-foreach="contracts" t-as="c" class="swd-click" t-att-data-href="'/my/swd/%s/contract/%s' % (project.id, c.id)">
+                            <td><b t-out="c.x_title"/><div class="swd-mono swd-mini"><t t-out="c.x_name"/>
+                                <t t-if="c.x_change_order_ids.filtered(lambda o: o.x_state == 'approved')"> · <t t-out="len(c.x_change_order_ids.filtered(lambda o: o.x_state == 'approved'))"/> change orders</t></div></td>
+                            <td class="num" t-out="c.x_current_value if c.x_state in ('signed', 'closed') else c.x_proposed_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            <td class="num" t-out="c.x_paid_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            <td class="num"><b t-out="c.x_balance" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            <td><t t-call="swd_portal.state_tag"><t t-set="state" t-value="c.x_state"/></t></td>
+                            <td class="text-end"><a class="swd-btn swd-btn-s swd-btn-ghost" t-attf-href="/my/swd/#{project.id}/contract/#{c.id}">View</a></td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ───────── Contract detail ───────── -->
+    <template id="page_contract" name="SWD: Contract">
+        <t t-call="swd_portal.swd_layout">
+            <t t-set="swd_title">Contract and scope of work</t>
+            <t t-set="swd_sub" t-value="contract.x_title"/>
+            <div class="swd-carbon">
+            <t t-call="swd_portal.notice"/>
+            <div class="swd-sheet">
+                <div class="swd-sheet-h">
+                    <div class="t"><h2>Contract Agreement — <t t-out="contract.x_title"/></h2>
+                        <div class="meta"><t t-out="contract.x_name"/> · <t t-out="project.x_code"/>
+                            <t t-if="contract.x_signed_date"> · executed <t t-out="contract.x_signed_date" t-options="{'widget': 'date'}"/></t></div></div>
+                    <div class="text-end"><div class="swd-mono swd-amount" t-out="contract.x_signed_amount or contract.x_proposed_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                        <t t-call="swd_portal.state_tag"><t t-set="state" t-value="contract.x_state"/></t></div>
+                </div>
+                <div class="swd-sheet-b">
+                    <div class="swd-sec"><h4>Contract summary</h4>
+                        <div class="swd-tbl"><table class="sm"><tbody>
+                            <tr><td class="swd-muted" style="width:38%">Owner</td><td><b t-out="project.partner_id.name"/></td></tr>
+                            <tr t-if="contract.x_contractor_id"><td class="swd-muted">Contractor</td><td><b t-out="contract.x_contractor_id.name"/>
+                                <div class="swd-mono swd-mini" t-out="contract.x_contractor_id.x_swd_licenses or ''"/></td></tr>
+                            <tr><td class="swd-muted">Supplier</td><td><b t-out="company.name"/></td></tr>
+                            <tr><td class="swd-muted">Project address</td><td t-out="project.x_property_address or ''"/></tr>
+                            <tr t-if="contract.x_duration_text"><td class="swd-muted">Estimated duration</td><td t-out="contract.x_duration_text"/></tr>
+                            <tr t-if="contract.x_target_date"><td class="swd-muted">Completion target</td><td><b t-out="contract.x_target_date" t-options="{'widget': 'date'}"/></td></tr>
+                            <tr t-if="project.x_permit_authority"><td class="swd-muted">Permit authority</td><td t-out="project.x_permit_authority"/></tr>
+                        </tbody></table></div></div>
+
+                    <div class="swd-sec"><h4>Contract sum and pricing</h4>
+                        <div class="swd-tbl"><table class="sm">
+                            <thead><tr><th>Work component</th><th class="num">Amount</th></tr></thead>
+                            <tbody><tr t-foreach="contract.x_line_ids.filtered('x_included')" t-as="line">
+                                <td><t t-out="line.x_name"/><div t-if="line.x_quantity != 1" class="swd-note swd-mini"><t t-out="'%g' % line.x_quantity"/> <t t-out="line._swd_uom_label()"/> × <t t-out="line.x_price_unit" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div><div class="swd-note swd-mini" t-if="line.x_reference or line.x_location"><t t-out="line.x_location"/> <t t-out="line.x_reference"/></div></td>
+                                <td class="num" t-out="line.x_subtotal" t-options="{'widget': 'monetary', 'display_currency': currency}"/></tr>
+                                <tr t-if="contract.x_fee_amount"><td t-out="contract._swd_fee_label(contract.x_fee_percent)"/>
+                                <td class="num" t-out="contract.x_fee_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></tr></tbody>
+                            <tfoot><tr><td>Contract sum</td><td class="num" t-out="contract.x_signed_amount or contract.x_proposed_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></tr></tfoot>
+                        </table></div></div>
+
+                    <div t-if="credits" class="swd-sec"><h4>Credits and adjustments</h4>
+                        <div class="swd-split"><span>Original price</span><b t-out="contract.x_signed_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                        <div t-foreach="credits" t-as="credit" class="swd-split"><span t-out="credit.x_name"/><b t-out="credit.x_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                        <div class="swd-split swd-strong"><span>Net agreement value</span><b t-out="contract.x_base_value" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                    </div>
+
+                    <div class="swd-sec"><h4>Payment schedule</h4>
+                        <div class="swd-tbl"><table class="sm">
+                            <thead><tr><th>#</th><th>Milestone / release condition</th><th class="num">%</th><th class="num">Amount</th><th>Status</th></tr></thead>
+                            <tbody><tr t-foreach="contract.x_milestone_ids" t-as="m" t-att-class="'swd-row-due' if m.x_state in ('eligible', 'invoiced', 'partially_invoiced') else ''">
+                                <td class="swd-mono" t-out="m_index + 1"/>
+                                <td><b t-out="m.x_name"/><div class="swd-note swd-mini" t-out="m.x_trigger_note or ''"/></td>
+                                <td class="num"><t t-if="m.x_amount_type == 'percent'" t-out="('%g' % m.x_percent) + '%'"/></td>
+                                <td class="num" t-out="m.x_net_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                <td><t t-call="swd_portal.state_tag"><t t-set="state" t-value="m.x_state"/></t></td></tr></tbody>
+                            <tfoot><tr><td colspan="3">Total</td><td class="num" t-out="sum(contract.x_milestone_ids.mapped('x_net_amount'))" t-options="{'widget': 'monetary', 'display_currency': currency}"/><td/></tr></tfoot>
+                        </table></div></div>
+
+                    <div t-if="contract.x_scope_html" class="swd-sec"><h4>Scope of work</h4><div t-out="contract.x_scope_html"/></div>
+                    <div t-if="contract.x_exclusions_html" class="swd-sec"><h4>Exclusions</h4><div t-out="contract.x_exclusions_html"/></div>
+                    <div t-if="contract.x_warranty_html" class="swd-sec"><h4>Warranty</h4><div t-out="contract.x_warranty_html"/></div>
+                    <div t-if="contract.x_terms_html" class="swd-sec"><h4>Key terms</h4><div t-out="contract.x_terms_html"/></div>
+
+                    <div t-if="orders" class="swd-sec"><h4>Linked change orders</h4>
+                        <div t-foreach="orders" t-as="o" class="swd-split"><span>Change Order <t t-out="'%03d' % o.x_number"/> — <t t-out="o.x_title"/>
+                            <t t-call="swd_portal.state_tag"><t t-set="state" t-value="o.x_state"/></t></span>
+                            <b t-out="o.x_approved_amount or o.x_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></div>
+                        <a class="swd-btn swd-btn-s swd-btn-ghost" t-attf-href="/my/swd/#{project.id}/orders">See change orders <t t-call="swd_portal.icon"><t t-set="name" t-value="'arrow'"/></t></a>
+                    </div>
+
+                    <div class="swd-sec"><h4>Signatures</h4>
+                        <div class="swd-signrow">
+                            <div t-attf-class="swd-signbox #{'pending' if contract.x_state == 'sent' else ''}">
+                                <div class="role">Owner — <t t-out="project.partner_id.name"/></div>
+                                <t t-if="contract.x_signed_by_name">
+                                    <div class="swd-signline"><img t-if="contract.x_signature" t-att-src="image_data_uri(contract.x_signature)" alt="signature"/>
+                                        <span t-else="" class="swd-ink" t-out="contract.x_signed_by_name"/></div>
+                                    <div class="swd-signmeta">Signed by <t t-out="contract.x_signed_by_name"/> · <t t-out="contract.x_signed_date" t-options="{'widget': 'datetime'}"/></div>
+                                </t>
+                                <t t-else="">
+                                    <div class="swd-signline"><span class="swd-note">Not signed yet</span></div>
+                                    <button t-if="contract.x_state == 'sent' and access.x_can_sign" type="button" class="swd-btn swd-btn-a swd-btn-s"
+                                            t-attf-data-swd-open="#sign_contract_#{contract.id}">Sign this contract</button>
+                                    <div t-elif="contract.x_state == 'sent'" class="swd-note">Only the authorized signer can sign.</div>
+                                </t>
+                            </div>
+                            <div class="swd-signbox">
+                                <div class="role">Contractor — <t t-out="(contract.x_contractor_id or company).name"/></div>
+                                <div class="swd-signline"><span class="swd-ink" t-out="company.x_swd_signer_name or ''"/></div>
+                                <div class="swd-signmeta" t-out="(contract.x_contractor_id.x_swd_licenses or company.x_swd_licenses) or ''"/>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="swd-btn swd-btn-ghost" t-attf-href="/my/swd/#{project.id}/pdf/contract/#{contract.id}" target="_blank">Download contract (PDF)</a>
+                </div>
+            </div>
+            <t t-call="swd_portal.notes"><t t-set="note_kind" t-value="'contract'"/><t t-set="note_id" t-value="contract.id"/></t>
+            <t t-if="contract.x_state == 'sent' and access.x_can_sign" t-call="swd_portal.sign_modal">
+                <t t-set="modal_id" t-value="'sign_contract_%s' % contract.id"/>
+                <t t-set="action_url" t-value="'/my/swd/%s/contract/%s/sign' % (project.id, contract.id)"/>
+                <t t-set="modal_title">Sign contract</t>
+                <t t-set="doc_title" t-value="contract.x_title"/>
+                <t t-set="doc_amount" t-value="contract.x_proposed_amount"/>
+                <t t-set="sign_token" t-value="contract._swd_sign_token()"/>
+            </t>
+            </div>
+        </t>
+    </template>
+</odoo>

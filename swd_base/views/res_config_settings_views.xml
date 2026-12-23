@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_swd" model="ir.ui.view">
+        <field name="name">res.config.settings.form.swd</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Construction" string="Construction" name="swd_base" groups="swd_base.group_swd_manager">
+                    <block title="Company identity" name="swd_identity">
+                        <setting string="Branding" help="Shown on contracts, change orders and the client portal">
+                            <div class="row mt-2"><label for="x_swd_short_name" class="col-lg-4"/><field name="x_swd_short_name"/></div>
+                            <div class="row"><label for="x_swd_signer_name" class="col-lg-4"/><field name="x_swd_signer_name"/></div>
+                            <div class="row"><label for="x_swd_licenses" class="col-lg-4"/><field name="x_swd_licenses"/></div>
+                            <div class="row"><label for="x_swd_accent_color" class="col-lg-4"/><field name="x_swd_accent_color" widget="color"/></div>
+                        </setting>
+                        <setting string="Estimates" help="Clients receive estimates from this address and reply to it">
+                            <div class="row mt-2"><label for="x_swd_estimate_email" class="col-lg-4"/><field name="x_swd_estimate_email" placeholder="estimates@yourcompany.com"/></div>
+                        </setting>
+                        <setting string="Change order markup" help="Default markup and the cap agreed in contract addenda">
+                            <div class="row mt-2"><label for="x_swd_default_markup" class="col-lg-4"/><field name="x_swd_default_markup"/></div>
+                            <div class="row"><label for="x_swd_markup_cap" class="col-lg-4"/><field name="x_swd_markup_cap"/></div>
+                        </setting>
+                    </block>
+                    <block title="Payment instructions" name="swd_bank">
+                        <setting string="Wire instructions" help="The portal shows them masked and never emails them">
+                            <div class="row mt-2"><label for="x_swd_bank_name" class="col-lg-4"/><field name="x_swd_bank_name"/></div>
+                            <div class="row"><label for="x_swd_bank_routing" class="col-lg-4"/><field name="x_swd_bank_routing" password="True"/></div>
+                            <div class="row"><label for="x_swd_bank_account" class="col-lg-4"/><field name="x_swd_bank_account" password="True"/></div>
+                            <div class="row"><label for="x_swd_fraud_phone" class="col-lg-4"/><field name="x_swd_fraud_phone"/></div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_swd_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'swd_base', 'bin_size': False}</field>
+    </record>
+
+    <menuitem id="menu_swd_settings" name="Settings" parent="menu_swd_config" action="action_swd_settings" sequence="1"/>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Construction app covers estimates, supplier orders, receipts and project files:
+         the standard roots only add noise for day-to-day users. -->
+    <record id="sale.sale_menu_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('swd_base.group_swd_standard_apps')])]"/>
+    </record>
+    <record id="purchase.menu_purchase_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('swd_base.group_swd_standard_apps')])]"/>
+    </record>
+    <record id="stock.menu_stock_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('swd_base.group_swd_standard_apps')])]"/>
+    </record>
+    <record id="project.menu_main_pm" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('swd_base.group_swd_standard_apps')])]"/>
+    </record>
+    <record id="utm.menu_link_tracker_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('swd_base.group_swd_standard_apps')])]"/>
+    </record>
+</odoo>

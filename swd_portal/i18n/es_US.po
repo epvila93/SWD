@@ -1,0 +1,2278 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* swd_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:04+0000\n"
+"PO-Revision-Date: 2026-12-20 20:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish (US)\n"
+"Language: es_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "% contractor overhead and profit"
+msgstr "% de gastos generales y utilidad del contratista"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "% paid"
+msgstr "% pagado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "<b class=\"swd-small\">Additional included work</b>"
+msgstr "<b class=\"swd-small\">Trabajo adicional incluido</b>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "<b>Documents by email</b>"
+msgstr "<b>Documentos por correo</b>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid ""
+"<b>Fraud warning:</b> wire details never change. If you receive an email asking you to\n"
+"                        send funds to a different account, do not act on it. Call"
+msgstr ""
+"<b>Alerta de fraude:</b> los datos bancarios nunca cambian. Si recibe un correo que le pide\n"
+"                        enviar fondos a otra cuenta, no lo atienda. Llame al"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid ""
+"<b>No change orders on this project</b>\n"
+"                If extra work becomes necessary, you will receive a written order here before anything is charged."
+msgstr ""
+"<b>No hay órdenes de cambio en este proyecto</b> Si fuera necesario realizar"
+" trabajo adicional, recibirá aquí una orden por escrito antes de que se "
+"cobre cualquier cargo."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+msgid ""
+"<b>No contracts yet</b>Your contract will appear here when it is sent for "
+"signature."
+msgstr ""
+"<b>Aún no hay contratos</b>Su contrato aparecerá aquí cuando se envíe para "
+"su firma."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_documents
+msgid ""
+"<b>No documents published yet</b>Permits, approvals, plans, inspections and "
+"warranties will appear here."
+msgstr ""
+"<b>Aún no hay documentos publicados</b>Los permisos, las aprobaciones, los "
+"planos, las inspecciones y las garantías aparecerán aquí."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid ""
+"<b>No invoices yet</b>Invoices are issued when a payment milestone of your "
+"contract is reached."
+msgstr ""
+"<b>Aún no hay facturas</b>Las facturas se emiten cuando se alcanza un hito "
+"de pago de su contrato."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid ""
+"<b>No payments recorded</b>Each payment you send appears here with the "
+"agreements it was applied to."
+msgstr ""
+"<b>No hay pagos registrados</b>Cada pago que envíe aparece aquí con los "
+"acuerdos a los que se aplicó."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid ""
+"<b>No projects yet</b>Your contractor will invite you as soon as your file "
+"is open."
+msgstr ""
+"<b>Aún no hay proyectos</b>Su contratista le enviará una invitación en "
+"cuanto se abra su expediente."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid ""
+"<b>No updates yet</b>Your project manager publishes photos and notes here as"
+" the job advances."
+msgstr ""
+"<b>Aún no hay novedades</b>Su gerente de proyecto publica aquí fotos y notas"
+" a medida que avanza la obra."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "<b>Payment</b>"
+msgstr "<b>Pago</b>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "<b>Time extension</b>"
+msgstr "<b>Extensión de plazo</b>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid ""
+"<b>Work has not started</b>Progress by trade appears here once the crew "
+"begins."
+msgstr ""
+"<b>La obra aún no ha comenzado</b>El avance por oficio aparecerá aquí cuando"
+" el equipo comience."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "<em class=\"swd-field-error\">Check this box to sign electronically.</em>"
+msgstr ""
+"<em class=\"swd-field-error\">Marque esta casilla para firmar "
+"electrónicamente.</em>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid ""
+"<em class=\"swd-field-error\">Tell the project team what you would like to "
+"change.</em>"
+msgstr ""
+"<em class=\"swd-field-error\">Indique al equipo del proyecto qué le gustaría"
+" cambiar.</em>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "<em class=\"swd-field-error\">Write a few words before sending it.</em>"
+msgstr ""
+"<em class=\"swd-field-error\">Escriba unas palabras antes de enviarla.</em>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "<em class=\"swd-field-error\">Write your message before sending it.</em>"
+msgstr "<em class=\"swd-field-error\">Escriba su mensaje antes de enviarlo.</em>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notes
+msgid "<em class=\"swd-field-error\">Write your note before saving it.</em>"
+msgstr "<em class=\"swd-field-error\">Escriba su nota antes de guardarla.</em>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "<i class=\"is-due\"/>Invoiced, pending payment"
+msgstr "<i class=\"is-due\"/>Facturado, pendiente de pago"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "<i class=\"is-paid\"/>Paid"
+msgstr "<i class=\"is-paid\"/>Pagado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "<i/>Not yet invoiced"
+msgstr "<i/>Por facturar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "<option value=\"\">Choose…</option>"
+msgstr "<option value=\"\">Elija…</option>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid ""
+"<span class=\"cds-empty__title\">No updates yet</span>\n"
+"                            Your project manager publishes photos and notes here as the job advances."
+msgstr ""
+"<span class=\"cds-empty__title\">Aún no hay novedades</span>\n"
+"                            Su gerente de proyecto publica aquí fotos y notas a medida que avanza la obra."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid ""
+"<span class=\"cds-empty__title\">Nothing scheduled</span>\n"
+"                                Upcoming payments appear here when a milestone of your contract is reached."
+msgstr ""
+"<span class=\"cds-empty__title\">Nada programado</span>\n"
+"                                Los próximos pagos aparecen aquí cuando se alcanza un hito de su contrato."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid ""
+"<span class=\"cds-empty__title\">Work has not started</span>\n"
+"                            Progress by trade appears here once the crew begins."
+msgstr ""
+"<span class=\"cds-empty__title\">La obra aún no ha comenzado</span>\n"
+"                            El avance por oficio aparecerá aquí cuando el equipo comience."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+msgid ""
+"<span class=\"cds-helper\">Contract payments are never mixed with change "
+"order payments.</span>"
+msgstr ""
+"<span class=\"cds-helper\">Los pagos del contrato nunca se mezclan con los "
+"de las órdenes de cambio.</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "<span class=\"cds-helper\">Depends on work milestones — not due</span>"
+msgstr ""
+"<span class=\"cds-helper\">Depende de los hitos de obra; aún no vence</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "<span class=\"cds-notice__title\">Project note.</span>"
+msgstr "<span class=\"cds-notice__title\">Nota del proyecto.</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid ""
+"<span class=\"cds-notice__title\">Your signature is needed.</span>\n"
+"                        Change Order"
+msgstr ""
+"<span class=\"cds-notice__title\">Se requiere su firma.</span>\n"
+"                        Orden de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid ""
+"<span class=\"swd-note swd-push\">Every payment states the agreements it was"
+" applied to</span>"
+msgstr ""
+"<span class=\"swd-note swd-push\">Cada pago indica los acuerdos a los que se"
+" aplicó</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_documents
+msgid ""
+"<span class=\"swd-note swd-push\">Only documents published for you are "
+"listed here</span>"
+msgstr ""
+"<span class=\"swd-note swd-push\">Aquí solo se muestran los documentos "
+"publicados para usted</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "<span class=\"swd-note\">Not signed yet</span>"
+msgstr "<span class=\"swd-note\">Aún sin firmar</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "<span class=\"swd-note\">Not signed</span>"
+msgstr "<span class=\"swd-note\">Sin firmar</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "<span class=\"swd-note\">Use your finger or mouse</span>"
+msgstr "<span class=\"swd-note\">Use su dedo o el mouse</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notes
+msgid "<span>About</span>"
+msgstr "<span>Sobre</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "<span>Account</span>"
+msgstr "<span>Cuenta</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "<span>Bank</span>"
+msgstr "<span>Banco</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Change orders</span>"
+msgstr "<span>Órdenes de cambio</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "<span>Comment</span>"
+msgstr "<span>Comentario</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Contact</span>"
+msgstr "<span>Contacto</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Contracts</span>"
+msgstr "<span>Contratos</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid ""
+"<span>Decision</span>\n"
+"                            <select name=\"decision\"><option value=\"revision\">Ask for a revised version</option><option value=\"reject\">Decline this change order</option></select>"
+msgstr ""
+"<span>Decisión</span> <select name=\"decision\"><option "
+"value=\"revision\">Solicitar una versión revisada</option><option "
+"value=\"reject\">Rechazar esta orden de cambio</option></select>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Documents</span>"
+msgstr "<span>Documentos</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid ""
+"<span>Drawn to scale. Filled glass is installed; an outline is still on its "
+"way.</span>"
+msgstr ""
+"<span>Dibujadas a escala. El vidrio lleno ya está instalado; el contorno aún"
+" está en camino.</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "<span>Email</span>"
+msgstr "<span>Correo electrónico</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "<span>Frame finish</span>"
+msgstr "<span>Acabado del marco</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "<span>Full legal name</span>"
+msgstr "<span>Nombre legal completo</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "<span>Full name</span>"
+msgstr "<span>Nombre completo</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid ""
+"<span>I agree to sign this document electronically. My electronic signature "
+"has the same effect as a handwritten one.</span>"
+msgstr ""
+"<span>Acepto firmar este documento electrónicamente. Mi firma electrónica "
+"tiene el mismo efecto que una manuscrita.</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "<span>Impact rated</span>"
+msgstr "<span>Resistente a impactos</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "<span>Message</span>"
+msgstr "<span>Mensaje</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>My projects</span>"
+msgstr "<span>Mis proyectos</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "<span>Net agreement value</span>"
+msgstr "<span>Valor neto del acuerdo</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "<span>Office</span>"
+msgstr "<span>Oficina</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "<span>Original price</span>"
+msgstr "<span>Precio original</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Overview</span>"
+msgstr "<span>Resumen</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Password and security</span>"
+msgstr "<span>Contraseña y seguridad</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Payments</span>"
+msgstr "<span>Pagos</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "<span>Phone</span>"
+msgstr "<span>Teléfono</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_documents
+msgid "<span>Product warranty until</span>"
+msgstr "<span>Garantía de productos hasta</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Progress</span>"
+msgstr "<span>Avance</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "<span>Project manager</span>"
+msgstr "<span>Gerente de proyecto</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "<span>Rating</span>"
+msgstr "<span>Calificación</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "<span>Routing</span>"
+msgstr "<span>Ruta</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Sign out</span>"
+msgstr "<span>Cerrar sesión</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid ""
+"<span>Subject</span><select name=\"subject\">\n"
+"                            <option>Question about an invoice</option>\n"
+"                            <option>Question about a change order</option>\n"
+"                            <option>Schedule or site access</option>\n"
+"                            <option>Selections and approvals</option>\n"
+"                            <option>Other</option></select>"
+msgstr ""
+"<span>Asunto</span><select name=\"subject\"> <option>Pregunta sobre una "
+"factura</option> <option>Pregunta sobre una orden de cambio</option> "
+"<option>Programación o acceso al sitio</option> <option>Selecciones y "
+"aprobaciones</option> <option>Otro</option></select>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "<span>Typical glass</span>"
+msgstr "<span>Vidrio típico</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "<span>Window &amp; door schedule</span>"
+msgstr "<span>Ventanas y puertas</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_documents
+msgid "<span>Workmanship warranty until</span>"
+msgstr "<span>Garantía de mano de obra hasta</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notes
+msgid "<span>Your note</span>"
+msgstr "<span>Su nota</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "<span>Your review</span>"
+msgstr "<span>Su reseña</span>"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: swd_portal
+#. odoo-python
+#: code:addons/swd_portal/models/swd_gallery_work.py:0
+msgid "Add at least one photo (JPG or PNG) before publishing."
+msgstr "Agregue al menos una foto (JPG o PNG) antes de publicar."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "Added time"
+msgstr "Tiempo adicional"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "Address"
+msgstr "Dirección"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+msgid "Agreement"
+msgstr "Acuerdo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "All units"
+msgstr "Todas las piezas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Amount"
+msgstr "Monto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Applied to"
+msgstr "Aplicado a"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Approval"
+msgstr "Aprobación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Approve estimate"
+msgstr "Aprobar estimado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: swd_portal
+#. odoo-python
+#: code:addons/swd_portal/models/sale_order.py:0
+msgid "Approved online by %s."
+msgstr "Aprobado en línea por %s."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Awaiting your signature"
+msgstr "Espera su firma"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Backorder"
+msgstr "Pedido pendiente"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+msgid "Balance by agreement"
+msgstr "Saldo por acuerdo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid ""
+"By signing you approve the scope, price and schedule impact described in this document.\n"
+"                        A signed PDF copy is stored in your portal."
+msgstr ""
+"Al firmar, usted aprueba el alcance, el precio y el impacto en el cronograma"
+" descritos en este documento. Una copia firmada en PDF se guarda en su "
+"portal."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: swd_portal
+#: model:ir.model,name:swd_portal.model_swd_change_order
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Change Order"
+msgstr "Orden de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "Change orders"
+msgstr "Órdenes de cambio"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_city
+msgid "City"
+msgstr "Ciudad"
+
+#. module: swd_portal
+#: model:ir.model.fields,help:swd_portal.field_swd_gallery_work__x_city
+msgid "City only: the client's address is never shown."
+msgstr "Solo la ciudad: la dirección del cliente nunca se muestra."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "Clear"
+msgstr "Borrar"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__x_review_public
+msgid "Client allows showing it"
+msgstr "El cliente permite mostrarla"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__x_review_text
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_project_view_form_gallery
+msgid "Client review"
+msgstr "Reseña del cliente"
+
+#. module: swd_portal
+#. odoo-python
+#: code:addons/swd_portal/models/project_project.py:0
+msgid "Client review: %(stars)s of 5. %(text)s"
+msgstr "Reseña del cliente: %(stars)s de 5. %(text)s"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid ""
+"Clients see the title, city, year, text and photos inside the estimate. The "
+"address and the owner's name are never shown, unless the owner left a review"
+" and agreed to publish it."
+msgstr ""
+"Los clientes ven el título, la ciudad, el año, el texto y las fotos dentro "
+"del estimado. La dirección nunca se muestra; el nombre del dueño solo "
+"aparece si dejó una reseña y aceptó publicarla."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_sale_order__x_closed_token
+msgid "Closed link"
+msgstr "Enlace cerrado"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: swd_portal
+#: model:ir.model,name:swd_portal.model_swd_gallery_work
+msgid "Completed Project (Gallery)"
+msgstr "Proyecto realizado (galería)"
+
+#. module: swd_portal
+#: model:ir.actions.act_window,name:swd_portal.action_swd_gallery_work
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_gallery
+msgid "Completed projects"
+msgstr "Proyectos realizados"
+
+#. module: swd_portal
+#: model:ir.ui.menu,name:swd_portal.menu_swd_gallery
+msgid "Completed projects (gallery)"
+msgstr "Proyectos realizados (galería)"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Completed work"
+msgstr "Trabajo terminado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Completion target"
+msgstr "Meta de finalización"
+
+#. module: swd_portal
+#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__condo
+msgid "Condominium"
+msgstr "Condominio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Config"
+msgstr "Configuración"
+
+#. module: swd_portal
+#. odoo-python
+#: code:addons/swd_portal/models/swd_gallery_work.py:0
+msgid "Confirm that the owner agreed to show this work before publishing it."
+msgstr ""
+"Confirme que el dueño aceptó mostrar este trabajo antes de publicarlo."
+
+#. module: swd_portal
+#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__construction
+msgid "Construction / remodeling"
+msgstr "Construcción / remodelación"
+
+#. module: swd_portal
+#: model:ir.model,name:swd_portal.model_swd_contract
+msgid "Construction Contract"
+msgstr "Contrato de construcción"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Contract Agreement —"
+msgstr "Acuerdo de contrato —"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Contract and scope of work"
+msgstr "Contrato y alcance de trabajo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Contract sum"
+msgstr "Suma del contrato"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Contract sum and pricing"
+msgstr "Suma del contrato y precios"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Contract summary"
+msgstr "Resumen del contrato"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Contractor"
+msgstr "Contratista"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Contractor —"
+msgstr "Contratista —"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+msgid "Contracts"
+msgstr "Contratos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.portal_my_home_swd
+msgid "Contracts, change orders, payments and progress"
+msgstr "Contratos, órdenes de cambio, pagos y avance"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Corrected"
+msgstr "Corregido"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Corrections requested"
+msgstr "Correcciones solicitadas"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Credit applied"
+msgstr "Crédito aplicado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Credit available"
+msgstr "Crédito disponible"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Credit note"
+msgstr "Nota de crédito"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Credits and adjustments"
+msgstr "Créditos y ajustes"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Credits applied"
+msgstr "Créditos aplicados"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Current project value"
+msgstr "Valor actual del proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Date"
+msgstr "Fecha"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Decline or ask for changes"
+msgstr "Rechazar o solicitar cambios"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Decline or request changes"
+msgstr "Rechazar o solicitar cambios"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Declined"
+msgstr "Rechazado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Delivered"
+msgstr "Entregado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Delivered to site"
+msgstr "Entregado en el sitio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Depends on work milestones — not due"
+msgstr "Depende de los hitos de la obra — no vence"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Description"
+msgstr "Descripción"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__display_name
+#: model:ir.model.fields,field_description:swd_portal.field_sale_order__display_name
+#: model:ir.model.fields,field_description:swd_portal.field_swd_change_order__display_name
+#: model:ir.model.fields,field_description:swd_portal.field_swd_contract__display_name
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__display_name
+#: model:ir.model.fields,field_description:swd_portal.field_swd_opening__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_private
+msgid "Do you need your access? Contact"
+msgstr "¿Necesita su acceso? Comuníquese con"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_documents
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Done"
+msgstr "Listo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_documents
+msgid "Download"
+msgstr "Descargar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Download contract (PDF)"
+msgstr "Descargar contrato (PDF)"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Download estimate (PDF)"
+msgstr "Descargar estimado (PDF)"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Download this order (PDF)"
+msgstr "Descargar esta orden (PDF)"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "Draw your signature"
+msgstr "Dibuje su firma"
+
+#. module: swd_portal
+#. odoo-javascript
+#: code:addons/swd_portal/static/src/js/swd_portal.js:0
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "Draw your signature before continuing."
+msgstr "Dibuje su firma antes de continuar."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid ""
+"Drawn to the same scale from the measurements on file. Arrows mark the "
+"panels that open."
+msgstr ""
+"Dibujadas a la misma escala con las medidas registradas. Las flechas marcan "
+"las hojas que abren."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Due"
+msgstr "Vencimiento"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "EN"
+msgstr "EN"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "ES"
+msgstr "ES"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Estimate"
+msgstr "Estimado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Estimate total"
+msgstr "Total del estimado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Estimated duration"
+msgstr "Duración estimada"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+msgid ""
+"Every agreement of this project, each with its own scope, schedule and "
+"balance"
+msgstr ""
+"Todos los acuerdos de este proyecto, cada uno con su propio alcance, "
+"cronograma y saldo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "Every order is signed at the end of its own document"
+msgstr "Cada orden se firma al final de su propio documento"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid ""
+"Everything we are building for you, in one place. Each project keeps its own contracts,\n"
+"                change orders and balance — nothing is mixed together."
+msgstr ""
+"Todo lo que estamos construyendo para usted, en un solo lugar. Cada proyecto"
+" conserva sus propios contratos, órdenes de cambio y saldo; nada se mezcla."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid ""
+"Except as modified by this order, all terms of the original agreement remain"
+" in full force and effect."
+msgstr ""
+"Salvo por lo modificado en esta orden, todos los términos del acuerdo "
+"original permanecen plenamente vigentes."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Exclusions"
+msgstr "Exclusiones"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Expired"
+msgstr "Vencido"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Failed"
+msgstr "No aprobada"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Financial summary (PDF)"
+msgstr "Resumen financiero (PDF)"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__x_gallery_ids
+msgid "Gallery"
+msgstr "Galería"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Glass and finish"
+msgstr "Vidrio y acabado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "Help"
+msgstr "Ayuda"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "How to pay"
+msgstr "Cómo pagar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "How was our work?"
+msgstr "¿Cómo fue nuestro trabajo?"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__id
+#: model:ir.model.fields,field_description:swd_portal.field_sale_order__id
+#: model:ir.model.fields,field_description:swd_portal.field_swd_change_order__id
+#: model:ir.model.fields,field_description:swd_portal.field_swd_contract__id
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__id
+#: model:ir.model.fields,field_description:swd_portal.field_swd_opening__id
+msgid "ID"
+msgstr "ID"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid "Impact windows and sliding doors"
+msgstr "Ventanas de impacto y puertas corredizas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "In negotiation"
+msgstr "En negociación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "In preparation"
+msgstr "En preparación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "In production"
+msgstr "En producción"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "In progress"
+msgstr "En curso"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+msgid "Includes credit"
+msgstr "Incluye crédito"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Independent ledger for each contract and change order"
+msgstr "Registro contable independiente para cada contrato y orden de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Inspections and punch list"
+msgstr "Inspecciones y lista de pendientes"
+
+#. module: swd_portal
+#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__install_only
+msgid "Installation only"
+msgstr "Solo instalación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Installed"
+msgstr "Instalado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Invoiced"
+msgstr "Facturado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Invoiced, pending"
+msgstr "Facturado, pendiente"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Issued"
+msgstr "Emitido"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid "Jupiter, FL"
+msgstr "Jupiter, FL"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Key terms"
+msgstr "Términos clave"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notes
+msgid "Leave a note"
+msgstr "Dejar una nota"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Linked change orders"
+msgstr "Órdenes de cambio vinculadas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Mark"
+msgstr "Marca"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Measured"
+msgstr "Medido"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid ""
+"Message sent to the project team. It is attached to your project so nothing "
+"gets lost."
+msgstr ""
+"Mensaje enviado al equipo del proyecto. Queda adjunto a su proyecto para que"
+" nada se pierda."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid ""
+"Messages are attached to the project so nothing gets lost in a text thread."
+msgstr ""
+"Los mensajes quedan adjuntos al proyecto para que nada se pierda en una "
+"conversación de texto."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Method"
+msgstr "Método"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Milestone / release condition"
+msgstr "Hito / condición de liberación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "My access"
+msgstr "Mi acceso"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "My account"
+msgstr "Mi cuenta"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.portal_my_home_swd
+msgid "My construction projects"
+msgstr "Mis proyectos de construcción"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "My projects"
+msgstr "Mis proyectos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Next payment"
+msgstr "Próximo pago"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "No"
+msgstr "No"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "No change to the contract schedule"
+msgstr "Sin cambios en el cronograma del contrato"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "No permits required so far."
+msgstr "Hasta ahora no se requieren permisos."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "Not part of the project value until signed"
+msgstr "No forma parte del valor del proyecto hasta que se firme"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Not started"
+msgstr "No iniciado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Not yet invoiced"
+msgstr "Aún sin facturar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Notes and options"
+msgstr "Notas y opciones"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Nothing pending."
+msgstr "Nada pendiente."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "On hold"
+msgstr "En espera"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid "Only if it was done in this system"
+msgstr "Solo si se hizo en este sistema"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Only the authorized signer can sign."
+msgstr "Solo el firmante autorizado puede firmar."
+
+#. module: swd_portal
+#. odoo-python
+#: code:addons/swd_portal/models/project_project.py:0
+msgid "Only the client can write or change a review, from the portal."
+msgstr "Solo el cliente puede escribir o cambiar una reseña, desde el portal."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Open"
+msgstr "Abierto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Open invoices"
+msgstr "Facturas abiertas"
+
+#. module: swd_portal
+#: model:ir.model,name:swd_portal.model_swd_opening
+msgid "Opening / Product Unit"
+msgstr "Apertura / unidad de producto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Ordered"
+msgstr "Pedido"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_gallery
+msgid "Our completed projects"
+msgstr "Nuestros proyectos realizados"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Owner"
+msgstr "Propietario"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Owner —"
+msgstr "Propietario —"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "PDF"
+msgstr "PDF"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Partially invoiced"
+msgstr "Facturado parcialmente"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Partially paid"
+msgstr "Pagado parcialmente"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Passed"
+msgstr "Aprobada"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "Past due:"
+msgstr "Vencido:"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Payment history"
+msgstr "Historial de pagos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Payment received"
+msgstr "Pago recibido"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Payment schedule"
+msgstr "Calendario de pagos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Payment terms and schedule impact"
+msgstr "Términos de pago e impacto en el cronograma"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Pending / production"
+msgstr "Pendiente / producción"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Pending verification"
+msgstr "Pendiente de verificación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Permit authority"
+msgstr "Autoridad de permisos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Permits and approvals"
+msgstr "Permisos y aprobaciones"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_photo_count
+msgid "Photo count"
+msgstr "Cantidad de fotos"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_photo_ids
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_list
+msgid "Photos"
+msgstr "Fotos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Physical progress is independent from payments"
+msgstr "El avance físico es independiente de los pagos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid "Please tell us what you would like to change."
+msgstr "Indíquenos qué le gustaría cambiar."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Prepared for"
+msgstr "Preparado para"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_private
+msgid "Private document"
+msgstr "Documento privado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "Progress and documents only"
+msgstr "Solo avance y documentos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Progress by trade"
+msgstr "Avance por especialidad"
+
+#. module: swd_portal
+#: model:ir.model,name:swd_portal.model_project_project
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_project_id
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Project address"
+msgstr "Dirección del proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_documents
+msgid "Project files"
+msgstr "Archivos del proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Project overview"
+msgstr "Resumen del proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+msgid "Project total"
+msgstr "Total del proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid "Publish"
+msgstr "Publicar"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_published
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid "Published"
+msgstr "Publicado"
+
+#. module: swd_portal
+#: model_terms:ir.actions.act_window,help:swd_portal.action_swd_gallery_work
+msgid ""
+"Published projects appear inside every estimate, with photos and the "
+"client's review."
+msgstr ""
+"Los proyectos publicados aparecen dentro de los estimados, con fotos y la "
+"reseña del cliente."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Qty"
+msgstr "Cant."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Questions or changes?"
+msgstr "¿Preguntas o cambios?"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__x_review_rating
+msgid "Rating"
+msgstr "Calificación"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.note_items
+msgid "Read by the project team"
+msgstr "Leída por el equipo del proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Ready to bill"
+msgstr "Listo para facturar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Ready to go ahead?"
+msgstr "¿Listo para empezar?"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Reason for this change order"
+msgstr "Motivo de esta orden de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Receipt"
+msgstr "Recibo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "Received, pending allocation"
+msgstr "Recibido, por aplicar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Received, pending allocation:"
+msgstr "Recibido, pendiente de asignación:"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Recent activity"
+msgstr "Actividad reciente"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid "Remove from gallery"
+msgstr "Quitar de la galería"
+
+#. module: swd_portal
+#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__repair
+msgid "Repair / service"
+msgstr "Reparación / servicio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+msgid "Replaced 12 openings with impact glass in 4 days…"
+msgstr "Se reemplazaron 12 aperturas con vidrio de impacto en 4 días…"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "Replaced versions ("
+msgstr "Versiones sustituidas ("
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Reversed"
+msgstr "Revertido"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Review and sign"
+msgstr "Revisar y firmar"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__x_review_partner_id
+msgid "Reviewed by"
+msgstr "Reseña de"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_project_project__x_review_date
+msgid "Reviewed on"
+msgstr "Fecha de la reseña"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Revision requested"
+msgstr "Revisión solicitada"
+
+#. module: swd_portal
+#: model:ir.model,name:swd_portal.model_sale_order
+msgid "Sales Order"
+msgstr "Orden de venta"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Sales tax"
+msgstr "Impuesto de venta"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notes
+msgid "Save note"
+msgstr "Guardar nota"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Scheduled"
+msgstr "Programado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Scope and price"
+msgstr "Alcance y precio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Scope of work"
+msgstr "Alcance de trabajo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Scope of work and pricing"
+msgstr "Alcance de trabajo y precios"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "See all trades"
+msgstr "Ver todas las especialidades"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "See change orders"
+msgstr "Ver órdenes de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "See each unit"
+msgstr "Ver cada pieza"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "See them all ("
+msgstr "Ver todos ("
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Send"
+msgstr "Enviar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "Send a message"
+msgstr "Enviar un mensaje"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "Send message"
+msgstr "Enviar mensaje"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Send review"
+msgstr "Enviar reseña"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.note_items
+msgid "Sent. Waiting for an answer."
+msgstr "Enviada. En espera de respuesta."
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_project_view_form_gallery
+msgid "Show in the gallery"
+msgstr "Mostrar en la galería"
+
+#. module: swd_portal
+#: model_terms:ir.actions.act_window,help:swd_portal.action_swd_gallery_work
+msgid "Show your completed projects"
+msgstr "Muestre sus proyectos realizados"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Shown once, on their agreement"
+msgstr "Se muestra una sola vez, en su acuerdo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Sign Change Order"
+msgstr "Firmar orden de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "Sign and approve"
+msgstr "Firmar y aprobar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Sign contract"
+msgstr "Firmar contrato"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_private
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Sign this change order"
+msgstr "Firmar esta orden de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Sign this contract"
+msgstr "Firmar este contrato"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Signatures"
+msgstr "Firmas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Signatures for this order"
+msgstr "Firmas de esta orden"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Signed"
+msgstr "Firmado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Signed by"
+msgstr "Firmado por"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid "Signed. The signed copy is stored in your portal."
+msgstr "Firmado. La copia firmada queda guardada en su portal."
+
+#. module: swd_portal
+#. odoo-javascript
+#: code:addons/swd_portal/static/src/js/swd_portal.js:0
+msgid "Signing…"
+msgstr "Firmando…"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Size"
+msgstr "Tamaño"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Statement of account (PDF)"
+msgstr "Estado de cuenta (PDF)"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Status"
+msgstr "Estado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Superseded"
+msgstr "Sustituida"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: swd_portal
+#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__supply_install
+msgid "Supply & install windows/Doors"
+msgstr "Suministro e instalación de ventanas/puertas"
+
+#. module: swd_portal
+#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__supply_only
+msgid "Supply only"
+msgstr "Solo suministro"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Supporting photographs"
+msgstr "Fotografías de respaldo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "System"
+msgstr "Sistema"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid "Thank you for your review."
+msgstr "Gracias por su reseña."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.estimate_notice
+msgid ""
+"Thank you. The estimate is approved; we will prepare the agreement for your "
+"signature."
+msgstr ""
+"Gracias. El estimado quedó aprobado; prepararemos el acuerdo para su firma."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_private
+msgid ""
+"The agreement was signed, so this link no longer shows it. The owner can "
+"open it with their own user and password."
+msgstr ""
+"El acuerdo ya se firmó, por eso este enlace dejó de mostrarlo. El dueño "
+"puede abrirlo con su propio usuario y contraseña."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid ""
+"The delivery milestone triggers on actual delivery, not on a calendar date"
+msgstr ""
+"El hito de entrega se activa con la entrega real, no con una fecha del "
+"calendario"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.estimate_notice
+msgid ""
+"The estimate changed while you were reviewing it. Please check the current "
+"price."
+msgstr "El estimado cambió mientras lo revisaba. Verifique el precio actual."
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_client_ok
+msgid "The owner agreed to show this work"
+msgstr "El dueño aceptó mostrar este trabajo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid ""
+"This document can no longer be signed or answered. It may already be "
+"approved; refresh the page or contact the project team."
+msgstr ""
+"Este documento ya no se puede firmar ni responder. Puede que ya esté "
+"aprobado; actualice la página o contacte al equipo del proyecto."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_private
+msgid "This document is now private"
+msgstr "Este documento ahora es privado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid ""
+"This document was updated while you were reviewing it. Please review the "
+"current version before signing."
+msgstr ""
+"Este documento se actualizó mientras lo revisaba. Revise la versión vigente "
+"antes de firmar."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.estimate_notice
+msgid "This estimate can no longer be answered online. Please contact us."
+msgstr ""
+"Este estimado ya no se puede responder en línea. Comuníquese con nosotros."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid ""
+"This estimate opens with a link, without a password: anyone you share the "
+"link with can see it. Once the contract is signed, your documents are "
+"private: only you and"
+msgstr ""
+"Este estimado se abre con un enlace, sin contraseña: cualquier persona con "
+"quien comparta el enlace puede verlo. Una vez firmado el contrato, sus "
+"documentos son privados: solo usted y"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid ""
+"This is an estimate, not a contract. Work starts after a signed agreement."
+msgstr ""
+"Esto es un estimado, no un contrato. El trabajo empieza con un acuerdo "
+"firmado."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "This version was replaced by revision"
+msgstr "Esta versión fue sustituida por la revisión"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Timeline"
+msgstr "Cronología"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_name
+msgid "Title"
+msgstr "Título"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "To measure"
+msgstr "Por medir"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid ""
+"To sign, type your full legal name, draw your signature and accept "
+"electronic signing."
+msgstr ""
+"Para firmar, escriba su nombre legal completo, dibuje su firma y acepte la "
+"firma electrónica."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Total"
+msgstr "Total"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Total change order"
+msgstr "Total de la orden de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "Total contracted"
+msgstr "Total contratado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "Total paid"
+msgstr "Total pagado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "Turn off"
+msgstr "Desactivar"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "Turn on"
+msgstr "Activar"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_project_type
+msgid "Type of work"
+msgstr "Tipo de trabajo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.sign_modal
+msgid "Type your full legal name as it appears on your ID."
+msgstr ""
+"Escriba su nombre legal completo tal como aparece en su identificación."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.estimate_notice
+msgid "Type your full name to approve the estimate."
+msgstr "Escriba su nombre completo para aprobar el estimado."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Under review"
+msgstr "En revisión"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Unit schedule"
+msgstr "Detalle de unidades"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Units by status"
+msgstr "Piezas por estado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.state_tag
+msgid "Upcoming"
+msgstr "Próximos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid ""
+"Use the invoice number as reference. Full details are confirmed by phone."
+msgstr ""
+"Use el número de factura como referencia. Los detalles completos se "
+"confirman por teléfono."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.ledger_card_carbon
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "Value"
+msgstr "Valor"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Warranty"
+msgstr "Garantía"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_description
+msgid "What was done"
+msgstr "Qué se hizo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Where the project stands"
+msgstr "Cómo va el proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Window and door schedule"
+msgstr "Programa de ventanas y puertas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Work as described, including"
+msgstr "Trabajo según lo descrito, que incluye"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "Work component"
+msgstr "Componente del trabajo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Work in this order does not proceed until it is signed"
+msgstr "El trabajo de esta orden no avanza hasta que se firme"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_progress
+msgid "Work under way"
+msgstr "Trabajo en curso"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "Working days"
+msgstr "Días hábiles"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_year
+msgid "Year"
+msgstr "Año"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "Yes — Florida product approval on every unit"
+msgstr "Sí — aprobación de producto de Florida en cada unidad"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "You only see them here, on the portal."
+msgstr "Solo los ve aquí, en el portal."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "You receive contracts, change orders and project updates by email."
+msgstr ""
+"Recibe por correo contratos, órdenes de cambio y avances del proyecto."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid "Your answer was sent to the project team."
+msgstr "Su respuesta fue enviada al equipo del proyecto."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "Your comment:"
+msgstr "Su comentario:"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "Your contractor"
+msgstr "Su contratista"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.estimate_notice
+msgid "Your message was sent. We will get back to you."
+msgstr "Su mensaje fue enviado. Le responderemos pronto."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contact
+msgid "Your messages"
+msgstr "Sus mensajes"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notice
+msgid ""
+"Your note was saved. The project team was notified and will answer you here."
+msgstr ""
+"Su nota quedó guardada. El equipo del proyecto recibió el aviso y le "
+"responderá aquí."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.notes
+msgid "Your notes ("
+msgstr "Sus notas ("
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "Your projects"
+msgstr "Sus proyectos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Your review ("
+msgstr "Su reseña ("
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "Your windows and doors"
+msgstr "Sus ventanas y puertas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects
+msgid "agreements"
+msgstr "acuerdos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "and can no longer be signed. It is kept for your records."
+msgstr "y ya no se puede firmar. Se conserva para sus registros."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "approved changes and credits"
+msgstr "en cambios aprobados y créditos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "can open them, with your own user and password."
+msgstr "pueden abrirlos, con su propio usuario y contraseña."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contracts
+msgid "change orders"
+msgstr "órdenes de cambio"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "days"
+msgstr "días"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "installed"
+msgstr "instaladas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "may show this review and my name to other clients."
+msgstr "puede mostrar esta reseña y mi nombre a otros clientes."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
+msgid "of"
+msgstr "de"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "open invoices"
+msgstr "facturas abiertas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.statement
+msgid "original contract"
+msgstr "del contrato original"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "payments"
+msgstr "pagos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "project"
+msgstr "proyecto"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "projects"
+msgstr "proyectos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "signature"
+msgstr "firma"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_orders
+msgid "signed"
+msgstr "firmadas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
+msgid "to confirm before sending any payment."
+msgstr "para confirmar antes de enviar cualquier pago."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_schedule
+msgid "without a drawing (mullions or size pending) are in the list below."
+msgstr "sin dibujo (mullions o medida pendiente) están en la lista de abajo."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "working days"
+msgstr "días hábiles"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_gallery
+msgid "{{0}} / 5"
+msgstr "{{0}} / 5"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.elevation
+msgid "{{0}} · {{1}} · {{2}}"
+msgstr "{{0}} · {{1}} · {{2}}"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_gallery
+msgid "{{0}} — {{1}}"
+msgstr "{{0}} — {{1}}"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "· amends"
+msgstr "· modifica a"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
+msgid "· executed"
+msgstr "· ejecutado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.co_sheet
+msgid "· revision"
+msgstr "· revisión"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid "· valid until"
+msgstr "· válido hasta"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_gallery
+msgid "← Back to the estimate"
+msgstr "← Volver al estimado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_projects:0
+msgid "View"
+msgstr "Ver"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout:0
+msgid "Client portal"
+msgstr "Portal del cliente"

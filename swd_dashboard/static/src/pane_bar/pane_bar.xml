@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="swd_dashboard.PaneBar">
+        <div class="o_swd_pane_row">
+            <div t-attf-class="o_swd_pane {{ props.amber ? 'o_swd_pane_amber' : '' }}">
+                <i t-attf-style="width: {{ width }}%"/>
+            </div>
+            <span class="o_swd_pane_pct" t-esc="label"/>
+        </div>
+    </t>
+    <t t-name="swd_dashboard.PaneBarField">
+        <PaneBar value="value"/>
+    </t>
+</templates>

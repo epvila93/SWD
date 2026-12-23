@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate: la oficina puede cambiar el texto de los correos sin perderlo al actualizar. -->
+<odoo noupdate="1">
+    <record id="mail_template_swd_contract" model="mail.template">
+        <field name="name">SWD: Contract to client</field>
+        <field name="model_id" ref="model_swd_contract"/>
+        <field name="subject">{{ object.x_name }} — {{ object.x_title }}</field>
+        <field name="email_from">{{ (user.company_id).email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ ctx.get('swd_lang') or object.x_project_id.partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello,</p>
+    <p>The contract <b><t t-out="object.x_title">Main contract</t></b> for <b><t t-out="object.x_project_id.name">your project</t></b> is ready. The PDF is attached; you can review and sign it on the portal.</p>
+    <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts"
+          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+    <p>Questions? Just reply to this email.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_swd_change_order" model="mail.template">
+        <field name="name">SWD: Change order to client</field>
+        <field name="model_id" ref="model_swd_change_order"/>
+        <field name="subject">{{ object.x_name }} — {{ object.x_title }}</field>
+        <field name="email_from">{{ (user.company_id).email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ ctx.get('swd_lang') or object.x_project_id.partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello,</p>
+    <p>The change order <b><t t-out="object.x_title">Extra work</t></b> for <b><t t-out="object.x_project_id.name">your project</t></b> is ready. The PDF is attached; you can review and approve it on the portal.</p>
+    <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders"
+          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+    <p>Questions? Just reply to this email.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_estimate" model="mail.template">
+        <field name="name">SWD: Estimate to client</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">{{ object.name }} — {{ object.x_title or '' }}</field>
+        <field name="email_from">{{ object.company_id.x_swd_estimate_from or (object.user_id or user).email_formatted }}</field>
+        <field name="reply_to">{{ object.company_id.x_swd_estimate_from or (object.user_id or user).email_formatted }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="report_template_ids" eval="[Command.set([ref('swd_contract.action_report_swd_estimate')])]"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello,</p>
+    <p>Here is the estimate for <b><t t-out="object.x_title or object.name">your project</t></b>. The PDF is attached; you can also review it and approve it online.</p>
+    <p><a t-attf-href="{{ object.get_base_url() }}{{ object.get_portal_url() }}"
+          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Review the estimate</a></p>
+    <p t-if="object.x_gallery_url"><a t-attf-href="{{ object.get_base_url() }}{{ object.x_gallery_url }}">See our completed projects</a></p>
+    <p>Questions? Just reply to this email.</p>
+    <p style="font-size: 11px; color: #6F6F6F;">This link opens the estimate without a password: anyone you share it with can see it. Once the contract is signed, your documents are private and open only with your own user and password.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_project" model="mail.template">
+        <field name="name">SWD: Project summary to client</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="subject">{{ object.name }} — project summary</field>
+        <field name="email_from">{{ (user.company_id).email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ ctx.get('swd_lang') or object.partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello,</p>
+    <p>Attached is the statement of account of <b><t t-out="object.name">your project</t></b>. Contracts, payments and progress are always up to date on the portal.</p>
+    <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.id }}/"
+          style="display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
+    <p>Questions? Just reply to this email.</p>
+</div>
+        </field>
+    </record>
+</odoo>

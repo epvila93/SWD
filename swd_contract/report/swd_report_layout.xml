@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Shared pieces for SWD documents: header band, parties block, money cells. -->
+    <template id="swd_doc_style">
+        <style>
+            .swd-doc { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; color: #101619; font-size: 12px; }
+            .swd-doc h2 { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
+            .swd-doc .swd-band { border-bottom: 2px solid #1B252A; padding-bottom: 10px; margin-bottom: 14px; }
+            .swd-doc .swd-meta { color: #65787F; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; }
+            .swd-doc .swd-sec { margin-bottom: 14px; page-break-inside: avoid; }
+            .swd-doc .swd-sec h4 { font-size: 10.5px; letter-spacing: .11em; text-transform: uppercase; color: #28353C;
+                                   border-bottom: 1px solid #D3DDE0; padding-bottom: 4px; margin: 0 0 8px; }
+            .swd-doc table.swd-t { width: 100%; border-collapse: collapse; }
+            .swd-doc table.swd-t th { font-size: 9.5px; text-transform: uppercase; letter-spacing: .1em; color: #65787F;
+                                      border-bottom: 1px solid #D3DDE0; background: #F7FAFA; padding: 5px 8px; text-align: left; }
+            .swd-doc table.swd-t td { border-bottom: 1px solid #E2EAEC; padding: 5px 8px; vertical-align: top; }
+            .swd-doc table.swd-t tfoot td { font-weight: 600; background: #F7FAFA; border-top: 1px solid #3C4E57; }
+            .swd-doc table.swd-t th.num { text-align: right; }
+            .swd-doc .num { text-align: right; font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+            .swd-doc .swd-sign { border: 1px solid #D3DDE0; padding: 10px; min-height: 90px; }
+            .swd-doc .swd-role { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #65787F; }
+            .swd-doc .swd-note { color: #65787F; font-size: 11px; }
+            .swd-doc .swd-tag { display: inline-block; padding: 2px 6px; font-size: 9.5px; text-transform: uppercase;
+                                background: #DCEDE9; color: #0A5B51; font-weight: 600; }
+            .swd-doc .swd-tag.wait { background: #FAF0DE; color: #8A5810; }
+        </style>
+    </template>
+
+    <template id="swd_parties_block">
+        <table class="swd-t">
+            <tr>
+                <td style="width:35%;color:#65787F">Owner / Client</td>
+                <td><b t-out="project.partner_id.name"/></td>
+            </tr>
+            <tr t-if="contractor">
+                <td style="color:#65787F">Contractor of record</td>
+                <td><b t-out="contractor.name"/>
+                    <div class="swd-meta" t-out="contractor.x_swd_licenses"/></td>
+            </tr>
+            <tr>
+                <td style="color:#65787F">Supplier / Company</td>
+                <td><b t-out="company.name"/>
+                    <div class="swd-meta" t-if="company.x_swd_licenses" t-out="company.x_swd_licenses"/></td>
+            </tr>
+            <tr>
+                <td style="color:#65787F">Project address</td>
+                <td t-out="project.x_property_address or ''"/>
+            </tr>
+            <tr t-if="project.x_permit_authority">
+                <td style="color:#65787F">Permit authority</td>
+                <td t-out="project.x_permit_authority"/>
+            </tr>
+        </table>
+    </template>
+</odoo>

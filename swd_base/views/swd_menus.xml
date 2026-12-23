@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_swd_root" name="Construction" sequence="25"
+              groups="group_swd_installer,group_swd_accounting,group_swd_purchasing"
+              web_icon="swd_base,static/description/icon.png"/>
+
+    <!-- Dos módulos: Proyectos y Estimados (swd_contract). Lo demás son listas de consulta entre proyectos. -->
+    <menuitem id="menu_swd_files" name="Projects" parent="menu_swd_root" sequence="10"/>
+    <menuitem id="menu_swd_reporting" name="Reports" parent="menu_swd_root" sequence="80"
+              groups="group_swd_installer,group_swd_accounting,group_swd_purchasing"/>
+    <menuitem id="menu_swd_commercial" name="Contracts &amp; changes" parent="menu_swd_reporting" sequence="10"
+              groups="group_swd_sales,group_swd_accounting"/>
+    <menuitem id="menu_swd_finance" name="Billing &amp; payments" parent="menu_swd_reporting" sequence="20"
+              groups="group_swd_accounting,group_swd_manager"/>
+    <menuitem id="menu_swd_operations" name="Materials &amp; site" parent="menu_swd_reporting" sequence="30"/>
+    <menuitem id="menu_swd_expenses" name="Expenses" parent="menu_swd_reporting" sequence="40"
+              groups="group_swd_accounting,group_swd_purchasing"/>
+    <menuitem id="menu_swd_config" name="Configuration" parent="menu_swd_root" sequence="90"
+              groups="group_swd_manager"/>
+</odoo>

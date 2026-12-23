@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_change_order_view_list" model="ir.ui.view">
+        <field name="name">swd.change.order.list</field>
+        <field name="model">swd.change.order</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="x_state in ('superseded', 'cancelled', 'rejected')" decoration-info="x_state == 'sent'">
+                <field name="x_name"/>
+                <field name="x_number" string="No."/>
+                <field name="x_revision" string="Rev"/>
+                <field name="x_title"/>
+                <field name="x_project_id"/>
+                <field name="x_contract_id" optional="show"/>
+                <field name="x_origin" optional="show"/>
+                <field name="x_internal_cost" optional="hide" groups="swd_base.group_swd_manager"/>
+                <field name="x_amount" sum="Total"/>
+                <field name="x_approved_amount" sum="Approved"/>
+                <field name="x_added_days" optional="hide"/>
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'approved'"
+                       decoration-warning="x_state in ('sent', 'revision_requested')" decoration-danger="x_state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Diálogo corto de la consola y del expediente: un cambio típico sin pestañas. -->
+    <record id="swd_change_order_view_form_quick" model="ir.ui.view">
+        <field name="name">swd.change.order.form.quick</field>
+        <field name="model">swd.change.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="New change order">
+                <group>
+                    <field name="x_title" placeholder="Required corrective work — deteriorated stucco"/>
+                    <field name="x_project_id" options="{'no_create': True}"/>
+                    <field name="x_contract_id" options="{'no_create': True}"/>
+                    <field name="x_origin"/>
+                    <field name="x_reason" placeholder="What changes and why…"/>
+                </group>
+                <group>
+                    <group>
+                        <field name="x_pricing_mode" invisible="1"/>
+                        <field name="x_currency_id" invisible="1"/>
+                        <field name="x_direct_cost"/>
+                        <field name="x_markup_percent"/>
+                        <field name="x_amount" string="Order total" class="fw-bold fs-4"/>
+                    </group>
+                    <group>
+                        <field name="x_added_days"/>
+                        <field name="x_photo_ids" widget="many2many_binary"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Create and send for signature" class="btn-primary"/>
+                    <button string="Save draft" special="save"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_change_order_quick" model="ir.actions.act_window">
+        <field name="name">New change order</field>
+        <field name="res_model">swd.change.order</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="swd_change_order_view_form_quick"/>
+        <field name="target">new</field>
+        <field name="context">{'default_x_pricing_mode': 'cost_plus'}</field>
+    </record>
+
+    <record id="swd_change_order_view_form" model="ir.ui.view">
+        <field name="name">swd.change.order.form</field>
+        <field name="model">swd.change.order</field>
+        <field name="arch" type="xml">
+            <form class="o_swd_wide">
+                <header>
+                    <button name="action_send" type="object" string="Send for signature" class="btn-primary"
+                            invisible="x_state not in ('draft', 'revision_requested')"/>
+                    <button name="action_open_sign_wizard" type="object" string="Record signature" class="btn-primary" invisible="x_state != 'sent'"/>
+                    <button name="action_email_client" type="object" string="Email to client" icon="fa-envelope-o" invisible="x_state not in ('sent', 'approved')"/>
+                    <button name="action_new_revision" type="object" string="New revision" invisible="x_state not in ('sent', 'revision_requested')"/>
+                    <button name="action_request_revision" type="object" string="Client requests revision" invisible="x_state != 'sent'"/>
+                    <button name="action_reject" type="object" string="Rejected" invisible="x_state not in ('sent', 'revision_requested')"/>
+                    <button name="action_reset_draft" type="object" string="Back to draft" invisible="x_state not in ('cancelled', 'rejected')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="x_state in ('approved', 'cancelled', 'superseded')"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="draft,sent,approved"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="x_state != 'superseded'">
+                        This version was replaced and can no longer be accepted. See <field name="x_next_id" readonly="1" class="d-inline"/>.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not x_markup_warning">
+                        The markup is above the cap agreed with the owner; the owner can reject it.
+                    </div>
+                    <div class="oe_title">
+                        <div class="text-muted"><field name="x_name" readonly="1" class="d-inline"/> · Order <field name="x_number" readonly="1" class="d-inline"/> · Rev <field name="x_revision" readonly="1" class="d-inline"/></div>
+                        <h1><field name="x_title" placeholder="Required corrective work — deteriorated stucco"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="x_project_id" readonly="x_state not in ('draft', 'revision_requested')"/>
+                            <field name="x_contract_id" readonly="x_state not in ('draft', 'revision_requested')"/>
+                            <field name="x_origin"/>
+                            <field name="x_date"/>
+                        </group>
+                        <group>
+                            <field name="x_pricing_mode" readonly="x_state not in ('draft', 'revision_requested')"/>
+                            <field name="x_direct_cost" invisible="x_pricing_mode != 'cost_plus' or x_line_ids" readonly="x_state not in ('draft', 'revision_requested')" groups="swd_base.group_swd_sales"/>
+                            <field name="x_markup_percent" invisible="x_pricing_mode != 'cost_plus'" readonly="x_state not in ('draft', 'revision_requested')"/>
+                            <field name="x_fee_amount" invisible="x_pricing_mode != 'cost_plus'"/>
+                            <field name="x_amount" class="fw-bold"/>
+                            <field name="x_approved_amount" invisible="x_state != 'approved'"/>
+                            <field name="x_internal_cost" groups="swd_base.group_swd_manager"/>
+                            <field name="x_added_days"/>
+                            <field name="x_currency_id" invisible="1"/>
+                            <field name="x_markup_warning" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reason &amp; scope" name="scope">
+                            <field name="x_reason" placeholder="Why the price changes…"/>
+                            <field name="x_line_ids" readonly="x_state not in ('draft', 'revision_requested')">
+                                <list editable="bottom">
+                                    <field name="x_sequence" widget="handle"/>
+                                    <field name="x_name"/>
+                                    <field name="x_quantity"/>
+                                    <field name="x_uom"/>
+                                    <field name="x_price_unit"/>
+                                    <field name="x_no_fee" widget="boolean_toggle" optional="hide" column_invisible="parent.x_pricing_mode != 'cost_plus'"/>
+                                    <field name="x_unit_cost" optional="hide" groups="swd_base.group_swd_manager"/>
+                                    <field name="x_subtotal" sum="Total"/>
+                                    <field name="x_currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <label for="x_extra_scope_html"/>
+                            <field name="x_extra_scope_html"/>
+                        </page>
+                        <page string="Payment schedule" name="schedule">
+                            <group><field name="x_payment_terms_text"/></group>
+                            <field name="x_milestone_ids" context="{'default_x_change_order_id': id, 'default_x_contract_id': x_contract_id}" readonly="x_state not in ('draft', 'revision_requested')">
+                                <list editable="bottom">
+                                    <field name="x_sequence" widget="handle"/>
+                                    <field name="x_name"/>
+                                    <field name="x_percent"/>
+                                    <field name="x_trigger_type"/>
+                                    <field name="x_trigger_note" optional="show"/>
+                                    <field name="x_amount" sum="Total" readonly="1"/>
+                                    <field name="x_invoiced_amount" optional="show"/>
+                                    <field name="x_paid_amount"/>
+                                    <field name="x_condition_met" widget="boolean_toggle" optional="show"/>
+                                    <field name="x_state" widget="badge" width="140px"/>
+                                    <field name="x_currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Photos" name="photos">
+                            <field name="x_photo_ids" widget="many2many_binary"/>
+                        </page>
+                        <page string="History" name="history">
+                            <group>
+                                <field name="x_portal_visible" widget="boolean_toggle"/>
+                                <field name="x_previous_id"/>
+                                <field name="x_next_id"/>
+                                <field name="x_client_comment"/>
+                                <field name="x_rejection_reason"/>
+                            </group>
+                            <field name="x_version_ids" readonly="1">
+                                <list>
+                                    <field name="x_version"/>
+                                    <field name="x_sent_date"/>
+                                    <field name="x_amount"/>
+                                    <field name="x_state"/>
+                                    <field name="x_attachment_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Signature" name="signature" invisible="not x_signed_date">
+                            <group>
+                                <field name="x_signed_by_name"/>
+                                <field name="x_signed_date"/>
+                                <field name="x_signed_ip"/>
+                                <field name="x_signed_channel"/>
+                                <field name="x_signature" widget="image"/>
+                                <field name="x_sign_evidence_ids" widget="many2many_binary"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_change_order_view_search" model="ir.ui.view">
+        <field name="name">swd.change.order.search</field>
+        <field name="model">swd.change.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name"/>
+                <field name="x_title"/>
+                <field name="x_project_id"/>
+                <filter name="pending" string="Awaiting signature" domain="[('x_state', 'in', ('sent', 'revision_requested'))]"/>
+                <filter name="approved" string="Approved" domain="[('x_state', '=', 'approved')]"/>
+                <filter name="current" string="Current versions" domain="[('x_state', '!=', 'superseded')]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_origin" string="Origin" context="{'group_by': 'x_origin'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_change_order" model="ir.actions.act_window">
+        <field name="name">Change orders</field>
+        <field name="res_model">swd.change.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Extra work only gets paid when it is written down</p>
+            <p>Draft and sent orders never change the approved value. Approval freezes the version and activates its schedule once.</p>
+        </field>
+    </record>
+</odoo>

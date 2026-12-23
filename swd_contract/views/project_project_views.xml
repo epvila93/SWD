@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_project_view_form_contract" model="ir.ui.view">
+        <field name="name">project.project.swd.form.contract</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="swd_base.swd_project_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_swd_invoice_wizard" type="object" string="Invoice milestones" class="btn-primary"
+                        groups="swd_base.group_swd_accounting"/>
+                <button name="action_swd_record_payment" type="object" string="Record payment" groups="swd_base.group_swd_accounting"/>
+                <button name="action_swd_email_client" type="object" string="Email to client" icon="fa-envelope-o"
+                        groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_swd_estimates" type="object" class="oe_stat_button" icon="fa-calculator"
+                        groups="swd_base.group_swd_sales" invisible="not x_estimate_count">
+                    <field name="x_estimate_count" widget="statinfo" string="Estimates"/>
+                </button>
+                <button name="action_swd_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        groups="swd_base.group_swd_sales,swd_base.group_swd_accounting,swd_base.group_swd_site_manager">
+                    <field name="x_contract_count" widget="statinfo" string="Contracts"/>
+                </button>
+                <button name="action_swd_change_orders" type="object" class="oe_stat_button" icon="fa-exchange"
+                        groups="swd_base.group_swd_sales,swd_base.group_swd_accounting,swd_base.group_swd_site_manager">
+                    <field name="x_change_order_count" widget="statinfo" string="Change orders"/>
+                </button>
+                <button name="action_swd_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                        groups="swd_base.group_swd_accounting,swd_base.group_swd_sales">
+                    <field name="x_invoice_count" widget="statinfo" string="Invoices"/>
+                </button>
+                <button name="action_swd_payments" type="object" class="oe_stat_button" icon="fa-money"
+                        groups="swd_base.group_swd_accounting">
+                    <field name="x_payment_count" widget="statinfo" string="Payments"/>
+                </button>
+            </div>
+            <xpath expr="//group[@name='swd_head']" position="after">
+                <div class="o_swd_kpis" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting">
+                    <field name="x_currency_id" invisible="1"/>
+                    <div class="o_swd_kpi"><span>Contracted</span><field name="x_fin_current"/></div>
+                    <div class="o_swd_kpi"><span>Invoiced</span><field name="x_fin_invoiced"/></div>
+                    <div class="o_swd_kpi" name="swd_kpi_collected"><span>Collected</span><field name="x_fin_applied"/></div>
+                    <div class="o_swd_kpi" name="swd_kpi_balance"><span>Left to collect</span><field name="x_fin_contract_balance"/></div>
+                </div>
+                <p class="o_swd_due_note" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting" invisible="not x_fin_eligible and not x_fin_overdue">
+                    <span invisible="not x_fin_eligible">Ready to invoice: <field name="x_fin_eligible" class="d-inline fw-bold"/></span>
+                    <span invisible="not x_fin_overdue" class="o_swd_late">Overdue: <field name="x_fin_overdue" class="d-inline fw-bold"/></span>
+                </p>
+            </xpath>
+            <page name="swd_details" position="before">
+                <page string="Summary" name="swd_agreements" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting">
+                    <field name="x_ledger_html" nolabel="1"/>
+                    <p class="text-muted small">Cut-off <field name="x_fin_cutoff" class="d-inline"/> · values derived from signed agreements, approved changes and confirmed payments.</p>
+                </page>
+                <page string="Contracts &amp; changes" name="swd_contracts" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting,swd_base.group_swd_site_manager">
+                    <div class="o_swd_tab_actions" groups="swd_base.group_swd_sales">
+                        <button name="action_swd_new_estimate" type="object" string="New estimate" class="btn-secondary"/>
+                        <button name="action_swd_new_contract" type="object" string="New contract" class="btn-secondary"/>
+                        <button name="action_swd_new_change_order" type="object" string="New change order" class="btn-secondary" invisible="not x_contract_count"/>
+                        <button name="action_swd_extra_work" type="object" string="Extra work" class="btn-secondary" invisible="not x_contract_count"/>
+                    </div>
+                    <separator string="Main and additional contracts"/>
+                    <field name="x_contract_ids" context="{'default_x_project_id': id}">
+                        <list delete="0" create="0">
+                            <field name="x_name"/>
+                            <field name="x_title"/>
+                            <field name="x_contract_type"/>
+                            <field name="x_current_value" sum="Total"/>
+                            <field name="x_paid_amount" sum="Total"/>
+                            <field name="x_balance" sum="Total"/>
+                            <field name="x_currency_id" column_invisible="1"/>
+                            <field name="x_state" widget="badge" width="140px"/>
+                        </list>
+                    </field>
+                    <separator string="Change orders"/>
+                    <field name="x_change_order_ids" context="{'default_x_project_id': id}">
+                        <list delete="0" create="0">
+                            <field name="x_name"/>
+                            <field name="x_revision"/>
+                            <field name="x_title"/>
+                            <field name="x_contract_id"/>
+                            <field name="x_amount"/>
+                            <field name="x_currency_id" column_invisible="1"/>
+                            <field name="x_state" widget="badge" width="140px"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Invoices &amp; payments" name="swd_billing" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting">
+                    <group>
+                        <group>
+                            <field name="x_fin_original"/>
+                            <field name="x_fin_changes"/>
+                            <field name="x_fin_pending_approval"/>
+                        </group>
+                        <group>
+                            <field name="x_fin_invoiced"/>
+                            <field name="x_fin_invoice_balance"/>
+                            <field name="x_fin_to_invoice"/>
+                            <field name="x_fin_unapplied"/>
+                        </group>
+                    </group>
+                    <separator string="Invoices" groups="swd_base.group_swd_accounting"/>
+                    <field name="x_client_invoice_ids" readonly="1" groups="swd_base.group_swd_accounting">
+                        <list decoration-muted="state == 'cancel'" decoration-danger="payment_state in ('not_paid', 'partial') and state == 'posted' and invoice_date_due &lt; current_date">
+                            <field name="name"/>
+                            <field name="invoice_date"/>
+                            <field name="invoice_date_due"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="amount_total" sum="Total"/>
+                            <field name="amount_residual" sum="Open"/>
+                            <field name="state" widget="badge" width="100px"/>
+                            <field name="payment_state" widget="badge" width="110px"/>
+                        </list>
+                    </field>
+                    <separator string="Payment schedule"/>
+                    <field name="x_active_milestone_ids" readonly="1" nolabel="1" colspan="2">
+                        <list decoration-success="x_state == 'paid'" decoration-warning="x_state == 'eligible'" decoration-danger="x_state == 'blocked'">
+                            <field name="x_agreement_label" string="Agreement"/>
+                            <field name="x_name"/>
+                            <field name="x_net_amount" sum="Total"/>
+                            <field name="x_invoiced_amount" sum="Invoiced"/>
+                            <field name="x_paid_amount" sum="Paid"/>
+                            <field name="x_due_date"/>
+                            <field name="x_currency_id" column_invisible="1"/>
+                            <field name="x_state" widget="badge" width="140px"/>
+                        </list>
+                    </field>
+                    <separator string="Payments received"/>
+                    <field name="x_allocation_ids" readonly="1">
+                        <list decoration-muted="x_state == 'reversed'">
+                            <field name="x_date"/>
+                            <field name="x_payment_id"/>
+                            <field name="x_contract_id"/>
+                            <field name="x_milestone_id"/>
+                            <field name="x_amount" sum="Applied"/>
+                            <field name="x_currency_id" column_invisible="1"/>
+                            <field name="x_state"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

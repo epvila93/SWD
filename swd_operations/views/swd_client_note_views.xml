@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_client_note_view_list" model="ir.ui.view">
+        <field name="name">swd.client.note.list</field>
+        <field name="model">swd.client.note</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-bf="x_state == 'open'">
+                <field name="create_date" string="Received on"/>
+                <field name="x_project_id" optional="show"/>
+                <field name="x_partner_id"/>
+                <field name="x_kind"/>
+                <field name="x_subject"/>
+                <field name="x_body"/>
+                <field name="x_state" widget="badge" width="120px" decoration-warning="x_state == 'open'" decoration-success="x_state == 'answered'"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_client_note_view_form" model="ir.ui.view">
+        <field name="name">swd.client.note.form</field>
+        <field name="model">swd.client.note</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_reply" type="object" string="Send reply" class="btn-primary" invisible="x_state == 'answered'"/>
+                    <button name="action_mark_read" type="object" string="Mark as read" invisible="x_state != 'open'"/>
+                    <button name="action_open_record" type="object" string="Open what it is about"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="open,answered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="x_subject"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="x_partner_id"/>
+                            <field name="create_date" string="Received on" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="x_project_id"/>
+                            <field name="x_kind"/>
+                        </group>
+                    </group>
+                    <separator string="What the client wrote"/>
+                    <field name="x_body" nolabel="1"/>
+                    <separator string="Reply to the client"/>
+                    <field name="x_reply" nolabel="1" readonly="x_state == 'answered'"
+                           placeholder="The client reads this on the portal, next to the note."/>
+                    <group invisible="x_state != 'answered'">
+                        <field name="x_reply_user_id"/>
+                        <field name="x_reply_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="swd_client_note_view_search" model="ir.ui.view">
+        <field name="name">swd.client.note.search</field>
+        <field name="model">swd.client.note</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_subject" filter_domain="['|', ('x_subject', 'ilike', self), ('x_body', 'ilike', self)]"/>
+                <field name="x_project_id"/>
+                <field name="x_partner_id"/>
+                <filter name="to_answer" string="To answer" domain="[('x_state', '=', 'open')]"/>
+                <filter name="answered" string="Answered" domain="[('x_state', '=', 'answered')]"/>
+                <group>
+                    <filter name="by_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_swd_client_note" model="ir.actions.act_window">
+        <field name="name">Client notes</field>
+        <field name="res_model">swd.client.note</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No client notes yet</p>
+            <p>Clients leave notes on the portal about their project, contracts, change orders, windows and invoices.</p></field>
+    </record>
+</odoo>

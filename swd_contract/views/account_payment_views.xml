@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_payment_view_form_swd" model="ir.ui.view">
+        <field name="name">account.payment.form.swd</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_swd_confirm_cash" type="object" string="Confirm funds received"
+                        invisible="x_cash_state != 'pending'" groups="swd_base.group_swd_accounting"/>
+                <button name="action_swd_mark_returned" type="object" string="Mark returned"
+                        invisible="x_cash_state != 'confirmed' or state not in ('in_process', 'paid')"
+                        groups="swd_base.group_swd_accounting" confirm="Mark this payment as returned/bounced?"/>
+                <button name="action_swd_open_receipt" type="object" string="Receipt"
+                        invisible="not x_allocation_ids"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="alert alert-warning" role="alert" invisible="not x_possible_duplicate">
+                    Another payment of this client has the same reference. Check it is not a duplicate.
+                </div>
+                <separator string="Construction"/>
+                <group>
+                    <group>
+                        <field name="x_project_id"/>
+                        <field name="x_swd_method"/>
+                        <field name="x_cash_state"/>
+                        <field name="x_possible_duplicate" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="x_allocated_amount"/>
+                        <field name="x_unapplied_amount"/>
+                        <field name="x_counts" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <field name="x_allocation_ids" context="{'default_x_payment_id': id}">
+                    <list editable="bottom" decoration-muted="x_state == 'reversed'">
+                        <field name="x_project_id" column_invisible="True"/>
+                        <field name="x_milestone_id" domain="[('x_is_active', '=', True), ('x_project_id', '=', parent.x_project_id)]"
+                               options="{'no_create': True}"/>
+                        <field name="x_contract_id" options="{'no_create': True}"/>
+                        <field name="x_invoice_id" options="{'no_create': True}"
+                               domain="[('move_type', '=', 'out_invoice'), ('x_project_id', '=', parent.x_project_id), ('state', '=', 'posted')]"/>
+                        <field name="x_note" optional="hide"/>
+                        <field name="x_amount" sum="Applied"/>
+                        <field name="x_currency_id" column_invisible="1"/>
+                        <field name="x_state" readonly="1"/>
+                        <button name="action_reverse" type="object" icon="fa-undo" title="Reverse"
+                                invisible="x_state != 'active' or not id"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_swd_payment" model="ir.actions.act_window">
+        <field name="name">Client payments</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound'), ('partner_type', '=', 'customer')]</field>
+        <field name="context">{'default_payment_type': 'inbound', 'default_partner_type': 'customer'}</field>
+    </record>
+</odoo>

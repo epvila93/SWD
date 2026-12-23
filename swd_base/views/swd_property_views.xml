@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_property_view_list" model="ir.ui.view">
+        <field name="name">swd.property.list</field>
+        <field name="model">swd.property</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="x_name"/>
+                <field name="x_partner_id"/>
+                <field name="x_property_type"/>
+                <field name="x_city"/>
+                <field name="x_association_id" optional="hide"/>
+                <field name="x_project_count" string="Projects"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="swd_property_view_form" model="ir.ui.view">
+        <field name="name">swd.property.form</field>
+        <field name="model">swd.property</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_projects" type="object" class="oe_stat_button" icon="fa-building">
+                            <field name="x_project_count" widget="statinfo" string="Projects"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="x_name"/>
+                        <h1><field name="x_name" placeholder="19 Sandpiper Curve, Palm Shores"/></h1>
+                    </div>
+                    <group>
+                        <group string="Address">
+                            <field name="x_street"/>
+                            <field name="x_unit"/>
+                            <field name="x_city"/>
+                            <field name="x_state_id" options="{'no_create': True}"/>
+                            <field name="x_zip"/>
+                            <field name="x_country_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Ownership">
+                            <field name="x_partner_id"/>
+                            <field name="x_property_type"/>
+                            <field name="x_association_id"/>
+                            <field name="x_building_manager_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Projects" name="projects">
+                            <field name="x_project_ids" readonly="1">
+                                <list>
+                                    <field name="x_code"/>
+                                    <field name="name"/>
+                                    <field name="x_project_type"/>
+                                    <field name="x_physical_status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Site notes" name="notes">
+                            <field name="x_notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_property_view_search" model="ir.ui.view">
+        <field name="name">swd.property.search</field>
+        <field name="model">swd.property</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name"/>
+                <field name="x_partner_id"/>
+                <field name="x_association_id"/>
+                <filter name="condo" string="Condominiums" domain="[('x_property_type', '=', 'condo')]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_partner" string="Owner" context="{'group_by': 'x_partner_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'x_property_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_property" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">swd.property</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register the first property</p>
+            <p>A property can hold several projects over time; each project keeps its own contracts.</p>
+        </field>
+    </record>
+
+    <record id="action_swd_client" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('x_swd_role', 'in', ('client', 'representative'))]</field>
+        <field name="context">{'default_x_swd_role': 'client'}</field>
+    </record>
+
+    <menuitem id="menu_swd_clients" name="Clients" parent="menu_swd_files" action="action_swd_client" sequence="5"/>
+    <menuitem id="menu_swd_properties" name="Properties" parent="menu_swd_files" action="action_swd_property" sequence="10"/>
+</odoo>

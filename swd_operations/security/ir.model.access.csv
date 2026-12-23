@@ -1,0 +1,39 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_swd_opening_installer,swd.opening installer,model_swd_opening,swd_base.group_swd_installer,1,1,0,0
+access_swd_opening_site,swd.opening site,model_swd_opening,swd_base.group_swd_site_manager,1,1,1,0
+access_swd_opening_sales,swd.opening sales,model_swd_opening,swd_base.group_swd_sales,1,1,1,1
+access_swd_opening_purchasing,swd.opening purchasing,model_swd_opening,swd_base.group_swd_purchasing,1,1,0,0
+access_swd_opening_accounting,swd.opening accounting,model_swd_opening,swd_base.group_swd_accounting,1,0,0,0
+access_swd_cost_entry_purchasing,swd.cost.entry purchasing,model_swd_cost_entry,swd_base.group_swd_purchasing,1,1,1,0
+access_swd_cost_entry_accounting,swd.cost.entry accounting,model_swd_cost_entry,swd_base.group_swd_accounting,1,1,1,0
+access_swd_cost_entry_manager,swd.cost.entry manager,model_swd_cost_entry,swd_base.group_swd_manager,1,1,1,1
+access_swd_cost_allocation_purchasing,swd.cost.allocation purchasing,model_swd_cost_allocation,swd_base.group_swd_purchasing,1,1,1,1
+access_swd_cost_allocation_accounting,swd.cost.allocation accounting,model_swd_cost_allocation,swd_base.group_swd_accounting,1,1,1,1
+access_swd_cost_allocation_manager,swd.cost.allocation manager,model_swd_cost_allocation,swd_base.group_swd_manager,1,1,1,1
+access_swd_labor_line_site,swd.labor.line site,model_swd_labor_line,swd_base.group_swd_site_manager,1,1,1,0
+access_swd_labor_line_accounting,swd.labor.line accounting,model_swd_labor_line,swd_base.group_swd_accounting,1,1,1,0
+access_swd_labor_line_manager,swd.labor.line manager,model_swd_labor_line,swd_base.group_swd_manager,1,1,1,1
+access_swd_permit_installer,swd.permit installer,model_swd_permit,swd_base.group_swd_installer,1,0,0,0
+access_swd_permit_site,swd.permit site,model_swd_permit,swd_base.group_swd_site_manager,1,1,1,0
+access_swd_permit_sales,swd.permit sales,model_swd_permit,swd_base.group_swd_sales,1,1,1,1
+access_swd_punch_item_installer,swd.punch.item installer,model_swd_punch_item,swd_base.group_swd_installer,1,1,0,0
+access_swd_punch_item_site,swd.punch.item site,model_swd_punch_item,swd_base.group_swd_site_manager,1,1,1,1
+access_swd_trade_progress_installer,swd.trade.progress installer,model_swd_trade_progress,swd_base.group_swd_installer,1,0,0,0
+access_swd_trade_progress_site,swd.trade.progress site,model_swd_trade_progress,swd_base.group_swd_site_manager,1,1,1,1
+access_swd_project_update_installer,swd.project.update installer,model_swd_project_update,swd_base.group_swd_installer,1,1,1,0
+access_swd_project_update_site,swd.project.update site,model_swd_project_update,swd_base.group_swd_site_manager,1,1,1,1
+access_project_task_installer,project.task installer,project.model_project_task,swd_base.group_swd_installer,1,1,0,0
+access_project_project_installer,project.project installer,project.model_project_project,swd_base.group_swd_installer,1,0,0,0
+access_purchase_order_swd_purchasing,purchase.order swd purchasing,purchase.model_purchase_order,swd_base.group_swd_purchasing,1,1,1,0
+access_purchase_order_line_swd_purchasing,purchase.order.line swd purchasing,purchase.model_purchase_order_line,swd_base.group_swd_purchasing,1,1,1,1
+access_swd_permit_accounting,swd.permit accounting read,model_swd_permit,swd_base.group_swd_accounting,1,0,0,0
+access_swd_permit_purchasing,swd.permit purchasing read,model_swd_permit,swd_base.group_swd_purchasing,1,0,0,0
+access_swd_punch_item_accounting,swd.punch_item accounting read,model_swd_punch_item,swd_base.group_swd_accounting,1,0,0,0
+access_swd_punch_item_purchasing,swd.punch_item purchasing read,model_swd_punch_item,swd_base.group_swd_purchasing,1,0,0,0
+access_swd_trade_progress_accounting,swd.trade_progress accounting read,model_swd_trade_progress,swd_base.group_swd_accounting,1,0,0,0
+access_swd_trade_progress_purchasing,swd.trade_progress purchasing read,model_swd_trade_progress,swd_base.group_swd_purchasing,1,0,0,0
+access_swd_project_update_accounting,swd.project_update accounting read,model_swd_project_update,swd_base.group_swd_accounting,1,0,0,0
+access_swd_project_update_purchasing,swd.project_update purchasing read,model_swd_project_update,swd_base.group_swd_purchasing,1,0,0,0
+access_swd_client_note_site,swd.client.note site,model_swd_client_note,swd_base.group_swd_site_manager,1,1,0,0
+access_swd_client_note_accounting,swd.client.note accounting,model_swd_client_note,swd_base.group_swd_accounting,1,1,0,0
+access_swd_client_note_manager,swd.client.note manager,model_swd_client_note,swd_base.group_swd_manager,1,1,0,1

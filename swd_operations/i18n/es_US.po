@@ -1,0 +1,2855 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* swd_operations
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:04+0000\n"
+"PO-Revision-Date: 2026-12-20 20:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_labor_line.py:0
+msgid ""
+"%(w)s already has %(d).2f days on %(date)s. Split the day or verify extra "
+"hours."
+msgstr ""
+"%(w)s ya tiene %(d).2f días el %(date)s. Divida el día o verifique las horas"
+" extra."
+
+#. module: swd_operations
+#: model:ir.actions.report,print_report_name:swd_operations.action_report_swd_completion
+msgid "'Completion - %s' % (object.x_code or object.name)"
+msgstr "'Completion - %s' % (object.x_code or object.name)"
+
+#. module: swd_operations
+#: model:ir.actions.report,print_report_name:swd_operations.action_report_swd_profitability
+msgid "'Profitability - %s' % (object.x_code or object.name)"
+msgstr "'Profitability - %s' % (object.x_code or object.name)"
+
+#. module: swd_operations
+#: model:ir.actions.report,print_report_name:swd_operations.action_report_swd_scope
+msgid "'Scope - %s' % (object.x_code or object.name)"
+msgstr "'Scope - %s' % (object.x_code or object.name)"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope
+msgid "+ Change Order"
+msgstr "+ Orden de cambio"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_update_view_form
+msgid "26 of 28 units delivered to site"
+msgstr "26 de 28 unidades entregadas en obra"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "<b>Estimated final cost</b>"
+msgstr "<b>Costo final estimado</b>"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope
+msgid "<b>Exclusions</b>"
+msgstr "<b>Exclusiones</b>"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "<b>Projected profit</b>"
+msgstr "<b>Utilidad proyectada</b>"
+
+#. module: swd_operations
+#: model:mail.template,body_html:swd_operations.mail_template_client_note
+msgid ""
+"<div>\n"
+"    <p>Hello,</p>\n"
+"    <p>We answered the note you left about <b><t t-out=\"object.x_subject\">your project</t></b>:</p>\n"
+"    <p style=\"white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;\" t-out=\"object.x_reply\">Our reply</p>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;\">Open the project portal</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Hola:</p>\n"
+"    <p>Respondimos la nota que dejó sobre <b><t t-out=\"object.x_subject\">su proyecto</t></b>:</p>\n"
+"    <p style=\"white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;\" t-out=\"object.x_reply\">Nuestra respuesta</p>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #0E6F63; color: #FFFFFF; text-decoration: none;\">Abrir el portal del proyecto</a></p>\n"
+"</div>\n"
+"        "
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "<span class=\"o_stat_text\">Documents</span>"
+msgstr "<span class=\"o_stat_text\">Documentos</span>"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "<span class=\"o_stat_text\">Supplier Orders</span>"
+msgstr "<span class=\"o_stat_text\">Órdenes a proveedores</span>"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "<span>Expected profit</span>"
+msgstr "<span>Ganancia esperada</span>"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "<span>Spent</span>"
+msgstr "<span>Gastado</span>"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_client_note.py:0
+msgid "A client note cannot be modified. Write a reply instead."
+msgstr "La nota de un cliente no se puede modificar. Escriba una respuesta."
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_progress.py:0
+msgid "A new update was published on your project portal: %s"
+msgstr "Se publicó una nueva actualización en el portal de su proyecto: %s"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__arc
+msgid "ARC / ARCOM approval"
+msgstr "Aprobación ARC / ARCOM"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_kind
+msgid "About"
+msgstr "Sobre"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_punch_item__x_state__accepted
+msgid "Accepted by client"
+msgstr "Aceptado por el cliente"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_needaction
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_needaction
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_needaction
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_needaction
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_needaction
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_exception_decoration
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de actividad de excepción"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_state
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_type_icon
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ícono del tipo de actividad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cost_actual
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_cost_actual
+msgid "Actual cost"
+msgstr "Costo real"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Actual cost (bills, receipts, labor)"
+msgstr "Costo real (facturas, recibos, mano de obra)"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_cost_entry_quick
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_entry_view_form_quick
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Add expense"
+msgstr "Agregar gasto"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_opening_quick
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form_quick
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Add product"
+msgstr "Agregar producto"
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_product_catalog
+msgid "Add your first window or door system"
+msgstr "Agregue su primer sistema de ventana o puerta"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_opening_ids
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "Affected openings"
+msgstr "Aperturas afectadas"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__x_weight
+msgid "Agreed weight for the consolidated progress. Leave 0 to exclude."
+msgstr "Peso acordado para el avance consolidado. Deje 0 para excluir."
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_cost_entry.py:0
+msgid "Allocate the cost to at least one project."
+msgstr "Imputa el costo al menos a un proyecto."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_allocated
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_entry_view_form
+msgid "Allocated"
+msgstr "Imputado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_allocation_ids
+msgid "Allocation"
+msgstr "Imputación"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_entry_view_form
+msgid "Allocation (must equal the document amount)"
+msgstr "Imputación (debe ser igual al monto del documento)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_basis
+msgid "Allocation basis"
+msgstr "Base de imputación"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_cost_entry.py:0
+msgid "Allocations add up to %(a).2f but the document is %(t).2f."
+msgstr "Las imputaciones suman %(a).2f pero el documento es de %(t).2f."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_amount
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_amount
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_amount
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Amount"
+msgstr "Monto"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__x_blocking_milestone_id
+msgid ""
+"An open item can block one specific milestone without blocking other "
+"collections."
+msgstr ""
+"Un pendiente abierto puede bloquear un hito específico sin bloquear otros "
+"cobros."
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_state__answered
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_search
+msgid "Answered"
+msgstr "Respondida"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_reply_user_id
+msgid "Answered by"
+msgstr "Respondida por"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_reply_date
+msgid "Answered on"
+msgstr "Respondida el"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_evidence_ids
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "Approval evidence"
+msgstr "Evidencia de aprobación"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_list
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_state__approved
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__approved
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "Approved (with evidence)"
+msgstr "Aprobado (con evidencia)"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_state__approved
+msgid "Approved / passed"
+msgstr "Aprobado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_approved_date
+msgid "Approved on"
+msgstr "Aprobado el"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_labor_line.py:0
+msgid "Approved or paid labor lines are frozen; add a correcting line."
+msgstr ""
+"Las líneas de mano de obra aprobadas o pagadas están congeladas; agregue una"
+" línea de corrección."
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_field.py:0
+msgid "Attach the approval evidence before marking %s approved."
+msgstr "Adjunte la evidencia de aprobación antes de marcar %s como aprobado."
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_ir_attachment
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_attachment_count
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_attachment_count
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_attachment_count
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_attachment_count
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_attachment_count
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_attachment_count
+msgid "Attachment Count"
+msgstr "Cantidad de adjuntos"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_author_id
+msgid "Author"
+msgstr "Autor"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_authority
+msgid "Authority / association"
+msgstr "Autoridad / asociación"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__backorder
+msgid "Backorder"
+msgstr "Pendiente de entrega (backorder)"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__project_project__x_financial_status__balance
+msgid "Balance pending"
+msgstr "Saldo pendiente"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_contract__x_budget_cost
+msgid ""
+"Baseline used for cost variance. Defaults to the internal cost of the scope "
+"lines at signing."
+msgstr ""
+"Base utilizada para la variación de costo. Por defecto es el costo interno "
+"de las líneas del alcance al momento de la firma."
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__blocker
+msgid "Blocker / delay"
+msgstr "Bloqueo / retraso"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_milestone__x_blocking_punch_ids
+msgid "Blocking punch items"
+msgstr "Pendientes bloqueantes"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_milestone_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_blocking_milestone_id
+msgid "Blocks milestone"
+msgstr "Bloquea el hito"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_line_type__bonus
+msgid "Bonus"
+msgstr "Bono"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__x_install_condition
+msgid "Buck, sill/recess, anchors per approved documents."
+msgstr "Buck, antepecho/rebaje y anclajes según los documentos aprobados."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid "Buck, sill/recess, anchors per approved documents…"
+msgstr "Buck, antepecho/rebaje y anclajes según los documentos aprobados…"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__building
+msgid "Building permit"
+msgstr "Permiso de construcción"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "Building permit — Town of Palm Shores"
+msgstr "Permiso de construcción — Town of Palm Shores"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "By contract"
+msgstr "Por contrato"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_method__card
+msgid "Card"
+msgstr "Tarjeta"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_method__cash
+msgid "Cash"
+msgstr "Efectivo"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Cash flow (received − disbursed)"
+msgstr "Flujo de caja (recibido − desembolsado)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_cash_out
+msgid "Cash out"
+msgstr "Salida de efectivo"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Cash received"
+msgstr "Efectivo recibido"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_category
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_category
+msgid "Category"
+msgstr "Categoría"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_change_order
+msgid "Change Order"
+msgstr "Orden de cambio"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_task__x_change_order_id
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_kind__change_order
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__change
+msgid "Change order"
+msgstr "Orden de cambio"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.hr_employee_view_form_swd
+msgid ""
+"Changing the rate affects new labor lines only; past weeks keep their frozen"
+" rate."
+msgstr ""
+"Cambiar la tarifa afecta solo las nuevas líneas de mano de obra; las semanas"
+" anteriores conservan su tarifa congelada."
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_method__check
+msgid "Check"
+msgstr "Cheque"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_partner_id
+msgid "Client"
+msgstr "Cliente"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_client_note
+msgid "Client Note"
+msgstr "Nota del cliente"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_note_count
+msgid "Client note count"
+msgstr "Cantidad de notas del cliente"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_client_note.py:0
+msgid "Client note: %s"
+msgstr "Nota del cliente: %s"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+#: model:ir.actions.act_window,name:swd_operations.action_swd_client_note
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_client_note_ids
+#: model:ir.ui.menu,name:swd_operations.menu_swd_client_notes
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Client notes"
+msgstr "Notas de clientes"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_title
+#: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_title
+#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_title
+msgid "Client title"
+msgstr "Título para el cliente"
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_client_note
+msgid ""
+"Clients leave notes on the portal about their project, contracts, change "
+"orders, windows and invoices."
+msgstr ""
+"Los clientes dejan notas en el portal sobre su proyecto, contratos, órdenes "
+"de cambio, ventanas y facturas."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_company_id
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_paid_by__company
+msgid "Company"
+msgstr "Compañía"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_configuration
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_product_product__x_swd_configurations
+#: model:ir.model.fields,field_description:swd_operations.field_product_template__x_swd_configurations
+msgid "Configurations"
+msgstr "Configuraciones"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.ir_attachment_view_form_swd
+msgid "Construction"
+msgstr "Construcción"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_contract
+msgid "Construction Contract"
+msgstr "Contrato de construcción"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_currency_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_currency_id
+msgid "Construction currency"
+msgstr "Moneda de la obra"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_doc_type
+#: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_doc_type
+#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_doc_type
+msgid "Construction document type"
+msgstr "Tipo de documento de obra"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_contact_id
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_task__x_contract_id
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__x_contract_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_contract_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_contract_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_contract_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_contract_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_contract_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_contract_id
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_kind__contract
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__contract
+msgid "Contract / change order"
+msgstr "Contrato / orden de cambio"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Contracted"
+msgstr "Contratado"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__contractor_package
+msgid "Contractor package"
+msgstr "Paquete del contratista"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__corrected
+msgid "Corrected"
+msgstr "Corregido"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_state__corrections
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "Corrections requested"
+msgstr "Correcciones solicitadas"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_field.py:0
+msgid "Corrections requested: %s"
+msgstr "Correcciones solicitadas: %s"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_cost_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_cost_total
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_list
+msgid "Cost"
+msgstr "Costo"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_cost_allocation
+msgid "Cost Allocation"
+msgstr "Imputación de costo"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cost_allocation_ids
+msgid "Cost allocations"
+msgstr "Imputaciones de costo"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Cost by category"
+msgstr "Costo por categoría"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_account_move_line__x_cost_contract_id
+msgid "Cost contract"
+msgstr "Contrato de costo"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_cost_variance
+msgid "Cost variance"
+msgstr "Variación de costo"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Costs"
+msgstr "Costos"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__create_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__create_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_is_credit
+msgid "Credit / return"
+msgstr "Crédito / devolución"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__project_project__x_financial_status__credit
+msgid "Credit in favor"
+msgstr "Crédito a favor"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.hr_employee_view_form_swd
+msgid "Crew"
+msgstr "Cuadrilla"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_hr_employee__x_swd_currency_id
+msgid "Crew rate currency"
+msgstr "Moneda de la tarifa de cuadrilla"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_hr_employee__x_swd_crew_role
+msgid "Crew role"
+msgstr "Rol en la cuadrilla"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_currency_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_currency_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Current contract value"
+msgstr "Valor vigente del contrato"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_hr_employee__x_swd_day_rate
+msgid "Current day rate"
+msgstr "Tarifa diaria actual"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_date
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+msgid "Date"
+msgstr "Fecha"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_unit__day
+msgid "Day"
+msgstr "Día"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_deadline
+msgid "Deadline"
+msgstr "Fecha límite"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_deadline
+msgid "Deadline / visit date"
+msgstr "Fecha límite / de visita"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_defect_note
+msgid "Defect / claim"
+msgstr "Defecto / reclamo"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_delivery_state
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__delivery
+msgid "Delivery"
+msgstr "Entrega"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_task__x_permit_id
+msgid "Depends on permit"
+msgstr "Depende del permiso"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_design_pressure
+msgid "Design pressure"
+msgstr "Presión de diseño"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_body
+msgid "Details"
+msgstr "Detalles"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cash_out
+msgid "Disbursed"
+msgstr "Desembolsado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_display
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_display
+msgid "Display"
+msgstr "Visualización"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_product_template__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_project_task__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_sale_order__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_change_order__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_milestone__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__display_name
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__x_size_label
+msgid "Display size, e.g. 69\" × 109¾\""
+msgstr "Tamaño para mostrar, p. ej. 69\" × 109¾\""
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_reference
+msgid "Document / receipt no."
+msgstr "N.º de documento / recibo"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_doc_date
+#: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_doc_date
+#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_doc_date
+msgid "Document date"
+msgstr "Fecha del documento"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Documentary"
+msgstr "Documental"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_allocation__x_basis
+msgid "Documented criterion for shared costs."
+msgstr "Criterio documentado para costos compartidos."
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_document_ids
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Documents & photos"
+msgstr "Documentos y fotos"
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_document
+msgid "Documents linked to projects"
+msgstr "Documentos vinculados a proyectos"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_punch_item__x_state__done
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_trade_progress__x_status__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__door
+msgid "Door"
+msgstr "Puerta"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__x_system
+msgid "ES-SGD2020, ES-8000…"
+msgstr "ES-SGD2020, ES-8000…"
+
+#. module: swd_operations
+#: model:ir.model.constraint,message:swd_operations.constraint_swd_opening_unique_code
+msgid "Each mark is unique within its project."
+msgstr "Cada marca es única dentro de su proyecto."
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_hr_employee
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_paid_by__employee
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__engineering
+msgid "Engineering / sealed plans"
+msgstr "Planos de ingeniería / sellados"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_category__engineering
+msgid "Engineering, permits & inspections"
+msgstr "Ingeniería, permisos e inspecciones"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Est. final cost"
+msgstr "Costo final est."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_estimate_to_complete
+msgid "Estimated cost to complete (uncommitted)"
+msgstr "Costo estimado para terminar (sin comprometer)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cost_final
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_cost_final
+msgid "Estimated final cost"
+msgstr "Costo final estimado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cost_to_complete
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Estimated to complete"
+msgstr "Estimado para terminar"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_expected_date
+msgid "Expected delivery"
+msgstr "Entrega esperada"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid ""
+"Expected profit is not cash. Supplier orders count as commitments until "
+"billed; bills, receipts and labor are cost."
+msgstr ""
+"La ganancia esperada no es efectivo. Los pedidos a proveedores son "
+"compromisos hasta que se facturan; facturas, recibos y mano de obra son "
+"costo."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Expenses"
+msgstr "Gastos"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_state__expired
+msgid "Expired"
+msgstr "Vencido"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_overtime_verified
+msgid "Extra hours verified"
+msgstr "Horas extra verificadas"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_fee_paid
+msgid "Fee paid to authority"
+msgstr "Tarifa pagada a la autoridad"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Financial"
+msgstr "Financiero"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_financial_status
+msgid "Financial status"
+msgstr "Estado financiero"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_chk_finishes
+msgid "Finishes"
+msgstr "Acabados"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_follower_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_follower_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_follower_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_follower_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_follower_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_partner_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_partner_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_partner_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_partner_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_partner_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__activity_type_icon
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ícono Font Awesome, p. ej. fa-tasks"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__hr_employee__x_swd_crew_role__foreman
+msgid "Foreman"
+msgstr "Capataz"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_frame_finish
+msgid "Frame finish"
+msgstr "Acabado del marco"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form_quick
+msgid "From catalog"
+msgstr "Del catálogo"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__project_project__x_financial_status__paid
+msgid "Fully paid"
+msgstr "Pagado en su totalidad"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__garage
+msgid "Garage door"
+msgstr "Puerta de garaje"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_glass
+msgid "Glass composition"
+msgstr "Composición del vidrio"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__hoa
+msgid "HOA / condo approval"
+msgstr "Aprobación HOA / condominio"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_unit__half_day
+msgid "Half day"
+msgstr "Medio día"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__has_message
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__has_message
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__has_message
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__has_message
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__has_message
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_height_estimated
+msgid "Height est. (in)"
+msgstr "Altura est. (pulg.)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_height_verified
+msgid "Height verified (in)"
+msgstr "Altura verificada (pulg.)"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__hr_employee__x_swd_crew_role__helper
+msgid "Helper"
+msgstr "Ayudante"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_punch_item__x_priority__1
+msgid "High"
+msgstr "Alta"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_entry_view_form
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_entry_view_form_quick
+msgid "Home Depot — sealant and anchors"
+msgstr "Home Depot — sellador y anclajes"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_unit__hour
+msgid "Hour"
+msgstr "Hora"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_account_move_line__id
+#: model:ir.model.fields,field_description:swd_operations.field_hr_employee__id
+#: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__id
+#: model:ir.model.fields,field_description:swd_operations.field_product_template__id
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__id
+#: model:ir.model.fields,field_description:swd_operations.field_project_task__id
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__id
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:swd_operations.field_sale_order__id
+#: model:ir.model.fields,field_description:swd_operations.field_sale_order_line__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_change_order__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_milestone__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__id
+msgid "ID"
+msgstr "ID"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "INTERNAL ·"
+msgstr "INTERNO ·"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_exception_icon
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_exception_icon
+msgid "Icon"
+msgstr "Ícono"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__activity_exception_icon
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ícono que indica una actividad de excepción."
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__message_needaction
+#: model:ir.model.fields,help:swd_operations.field_swd_labor_line__message_needaction
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__message_needaction
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__message_needaction
+#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__message_needaction
+#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__message_has_error
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__message_has_sms_error
+#: model:ir.model.fields,help:swd_operations.field_swd_labor_line__message_has_error
+#: model:ir.model.fields,help:swd_operations.field_swd_labor_line__message_has_sms_error
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__message_has_error
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__message_has_sms_error
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__message_has_error
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__message_has_sms_error
+#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__message_has_error
+#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__message_has_sms_error
+#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__message_has_error
+#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_impact
+msgid "Impact rated"
+msgstr "Con clasificación de impacto"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__production
+msgid "In production"
+msgstr "En producción"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_punch_item__x_state__in_progress
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_trade_progress__x_status__in_progress
+msgid "In progress"
+msgstr "En curso"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cost_budget
+msgid "Initial budget"
+msgstr "Presupuesto inicial"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_budget_cost
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Initial cost budget"
+msgstr "Presupuesto de costos inicial"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_chk_inspection
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__inspection
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__inspection
+msgid "Inspection"
+msgstr "Inspección"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__inspection
+msgid "Inspection / certificate"
+msgstr "Inspección / certificado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_chk_installation
+msgid "Installation"
+msgstr "Instalación"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid "Installation checklist"
+msgstr "Lista de verificación de instalación"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_install_condition
+msgid "Installation condition"
+msgstr "Condición de instalación"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__installed
+msgid "Installed"
+msgstr "Instalado"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__hr_employee__x_swd_crew_role__installer
+msgid "Installer"
+msgstr "Instalador"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__insurance
+msgid "Insurance / license"
+msgstr "Seguro / licencia"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Internal only. The client never sees costs or profit."
+msgstr "Solo interno. El cliente nunca ve costos ni ganancia."
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_kind__invoice
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__invoice
+msgid "Invoice / receipt"
+msgstr "Factura / recibo"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_is_follower
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_is_follower
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_is_follower
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_is_follower
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_is_follower
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_description
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Item"
+msgstr "Artículo"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_kind
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_labor_ids
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Labor"
+msgstr "Mano de obra"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_labor_line
+msgid "Labor Line"
+msgstr "Línea de mano de obra"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_labor_line.py:0
+msgid "Labor lines are approved or paid only with their buttons."
+msgstr "Las líneas de mano de obra se aprueban o pagan solo con sus botones."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__write_uid
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__write_date
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__x_is_late
+msgid "Late"
+msgstr "Atrasado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_level
+msgid "Level"
+msgstr "Nivel"
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_product_catalog
+msgid ""
+"Load a system once. Choosing it on an opening fills in the model, approval, "
+"cost and price."
+msgstr ""
+"Cargue un sistema una sola vez. Al elegirlo en una apertura se llenan "
+"modelo, aprobación, costo y precio."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_location
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_location
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_low_e
+msgid "Low-E"
+msgstr "Low-E"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_product_product__x_swd_manufacturer_id
+#: model:ir.model.fields,field_description:swd_operations.field_product_template__x_swd_manufacturer_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_manufacturer_id
+msgid "Manufacturer / supplier"
+msgstr "Fabricante / proveedor"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Margin"
+msgstr "Margen"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_code
+msgid "Mark"
+msgstr "Marca"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_form
+msgid "Mark as read"
+msgstr "Marcar como leída"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid "Mark installed"
+msgstr "Marcar como instalado"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_list
+msgid "Mark paid"
+msgstr "Marcar como pagado"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form_quick
+msgid "Master bath"
+msgstr "Baño principal"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Materials"
+msgstr "Materiales"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_category__materials
+msgid "Materials & consumables"
+msgstr "Materiales y consumibles"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__verified
+msgid "Measured & verified"
+msgstr "Medido y verificado"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_opening.py:0
+msgid ""
+"Measurement revised after ordering. Before: %(old)s. After: %(new)s. Check "
+"purchase order %(po)s."
+msgstr ""
+"Medida revisada después de pedir. Antes: %(old)s. Después: %(new)s. Revise "
+"la orden de compra %(po)s."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid "Measurements"
+msgstr "Medidas"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid ""
+"Measurements changed after the product was ordered. Check the purchase order"
+" before installing."
+msgstr ""
+"Las medidas cambiaron después de ordenar el producto. Revise la orden de "
+"compra antes de instalar."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_has_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_has_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_has_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_has_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_has_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__milestone
+msgid "Milestone"
+msgstr "Hito"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_product_catalog_view_list
+msgid "Model"
+msgstr "Modelo"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__mullion
+msgid "Mullion"
+msgstr "Mullion"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__my_activity_date_deadline
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_product_product__x_swd_approval_ref
+#: model:ir.model.fields,field_description:swd_operations.field_product_template__x_swd_approval_ref
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_approval_ref
+msgid "NOA / FL approval"
+msgstr "Aprobación NOA / FL"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__noa
+msgid "NOA / product approval"
+msgstr "Aprobación NOA / de producto"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_product_catalog_view_list
+msgid "Name"
+msgstr "Nombre"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_date_deadline
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la próxima actividad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_summary
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la próxima actividad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_type_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la próxima actividad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_next_action
+msgid "Next action"
+msgstr "Próxima acción"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__project_project__x_financial_status__none
+msgid "No agreements"
+msgstr "Sin acuerdos"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+msgid "No approved openings are waiting to be ordered."
+msgstr "No hay aperturas aprobadas pendientes de ordenar."
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_client_note
+msgid "No client notes yet"
+msgstr "Aún no hay notas de clientes"
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_opening
+msgid "No openings yet"
+msgstr "Aún no hay aperturas"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_punch_item__x_priority__0
+msgid "Normal"
+msgstr "Normal"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_delivery_state__not_ordered
+msgid "Not ordered"
+msgstr "Sin ordenar"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_trade_progress__x_status__not_started
+msgid "Not started"
+msgstr "Sin iniciar"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_body
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_note
+msgid "Note for client"
+msgstr "Nota para el cliente"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_needaction_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_needaction_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_needaction_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_needaction_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_needaction_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_has_error_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_has_error_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_has_error_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_has_error_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_has_error_counter
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__message_needaction_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_labor_line__message_needaction_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__message_needaction_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__message_needaction_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__message_needaction_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__message_has_error_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_labor_line__message_has_error_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__message_has_error_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__message_has_error_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__message_has_error_counter
+#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_trade_progress__x_status__on_hold
+msgid "On hold"
+msgstr "En espera"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_progress.py:0
+msgid "Only a site manager publishes updates to the client."
+msgstr "Solo un encargado de obra publica novedades al cliente."
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_document
+msgid ""
+"Only documents explicitly published are visible to the client. Supplier "
+"costs, payroll and internal notes never are."
+msgstr ""
+"Solo los documentos publicados explícitamente son visibles para el cliente. "
+"Los costos de proveedores, la nómina y las notas internas nunca lo son."
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/ir_attachment.py:0
+msgid "Only the office or a site manager can publish files to the client."
+msgstr ""
+"Solo la oficina o un encargado de obra pueden publicar archivos al cliente."
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_punch_item__x_state__open
+msgid "Open"
+msgstr "Abierto"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order_line__x_commitment_open
+msgid "Open commitment"
+msgstr "Compromiso abierto"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cost_committed
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_cost_committed
+msgid "Open commitments"
+msgstr "Compromisos abiertos"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Open commitments (purchase orders not billed)"
+msgstr "Compromisos abiertos (órdenes de compra sin facturar)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_open_punch_count
+msgid "Open punch count"
+msgstr "Cantidad de pendientes abiertos"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_form
+msgid "Open what it is about"
+msgstr "Abrir de qué se trata"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_opening.py:0
+msgid "Opening %s revised after ordering"
+msgstr "Apertura %s revisada después del pedido"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_opening
+msgid "Opening / Product Unit"
+msgstr "Apertura / unidad de producto"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_opening_count
+msgid "Opening count"
+msgstr "Cantidad de aperturas"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_opening_ids
+#: model:ir.model.fields,field_description:swd_operations.field_project_task__x_opening_ids
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order_line__x_opening_ids
+msgid "Openings"
+msgstr "Aperturas"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_opening
+#: model:ir.ui.menu,name:swd_operations.menu_swd_openings
+msgid "Openings & products"
+msgstr "Aperturas y productos"
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_opening
+msgid ""
+"Openings come from the accepted estimate or the supplier quote: mark, "
+"location, size, product approval and status."
+msgstr ""
+"Las aperturas vienen del estimado aceptado o de la cotización del proveedor:"
+" marca, ubicación, medida, aprobación del producto y estado."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Order approved openings"
+msgstr "Ordenar aperturas aprobadas"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__ordered
+msgid "Ordered"
+msgstr "Ordenado"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid "Ordering & delivery"
+msgstr "Pedido y entrega"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__hr_employee__x_swd_crew_role__other
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__other
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_category__other
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__other
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_category__labor
+msgid "Own labor & helpers"
+msgstr "Mano de obra propia y ayudantes"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_paid_by__owner
+msgid "Owner (personal funds)"
+msgstr "Propietario (fondos personales)"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_state__paid
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_state__paid
+msgid "Paid"
+msgstr "Pagado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_paid_by
+msgid "Paid by"
+msgstr "Pagado por"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_payment_method
+msgid "Paid with"
+msgstr "Pagado con"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_delivery_state__partial
+msgid "Partial / backorder"
+msgstr "Parcial / pendiente de entrega (backorder)"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__payment
+msgid "Payment"
+msgstr "Pago"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_milestone
+msgid "Payment Milestone"
+msgstr "Hito de pago"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_payment_state
+msgid "Payment status"
+msgstr "Estado del pago"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_delivery_state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_search
+msgid "Pending / backorder"
+msgstr "Pendiente / backorder"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_search
+msgid "Pending payment"
+msgstr "Pago pendiente"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_pending_permit_count
+msgid "Pending permit count"
+msgstr "Cantidad de permisos pendientes"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_permit
+msgid "Permit / Approval / Submittal"
+msgstr "Permiso / aprobación / envío para aprobación"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__permit
+msgid "Permit / approval"
+msgstr "Permiso / aprobación"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_permit_number
+msgid "Permit / file no."
+msgstr "N.º de permiso / expediente"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_task__x_permit_ready
+msgid "Permit ready"
+msgstr "Permiso listo"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_permit_ids
+msgid "Permits & approvals"
+msgstr "Permisos y aprobaciones"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_permit
+#: model:ir.ui.menu,name:swd_operations.menu_swd_permits
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Permits & inspections"
+msgstr "Permisos e inspecciones"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Permits & progress"
+msgstr "Permisos y avance"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Permits and inspections"
+msgstr "Permisos e inspecciones"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_photo_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_photo_ids
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_project_update__x_kind__photo
+msgid "Photos"
+msgstr "Fotos"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Physical"
+msgstr "Físico"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__plan
+msgid "Plans / drawings"
+msgstr "Planos / dibujos"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_chk_preparation
+msgid "Preparation"
+msgstr "Preparación"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__pressure
+msgid "Pressure calculations"
+msgstr "Cálculos de presión"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_priority
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_product_template
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_product_id
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid "Product"
+msgstr "Producto"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_category__product
+msgid "Product (windows, doors, glass, hardware)"
+msgstr "Producto (ventanas, puertas, vidrio, herrajes)"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_product_catalog
+#: model:ir.ui.menu,name:swd_operations.menu_swd_catalog
+msgid "Product catalog"
+msgstr "Catálogo de productos"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_warranty_product_years
+msgid "Product warranty (years)"
+msgstr "Garantía de productos (años)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_warranty_product_end
+msgid "Product warranty until"
+msgstr "Garantía de productos hasta"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Products"
+msgstr "Productos"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Profit"
+msgstr "Utilidad"
+
+#. module: swd_operations
+#: model:ir.actions.report,name:swd_operations.action_report_swd_profitability
+msgid "Profitability report (internal)"
+msgstr "Informe de rentabilidad (interno)"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Profitability —"
+msgstr "Rentabilidad —"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_progress
+msgid "Progress %"
+msgstr "Avance %"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_trade_progress
+msgid "Progress by Trade"
+msgstr "Avance por especialidad"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_trade_progress
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_trade_ids
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Progress by trade"
+msgstr "Avance por especialidad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_progress_incomplete
+msgid "Progress incomplete"
+msgstr "Avance incompleto"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_progress.py:0
+msgid "Progress must be between 0 and 100%."
+msgstr "El avance debe estar entre 0 y 100%."
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__photo
+msgid "Progress photo"
+msgstr "Foto de avance"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_project_project
+#: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order_line__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_project_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_project_id
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_kind__project
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_search
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_search
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_search
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Project Completion —"
+msgstr "Cierre del proyecto —"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_cost_entry
+msgid "Project Cost Entry"
+msgstr "Registro de costo del proyecto"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_project_update
+msgid "Project Update (timeline)"
+msgstr "Actualización del proyecto (cronograma)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cash_flow
+msgid "Project cash flow"
+msgstr "Flujo de caja del proyecto"
+
+#. module: swd_operations
+#: model:ir.actions.report,name:swd_operations.action_report_swd_completion
+msgid "Project completion and punch list"
+msgstr "Cierre del proyecto y lista de pendientes (punch list)"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_document
+#: model:ir.ui.menu,name:swd_operations.menu_swd_documents
+msgid "Project documents"
+msgstr "Documentos del proyecto"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_cost_allocation
+#: model:ir.ui.menu,name:swd_operations.menu_swd_report_expenses
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_allocation_view_pivot
+msgid "Project expense report"
+msgstr "Informe de gastos del proyecto"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_progress.py:0
+msgid "Project update: %s"
+msgstr "Actualización del proyecto: %s"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Projected margin"
+msgstr "Margen proyectado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_margin_projected
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_margin_projected
+msgid "Projected margin %"
+msgstr "Margen proyectado %"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_profit_projected
+#: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_profit_projected
+msgid "Projected profit"
+msgstr "Utilidad proyectada"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid ""
+"Projected profit is not realized accounting profit nor available cash. "
+"Shared costs are counted once."
+msgstr ""
+"La utilidad proyectada no es utilidad contable realizada ni efectivo "
+"disponible. Los costos compartidos se cuentan una sola vez."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__x_promised_date
+msgid "Promised date"
+msgstr "Fecha prometida"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_update_view_list
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Publish"
+msgstr "Publicar"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_update_view_form
+msgid "Publish to client"
+msgstr "Publicar al cliente"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_published_date
+msgid "Published on"
+msgstr "Publicado el"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_ir_attachment__x_swd_published
+#: model:ir.model.fields,field_description:swd_operations.field_product_document__x_swd_published
+#: model:ir.model.fields,field_description:swd_operations.field_quotation_document__x_swd_published
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_published
+msgid "Published to client"
+msgstr "Publicado al cliente"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_swd_punch_item
+msgid "Punch List Item"
+msgstr "Ítem de la lista de pendientes (punch list)"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_punch_item
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_punch_ids
+#: model:ir.ui.menu,name:swd_operations.menu_swd_punch
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Punch list"
+msgstr "Lista de pendientes (punch list)"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_purchase_order
+msgid "Purchase Order"
+msgstr "Orden de compra"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Línea de orden de compra"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+msgid "Purchase Orders"
+msgstr "Órdenes de compra"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_purchase_line_id
+msgid "Purchase line"
+msgstr "Línea de compra"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_purchase_id
+msgid "Purchase order"
+msgstr "Orden de compra"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_purchase_ids
+msgid "Purchase orders"
+msgstr "Órdenes de compra"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_quantity
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+msgid "Qty"
+msgstr "Cant."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_rate
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+msgid "Rate"
+msgstr "Tarifa"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+msgid ""
+"Rates are frozen per line; this is an operational control, not payroll."
+msgstr ""
+"Las tarifas se congelan por línea; este es un control operativo, no nómina."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__rating_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__rating_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__rating_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__rating_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__rating_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__rating_ids
+msgid "Ratings"
+msgstr "Calificaciones"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_state__read
+msgid "Read"
+msgstr "Leída"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__x_fee_paid
+msgid "Real cost. Billing it to the client is a separate contract concept."
+msgstr "Costo real. Facturarlo al cliente es un concepto de contrato aparte."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_attachment_ids
+msgid "Receipts"
+msgstr "Recibos"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_cost_entry
+#: model:ir.ui.menu,name:swd_operations.menu_swd_costs
+msgid "Receipts & expenses"
+msgstr "Recibos y gastos"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_qty_received
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_delivery_state__received
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__received
+msgid "Received"
+msgstr "Recibido"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_form
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_list
+msgid "Received on"
+msgstr "Recibida el"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_res_id
+msgid "Record"
+msgstr "Registro"
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_cost_entry
+msgid "Record a receipt or expense"
+msgstr "Registrar un recibo o gasto"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_product_catalog_view_list
+msgid "Reference cost"
+msgstr "Costo de referencia"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_state__reimbursed
+msgid "Reimbursed"
+msgstr "Reembolsado"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_line_type__reimbursement
+msgid "Reimbursement"
+msgstr "Reembolso"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_state__reimbursement_pending
+msgid "Reimbursement pending"
+msgstr "Reembolso pendiente"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__x_paid_by
+msgid "Reimbursing the owner does not add cost a second time."
+msgstr "Reembolsar al propietario no suma el costo por segunda vez."
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_state__rejected
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_chk_removal
+msgid "Removal"
+msgstr "Retiro"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_reply
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_form
+msgid "Reply to the client"
+msgstr "Respuesta al cliente"
+
+#. module: swd_operations
+#: model:mail.template,subject:swd_operations.mail_template_client_note
+msgid "Reply to your note — {{ object.x_subject }}"
+msgstr "Respuesta a su nota — {{ object.x_subject }}"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_request_date
+msgid "Requested on"
+msgstr "Solicitado el"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_milestone__x_blocking_permit_ids
+msgid "Required approvals"
+msgstr "Aprobaciones requeridas"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_name
+msgid "Requirement"
+msgstr "Requisito"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_response
+msgid "Response / corrections"
+msgstr "Respuesta / correcciones"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_responsible_id
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_user_id
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Result"
+msgstr "Resultado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_revision_alert
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_search
+msgid "Revised after ordering"
+msgstr "Revisada después del pedido"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+msgid "Revision reviewed"
+msgstr "Revisión verificada"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__message_has_sms_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__message_has_sms_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__message_has_sms_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__message_has_sms_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__message_has_sms_error
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: swd_operations
+#: model:mail.template,name:swd_operations.mail_template_client_note
+msgid "SWD: Reply to a client note"
+msgstr "SWD: Respuesta a una nota del cliente"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_sale_order
+msgid "Sales Order"
+msgstr "Orden de venta"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de la orden de venta"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_product_catalog_view_list
+msgid "Sales price"
+msgstr "Precio de venta"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope
+msgid "Scope of Work Summary —"
+msgstr "Resumen del alcance de trabajo —"
+
+#. module: swd_operations
+#: model:ir.actions.report,name:swd_operations.action_report_swd_scope
+msgid "Scope of work summary"
+msgstr "Resumen del alcance de trabajo"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_form
+msgid "Send reply"
+msgstr "Enviar respuesta"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+msgid "Set the manufacturer on: %s"
+msgstr "Indique el fabricante en: %s"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_portal_visible
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_portal_visible
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_portal_visible
+msgid "Show on portal"
+msgstr "Mostrar en el portal"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_portal_visible
+msgid "Show progress on portal"
+msgstr "Mostrar avance en el portal"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_signed_amount
+msgid "Signed amount"
+msgstr "Monto firmado"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_size_label
+msgid "Size"
+msgstr "Tamaño"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__slider
+msgid "Sliding door"
+msgstr "Puerta corrediza"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_state
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_state
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_state
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_state
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_state
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_status
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__activity_state
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya pasó\n"
+"Hoy: la fecha de la actividad es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Status dimensions"
+msgstr "Dimensiones de estado"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__storefront
+msgid "Storefront"
+msgstr "Storefront"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_category__subcontractor
+msgid "Subcontractors"
+msgstr "Subcontratistas"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_client_note__x_subject
+msgid "Subject"
+msgstr "Asunto"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "Submitted"
+msgstr "Enviado"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_state__submitted
+msgid "Submitted / scheduled"
+msgstr "Presentado / programado"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_method__account
+msgid "Supplier account"
+msgstr "Cuenta del proveedor"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Supplier bills"
+msgstr "Facturas de proveedores"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__x_is_credit
+msgid "Supplier credit or returned material reduces cost."
+msgstr "El crédito del proveedor o el material devuelto reduce el costo."
+
+#. module: swd_operations
+#: model_terms:ir.actions.act_window,help:swd_operations.action_swd_cost_entry
+msgid ""
+"Supplier invoices go through vendor bills; here go receipts, crew purchases "
+"and small expenses. Shared costs are split exactly."
+msgstr ""
+"Las facturas de proveedores se manejan en facturas de proveedor; aquí van "
+"los recibos, las compras de la cuadrilla y los gastos menores. Los costos "
+"compartidos se dividen exactamente."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__x_external_ref
+msgid "Supplier order / quote no."
+msgstr "N.º de orden / cotización del proveedor"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_purchase
+#: model:ir.ui.menu,name:swd_operations.menu_swd_purchases
+msgid "Supplier orders"
+msgstr "Órdenes a proveedores"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Supplier orders & deliveries"
+msgstr "Pedidos y entregas"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__quote
+msgid "Supplier quote (client copy)"
+msgstr "Cotización del proveedor (copia para el cliente)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_purchase_order__x_supplier_revision
+msgid "Supplier revision"
+msgstr "Revisión del proveedor"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_system
+msgid "System / model"
+msgstr "Sistema / modelo"
+
+#. module: swd_operations
+#: model:ir.model,name:swd_operations.model_project_task
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_task
+msgid "Task"
+msgstr "Tarea"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_change_order__x_task_ids
+msgid "Tasks"
+msgstr "Tareas"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "The client only sees what is marked as published."
+msgstr "El cliente solo ve lo que está marcado como publicado."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_form
+msgid "The client reads this on the portal, next to the note."
+msgstr "El cliente la lee en el portal, junto a su nota."
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__x_milestone_id
+msgid "The milestone stays blocked until this is approved."
+msgstr "El hito queda bloqueado hasta que esto se apruebe."
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_project_task__x_permit_id
+msgid "The task cannot start until this permit is approved."
+msgstr "La tarea no puede iniciar hasta que se apruebe este permiso."
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_client_note.py:0
+msgid "This reply was already sent to the client."
+msgstr "Esta respuesta ya se envió al cliente."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_update_ids
+msgid "Timeline"
+msgstr "Cronograma"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_project_update
+#: model:ir.ui.menu,name:swd_operations.menu_swd_updates
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Timeline & photos"
+msgstr "Cronograma y fotos"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_title
+msgid "Title"
+msgstr "Título"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_state__open
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_search
+msgid "To answer"
+msgstr "Por responder"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_state__to_measure
+msgid "To measure"
+msgstr "Por medir"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_state__draft
+msgid "To prepare"
+msgstr "Por preparar"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_allocation_view_list
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_entry_view_list
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_list
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Total"
+msgstr "Total"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_name
+msgid "Trade / stage"
+msgstr "Especialidad / etapa"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_method__transfer
+msgid "Transfer"
+msgstr "Transferencia"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_category__transport
+msgid "Transport, equipment & tools"
+msgstr "Transporte, equipos y herramientas"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_line_type
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_opening_type
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+msgid "Type"
+msgstr "Tipo"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__activity_exception_decoration
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción registrada."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_unit_cost
+msgid "Unit cost"
+msgstr "Costo unitario"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_unit_price
+msgid "Unit price"
+msgstr "Precio unitario"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_list
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
+msgid "Units"
+msgstr "Unidades"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_cost_entry__x_payment_state__unpaid
+msgid "Unpaid"
+msgstr "Sin pagar"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_update_view_form
+msgid "Unpublish"
+msgstr "Dejar de publicar"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_punch_item__x_priority__2
+msgid "Urgent"
+msgstr "Urgente"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_progress.py:0
+msgid "Use the Publish button to share an update with the client."
+msgstr "Use el botón Publicar para compartir una novedad con el cliente."
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
+msgstr ""
+"Use estas palabras clave en el título para configurar nuevas tareas:\n"
+"\n"
+"            #tags Asigna etiquetas a la tarea\n"
+"            @user Asigna la tarea a un usuario\n"
+"            ! Asigna a la tarea prioridad media\n"
+"            !! Asigna a la tarea prioridad alta\n"
+"            !!! Asigna a la tarea prioridad urgente\n"
+"\n"
+"            Asegúrese de usar el formato y el orden correctos, p. ej. Improve the configuration screen #feature #v16 @Mitchell !"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "Value"
+msgstr "Valor"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_partner_id
+msgid "Vendor / person"
+msgstr "Proveedor / persona"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form_quick
+msgid "W01"
+msgstr "W01"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__x_code
+msgid "W01, D03, E01…"
+msgstr "W01, D03, E01…"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Warranties"
+msgstr "Garantías"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__ir_attachment__x_swd_doc_type__warranty
+msgid "Warranty / manual"
+msgstr "Garantía / manual"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_warranty_start
+msgid "Warranty starts"
+msgstr "Inicio de garantía"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_chk_waterproofing
+msgid "Waterproofing"
+msgstr "Impermeabilización"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__website_message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__website_message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__website_message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_permit__website_message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__website_message_ids
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_cost_entry__website_message_ids
+#: model:ir.model.fields,help:swd_operations.field_swd_labor_line__website_message_ids
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__website_message_ids
+#: model:ir.model.fields,help:swd_operations.field_swd_permit__website_message_ids
+#: model:ir.model.fields,help:swd_operations.field_swd_punch_item__website_message_ids
+#: model:ir.model.fields,help:swd_operations.field_swd_trade_progress__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_week
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_search
+msgid "Week"
+msgstr "Semana"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+msgid "Weekly Labor Report"
+msgstr "Informe semanal de mano de obra"
+
+#. module: swd_operations
+#: model:ir.actions.act_window,name:swd_operations.action_swd_labor_line
+#: model:ir.ui.menu,name:swd_operations.menu_swd_labor
+msgid "Weekly labor"
+msgstr "Mano de obra semanal"
+
+#. module: swd_operations
+#: model:ir.actions.report,name:swd_operations.action_report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_pivot
+msgid "Weekly labor report"
+msgstr "Informe semanal de mano de obra"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_weight
+msgid "Weight"
+msgstr "Peso"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_physical_progress
+msgid "Weighted progress %"
+msgstr "Avance ponderado %"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_permit_view_form
+msgid "What the authority answered or asked to correct…"
+msgstr "Qué respondió la autoridad o qué pidió corregir…"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_update_view_form
+msgid "What the client should know. Explain blockers without promising dates."
+msgstr ""
+"Lo que el cliente debe saber. Explique los bloqueos sin prometer fechas."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_form
+msgid "What the client wrote"
+msgstr "Lo que escribió el cliente"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_width_estimated
+msgid "Width est. (in)"
+msgstr "Ancho est. (pulg.)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_width_verified
+msgid "Width verified (in)"
+msgstr "Ancho verificado (pulg.)"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__window
+msgid "Window"
+msgstr "Ventana"
+
+#. module: swd_operations
+#: model:product.template,name:swd_operations.product_swd_opening_unit_product_template
+msgid "Window / Door Unit (per opening)"
+msgstr "Unidad de ventana / puerta (por apertura)"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_kind__opening
+msgid "Window / door"
+msgstr "Ventana / puerta"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_product_product__x_is_swd_system
+#: model:ir.model.fields,field_description:swd_operations.field_product_template__x_is_swd_system
+msgid "Window / door system"
+msgstr "Sistema de ventana / puerta"
+
+#. module: swd_operations
+#: model:ir.model.fields.selection,name:swd_operations.selection__swd_labor_line__x_line_type__work
+msgid "Work"
+msgstr "Trabajo"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid ""
+"Work can be complete while documents or the final balance are still pending."
+msgstr ""
+"El trabajo puede estar completo mientras los documentos o el saldo final "
+"siguen pendientes."
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_employee_id
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_search
+msgid "Worker"
+msgstr "Trabajador"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+msgid "Workmanship"
+msgstr "Calidad de la ejecución"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_warranty_labor_years
+msgid "Workmanship warranty (years)"
+msgstr "Garantía de mano de obra (años)"
+
+#. module: swd_operations
+#: model:ir.model.fields,field_description:swd_operations.field_project_project__x_warranty_labor_end
+msgid "Workmanship warranty until"
+msgstr "Garantía de mano de obra hasta"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_client_note.py:0
+msgid "Write the reply before sending it."
+msgstr "Escriba la respuesta antes de enviarla."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_form_quick
+msgid "XO"
+msgstr "XO"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_product_product__x_swd_configurations
+#: model:ir.model.fields,help:swd_operations.field_product_template__x_swd_configurations
+msgid "XO / OX / XX, single leaf…"
+msgstr "XO / OX / XX, hoja sencilla…"
+
+#. module: swd_operations
+#: model:ir.model.fields,help:swd_operations.field_swd_opening__x_configuration
+msgid "XO, OX, 1 LITE…"
+msgstr "XO, OX, 1 LITE…"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/swd_labor_line.py:0
+msgid "You are not allowed to approve or pay labor."
+msgstr "No tiene permiso para aprobar o pagar mano de obra."
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+msgid "id"
+msgstr "id"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+msgid "in_invoice"
+msgstr "in_invoice"
+
+#. module: swd_operations
+#. odoo-python
+#: code:addons/swd_operations/models/project_project.py:0
+msgid "move_type"
+msgstr "move_type"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+msgid "· never shared with clients"
+msgstr "· nunca se comparte con los clientes"

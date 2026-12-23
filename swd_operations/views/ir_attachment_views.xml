@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_attachment_view_list_swd" model="ir.ui.view">
+        <field name="name">ir.attachment.list.swd</field>
+        <field name="model">ir.attachment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list decoration-success="x_swd_published">
+                <field name="name"/>
+                <field name="x_swd_title" optional="show"/>
+                <field name="x_swd_doc_type"/>
+                <field name="x_swd_project_id"/>
+                <field name="x_swd_doc_date"/>
+                <field name="res_model" optional="hide"/>
+                <field name="create_date" optional="hide"/>
+                <field name="x_swd_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="ir_attachment_view_form_swd" model="ir.ui.view">
+        <field name="name">ir.attachment.form.swd</field>
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="base.view_attachment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Construction">
+                    <field name="x_swd_project_id"/>
+                    <field name="x_swd_doc_type"/>
+                    <field name="x_swd_title"/>
+                    <field name="x_swd_doc_date"/>
+                    <field name="x_swd_published" widget="boolean_toggle"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_swd_document" model="ir.actions.act_window">
+        <field name="name">Project documents</field>
+        <field name="res_model">ir.attachment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_swd_project_id', '!=', False)]</field>
+        <field name="view_id" ref="ir_attachment_view_list_swd"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Documents linked to projects</p>
+            <p>Only documents explicitly published are visible to the client. Supplier costs, payroll and internal notes never are.</p>
+        </field>
+    </record>
+</odoo>

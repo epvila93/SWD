@@ -1,0 +1,112 @@
+// Consola de oficina con el mismo lenguaje visual del portal (Carbon): superficies planas,
+// esquinas rectas y color solo cuando significa algo. El modo oscuro cambia las variables.
+.o_swd_console {
+    --swd-bg: #ECF2F1;
+    --swd-layer: #FFFFFF;
+    --swd-hover: #F1F6F5;
+    --swd-line: #DCE6E4;
+    --swd-text: #12211F;
+    --swd-text-2: #435C57;
+    --swd-link: #0E6F63;
+    --swd-warn: #F1C21B;
+    --swd-danger: #DA1E28;
+    --swd-tag: #E1EAE8;
+    --swd-fill-paid: #7FD3C4;
+    --swd-deep: #092C27;
+    --swd-brand: #0E6F63;
+    --swd-danger-bg: #FFF1F1;
+    --swd-warn-bg: #FCF4D6;
+    --swd-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+    padding: 24px 24px 64px;
+    background: var(--swd-bg);
+    color: var(--swd-text);
+    height: 100%;
+    overflow: auto;
+    // La misma letra que el resto de Odoo: la consola no es una página aparte
+    font-family: inherit;
+
+    h2 { font-size: 28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; margin: 0; }
+    .table { --table-bg: transparent; --table-color: var(--swd-text); --table-hover-bg: var(--swd-hover); --table-hover-color: var(--swd-text); }
+}
+.o_swd_head { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.o_swd_quick {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    .btn-secondary { background: var(--swd-layer); color: var(--swd-text); border-color: var(--swd-line); &:hover { background: var(--swd-hover); border-color: var(--swd-link); } }
+    .btn-primary { background: var(--swd-brand); border-color: var(--swd-brand); color: #FFFFFF; &:hover { filter: brightness(.88); } }
+}
+.o_swd_sub { color: var(--swd-text-2); font-size: 12px; }
+.o_swd_num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+// Un total y sus partes; la barra usa los mismos colores que la leyenda
+.o_swd_statement {
+    display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.3fr); gap: 16px 48px; align-items: end; padding: 32px;
+    &.o_swd_card { background: var(--swd-deep); color: #F3F9F8; }
+    .o_swd_sub, dt { color: #BCD2CE; }
+    h3 { margin: 0; font-weight: 400; }
+    .is_paid { background: var(--swd-fill-paid); }
+    .is_due { background: var(--swd-warn); }
+    .is_rest { background: rgba(255, 255, 255, .22); }
+}
+.o_swd_total { font-size: 42px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.o_swd_stack { display: flex; gap: 2px; height: 12px; margin-top: 16px; border-radius: 6px; overflow: hidden; }
+.o_swd_legend {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin: 0;
+    dt { display: flex; align-items: center; gap: 8px; font-weight: 400; i { flex: none; width: 10px; height: 10px; border-radius: 2px; } }
+    dd { margin: 4px 0 0; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .o_swd_alert .o_swd_sub { color: #FFB3B8; font-weight: 600; }
+}
+
+.o_swd_card { background: var(--swd-layer); margin-bottom: 16px; border-radius: 6px; overflow: hidden; }
+.o_swd_card_h { padding: 16px; h3 { margin: 0; font-size: 16px; font-weight: 600; } }
+.o_swd_empty { padding: 24px 16px; color: var(--swd-text-2); }
+
+.o_swd_todo {
+    display: flex; align-items: center; gap: 16px; width: 100%; min-height: 48px; padding: 8px 16px;
+    background: none; border: 0; border-top: 1px solid var(--swd-line); color: inherit; text-align: left;
+    transition: background-color .15s ease;
+    .fa { color: var(--swd-text-2); transition: transform .15s var(--swd-ease-out); }
+    &:hover:not(:disabled) .fa { transform: translateX(3px); }
+    &:hover:not(:disabled) { background: var(--swd-hover); }
+    &:focus-visible { outline: 2px solid var(--swd-link); outline-offset: -2px; }
+    &.o_swd_todo_danger .o_swd_todo_count { background: var(--swd-danger-bg); color: var(--swd-danger); }
+    &.o_swd_todo_warning .o_swd_todo_count { background: var(--swd-warn-bg); }
+}
+.o_swd_todo_count { flex: none; display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 4px; background: var(--swd-tag); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.o_swd_urgent { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--swd-danger); }
+.o_swd_quick .btn { transition: transform .15s var(--swd-ease-out); &:active { transform: scale(.98); } }
+.o_swd_todo_text { flex: 1; min-width: 0; b { font-weight: 600; display: block; } small { color: var(--swd-text-2); font-size: 12px; } }
+.o_swd_todo_amount { font-variant-numeric: tabular-nums; }
+
+.o_swd_projects {
+    th { font-size: 12px; font-weight: 600; color: var(--swd-text-2); white-space: nowrap; }
+    th, td { padding: 12px 16px; border-color: var(--swd-line); vertical-align: middle; }
+    td:first-child { min-width: 220px; }
+}
+.o_swd_bar_col { width: 150px; }
+.o_swd_row { cursor: pointer; }
+.o_swd_link {
+    background: none; border: 0; padding: 0; color: inherit; font-weight: 600; text-align: left;
+    &:hover { color: var(--swd-link); text-decoration: underline; }
+}
+.o_swd_tag { display: inline-block; padding: 2px 8px; border-radius: 12px; background: var(--swd-tag); font-size: 12px; white-space: nowrap; }
+
+// Tableta: sin la columna de cobrado, que se deduce de valor y saldo, la tabla cabe sin desplazarla.
+@media (max-width: 991px) {
+    .o_swd_statement { grid-template-columns: minmax(0, 1fr); }
+    .o_swd_projects { th, td { padding: 12px 8px; &:nth-child(4), &:nth-child(7) { display: none; } } }
+    .o_swd_bar_col { width: 110px; }
+}
+@media (max-width: 767px) {
+    .o_swd_console { padding: 16px 16px 48px; }
+    .o_swd_quick { width: 100%; .btn { flex: 1 1 45%; min-height: 44px; } }
+    .o_swd_statement { padding: 16px; }
+    .o_swd_total { font-size: 32px; }
+    .o_swd_legend { grid-template-columns: minmax(0, 1fr); > div { display: grid; grid-template-columns: 1fr auto; } dd { margin: 0; font-size: 16px; } }
+    // En el teléfono basta el aviso: el detalle se ve al abrirlo.
+    .o_swd_todo_text small { display: none; }
+    // Proyecto, saldo y pagado: lo que se consulta de pie en la obra. El resto está en la ficha.
+    .o_swd_projects { th, td { &:nth-child(2), &:nth-child(3), &:nth-child(4), &:nth-child(7) { display: none; } } td:first-child { min-width: 0; } }
+    .o_swd_bar_col { width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .o_swd_todo, .o_swd_todo .fa, .o_swd_quick .btn { transition: none; } }

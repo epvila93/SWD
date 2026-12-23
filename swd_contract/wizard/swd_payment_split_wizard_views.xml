@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_payment_split_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.payment.split.wizard.form</field>
+        <field name="model">swd.payment.split.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record payment">
+                <p class="text-muted">One bank movement is recorded once. Splitting it across agreements never creates new income;
+                    anything not applied stays as unapplied cash until the client confirms its purpose.</p>
+                <group name="payment">
+                    <group name="payment_left">
+                        <field name="x_project_id"/>
+                        <field name="x_date"/>
+                        <field name="x_method"/>
+                        <field name="x_reference"/>
+                    </group>
+                    <group name="payment_right">
+                        <field name="x_amount"/>
+                        <field name="x_cash_state"/>
+                        <field name="x_currency_id" invisible="1"/>
+                        <field name="x_allocated"/>
+                        <field name="x_unapplied" decoration-danger="x_unapplied &lt; 0"/>
+                    </group>
+                </group>
+                <field name="x_line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="x_agreement"/>
+                        <field name="x_milestone_id" force_save="1"/>
+                        <field name="x_remaining" sum="Balance"/>
+                        <field name="x_full" widget="boolean_toggle"/>
+                        <field name="x_full_applied" column_invisible="1"/>
+                        <field name="x_amount" sum="Applied"/>
+                        <field name="x_currency_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_confirm" type="object" string="Record payment" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_swd_payment_split_wizard" model="ir.actions.act_window">
+        <field name="name">Record payment</field>
+        <field name="res_model">swd.payment.split.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

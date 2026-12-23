@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_client_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.client.wizard.form</field>
+        <field name="model">swd.client.wizard</field>
+        <field name="arch" type="xml">
+            <form string="New client">
+                <group>
+                    <field name="x_name" placeholder="SP19 Holdings, LLC"/>
+                    <field name="x_is_company"/>
+                    <field name="x_contact_name" invisible="not x_is_company"/>
+                    <field name="x_phone" widget="phone"/>
+                    <field name="x_email" widget="email"/>
+                    <field name="x_lang"/>
+                    <field name="x_email_docs" invisible="not x_email"/>
+                </group>
+                <footer>
+                    <button name="action_save_and_project" type="object" string="Save and create project" class="btn-primary"/>
+                    <button name="action_save" type="object" string="Save client"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_client_wizard" model="ir.actions.act_window">
+        <field name="name">New client</field>
+        <field name="res_model">swd.client.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="swd_project_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.project.wizard.form</field>
+        <field name="model">swd.project.wizard</field>
+        <field name="arch" type="xml">
+            <form string="New project">
+                <group>
+                    <group string="Client and work">
+                        <field name="x_partner_id" context="{'default_x_swd_role': 'client'}"/>
+                        <field name="x_name" placeholder="Ocean Ridge Duplex — Impact windows"/>
+                        <field name="x_project_type"/>
+                        <field name="x_target_date"/>
+                        <field name="x_permit_authority"/>
+                    </group>
+                    <group string="Property">
+                        <field name="x_has_properties" invisible="1"/>
+                        <field name="x_property_id" invisible="not x_has_properties" placeholder="Leave empty for a new address"
+                               options="{'no_create': True}"/>
+                        <field name="x_street" invisible="x_property_id" required="not x_property_id"/>
+                        <field name="x_unit" invisible="x_property_id"/>
+                        <field name="x_city" invisible="x_property_id"/>
+                        <field name="x_state_id" invisible="x_property_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="x_zip" invisible="x_property_id"/>
+                        <field name="x_property_type" invisible="x_property_id"/>
+                    </group>
+                </group>
+                <group string="Contract (optional, you can add it later)">
+                    <group>
+                        <field name="x_currency_id" invisible="1"/>
+                        <field name="x_amount"/>
+                        <field name="x_template_id" invisible="not x_amount" required="x_amount" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="x_business_days" invisible="not x_amount"/>
+                        <field name="x_portal_access" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <p class="text-muted small">The contract is created as a draft. Nothing is sent to the client yet.</p>
+                <footer>
+                    <button name="action_create_project" type="object" string="Create project" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_swd_project_wizard" model="ir.actions.act_window">
+        <field name="name">New project</field>
+        <field name="res_model">swd.project.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- "Nuevo" en la lista abre el diálogo corto en lugar del formulario completo. -->
+    <record id="swd_project_view_list_new" model="ir.ui.view">
+        <field name="name">project.project.swd.list.new</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="swd_base.swd_project_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="create">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='x_code']" position="before">
+                <header>
+                    <button name="%(action_swd_project_wizard)d" type="action" string="New project" class="btn-primary"
+                            display="always" groups="swd_base.group_swd_sales"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+    <record id="swd_project_view_form_new" model="ir.ui.view">
+        <field name="name">project.project.swd.form.new</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="swd_base.swd_project_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">0</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

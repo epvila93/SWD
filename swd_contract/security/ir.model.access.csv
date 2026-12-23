@@ -1,0 +1,40 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_swd_contract_site,swd.contract site,model_swd_contract,swd_base.group_swd_site_manager,1,0,0,0
+access_swd_contract_sales,swd.contract sales,model_swd_contract,swd_base.group_swd_sales,1,1,1,1
+access_swd_contract_accounting,swd.contract accounting,model_swd_contract,swd_base.group_swd_accounting,1,0,0,0
+access_swd_contract_line_site,swd.contract.line site,model_swd_contract_line,swd_base.group_swd_site_manager,1,0,0,0
+access_swd_contract_line_sales,swd.contract.line sales,model_swd_contract_line,swd_base.group_swd_sales,1,1,1,1
+access_swd_contract_line_accounting,swd.contract.line accounting,model_swd_contract_line,swd_base.group_swd_accounting,1,0,0,0
+access_swd_document_version_site,swd.document.version site,model_swd_document_version,swd_base.group_swd_site_manager,1,0,0,0
+access_swd_document_version_sales,swd.document.version sales,model_swd_document_version,swd_base.group_swd_sales,1,0,0,0
+access_swd_document_version_accounting,swd.document.version accounting,model_swd_document_version,swd_base.group_swd_accounting,1,0,0,0
+access_swd_change_order_site,swd.change.order site,model_swd_change_order,swd_base.group_swd_site_manager,1,0,0,0
+access_swd_change_order_sales,swd.change.order sales,model_swd_change_order,swd_base.group_swd_sales,1,1,1,1
+access_swd_change_order_accounting,swd.change.order accounting,model_swd_change_order,swd_base.group_swd_accounting,1,0,0,0
+access_swd_change_order_line_site,swd.change.order.line site,model_swd_change_order_line,swd_base.group_swd_site_manager,1,0,0,0
+access_swd_change_order_line_sales,swd.change.order.line sales,model_swd_change_order_line,swd_base.group_swd_sales,1,1,1,1
+access_swd_change_order_line_accounting,swd.change.order.line accounting,model_swd_change_order_line,swd_base.group_swd_accounting,1,0,0,0
+access_swd_adjustment_sales,swd.adjustment sales,model_swd_adjustment,swd_base.group_swd_sales,1,1,1,0
+access_swd_adjustment_accounting,swd.adjustment accounting,model_swd_adjustment,swd_base.group_swd_accounting,1,0,0,0
+access_swd_adjustment_manager,swd.adjustment manager,model_swd_adjustment,swd_base.group_swd_manager,1,1,1,1
+access_swd_milestone_site,swd.milestone site,model_swd_milestone,swd_base.group_swd_site_manager,1,1,0,0
+access_swd_milestone_sales,swd.milestone sales,model_swd_milestone,swd_base.group_swd_sales,1,1,1,1
+access_swd_milestone_accounting,swd.milestone accounting,model_swd_milestone,swd_base.group_swd_accounting,1,1,0,0
+access_swd_terms_template_user,swd.terms.template user,model_swd_terms_template,swd_base.group_swd_sales,1,0,0,0
+access_swd_terms_template_manager,swd.terms.template manager,model_swd_terms_template,swd_base.group_swd_manager,1,1,1,1
+access_swd_terms_template_ms_user,swd.terms.template.milestone user,model_swd_terms_template_milestone,swd_base.group_swd_sales,1,0,0,0
+access_swd_terms_template_ms_manager,swd.terms.template.milestone manager,model_swd_terms_template_milestone,swd_base.group_swd_manager,1,1,1,1
+access_swd_payment_allocation_sales,swd.payment.allocation sales,model_swd_payment_allocation,swd_base.group_swd_sales,1,0,0,0
+access_swd_payment_allocation_accounting,swd.payment.allocation accounting,model_swd_payment_allocation,swd_base.group_swd_accounting,1,1,1,1
+access_swd_invoice_wizard,swd.invoice.wizard,model_swd_invoice_wizard,swd_base.group_swd_accounting,1,1,1,1
+access_swd_invoice_wizard_line,swd.invoice.wizard.line,model_swd_invoice_wizard_line,swd_base.group_swd_accounting,1,1,1,1
+access_swd_sign_wizard,swd.sign.wizard,model_swd_sign_wizard,swd_base.group_swd_sales,1,1,1,1
+access_swd_reason_wizard_sales,swd.reason.wizard sales,model_swd_reason_wizard,swd_base.group_swd_sales,1,1,1,1
+access_swd_reason_wizard_accounting,swd.reason.wizard accounting,model_swd_reason_wizard,swd_base.group_swd_accounting,1,1,1,1
+access_swd_payment_split_wizard,swd.payment.split.wizard,model_swd_payment_split_wizard,swd_base.group_swd_accounting,1,1,1,1
+access_swd_payment_split_wizard_line,swd.payment.split.wizard.line,model_swd_payment_split_wizard_line,swd_base.group_swd_accounting,1,1,1,1
+access_swd_client_wizard,swd.client.wizard,model_swd_client_wizard,swd_base.group_swd_sales,1,1,1,1
+access_swd_project_wizard,swd.project.wizard,model_swd_project_wizard,swd_base.group_swd_sales,1,1,1,1
+access_swd_estimate_wizard,swd.estimate.wizard,model_swd_estimate_wizard,swd_base.group_swd_sales,1,1,1,1
+access_swd_extra_wizard,swd.extra.wizard,model_swd_extra_wizard,swd_base.group_swd_sales,1,1,1,1
+access_swd_extra_wizard_line,swd.extra.wizard.line,model_swd_extra_wizard_line,swd_base.group_swd_sales,1,1,1,1

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_swd" name="Construction projects" inherit_id="portal.portal_my_home" priority="20">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/swd_base/static/description/icon.png'"/>
+                <t t-set="title">My construction projects</t>
+                <t t-set="text">Contracts, change orders, payments and progress</t>
+                <t t-set="url" t-value="'/my/swd?all=1'"/>
+                <t t-set="placeholder_count" t-value="'swd_count'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

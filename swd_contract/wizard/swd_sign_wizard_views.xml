@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_sign_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.sign.wizard.form</field>
+        <field name="model">swd.sign.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record signature">
+                <p class="text-muted">Use this when the client signed on paper or confirmed by email. The signed document is kept as evidence.</p>
+                <group>
+                    <field name="x_res_model" invisible="1"/>
+                    <field name="x_res_id" invisible="1"/>
+                    <field name="x_signer_name"/>
+                    <field name="x_signer_partner_id"/>
+                    <field name="x_channel"/>
+                    <field name="x_evidence" filename="x_evidence_name"/>
+                    <field name="x_evidence_name" invisible="1"/>
+                    <field name="x_signature" widget="signature"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm signature" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

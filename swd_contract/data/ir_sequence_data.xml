@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_swd_contract" model="ir.sequence">
+        <field name="name">SWD Contract</field>
+        <field name="code">swd.contract</field>
+        <field name="prefix">CT-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_swd_estimate" model="ir.sequence">
+        <field name="name">SWD Estimate</field>
+        <field name="code">swd.estimate</field>
+        <field name="prefix">EST-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_swd_change_order" model="ir.sequence">
+        <field name="name">SWD Change Order</field>
+        <field name="code">swd.change.order</field>
+        <field name="prefix">CO-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

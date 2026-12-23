@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- SAMPLE texts: replace them with the company-approved wording. The system never invents legal terms. -->
+    <record id="terms_template_404020" model="swd.terms.template">
+        <field name="x_name">Windows &amp; Doors — 40 / 40 / 20</field>
+        <field name="x_sequence">10</field>
+        <field name="x_scope_html"><![CDATA[<ul><li>Removal and disposal of existing windows and doors.</li><li>Opening preparation and installation of impact-rated units per approved product approvals.</li><li>Waterproofing at perimeter and sill per manufacturer instructions.</li></ul>]]></field>
+        <field name="x_exclusions_html"><![CDATA[<p><b>SAMPLE — replace with approved text.</b></p><ul><li>Concealed conditions, rot or damage not visible before demolition.</li><li>Structural changes not included in this agreement.</li><li>Painting, electrical or finishes unless listed in the scope.</li></ul>]]></field>
+        <field name="x_warranty_html"><![CDATA[<p><b>SAMPLE.</b> Manufacturer warranty per manufacturer terms. Installation workmanship warranty as stated in the signed agreement.</p>]]></field>
+        <field name="x_terms_html"><![CDATA[<p><b>SAMPLE.</b> Invoices are due within 3 business days of billing. Changes to the scope require a written change order signed by both parties.</p>]]></field>
+    </record>
+    <record id="terms_template_404020_m1" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_404020"/>
+        <field name="x_sequence">1</field><field name="x_name">Deposit at signing</field><field name="x_percent">40</field>
+        <field name="x_trigger_type">signing</field><field name="x_trigger_note">Released upon contract execution</field>
+    </record>
+    <record id="terms_template_404020_m2" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_404020"/>
+        <field name="x_sequence">2</field><field name="x_name">Product delivery</field><field name="x_percent">40</field>
+        <field name="x_trigger_type">delivery</field><field name="x_trigger_note">Triggers on actual delivery to the site, not on a calendar date</field>
+    </record>
+    <record id="terms_template_404020_m3" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_404020"/>
+        <field name="x_sequence">3</field><field name="x_name">Completion</field><field name="x_percent">20</field>
+        <field name="x_trigger_type">completion</field><field name="x_trigger_note">Installation complete and final inspection approved</field>
+    </record>
+
+    <record id="terms_template_envelope" model="swd.terms.template">
+        <field name="x_name">Exterior Envelope — 30 / 15 / 15 / 15 / 15 / 10</field>
+        <field name="x_sequence">20</field>
+        <field name="x_exclusions_html"><![CDATA[<p><b>SAMPLE — replace with approved text.</b> Concealed conditions are documented with photos within 2 business days and a written change order within 5.</p>]]></field>
+        <field name="x_terms_html"><![CDATA[<p><b>SAMPLE.</b> The final payment functions as retention. Change order markup is capped at 15% of direct cost, combined overhead and profit.</p>]]></field>
+    </record>
+    <record id="terms_template_envelope_m1" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_envelope"/><field name="x_sequence">1</field>
+        <field name="x_name">Initial deposit at signing</field><field name="x_percent">30</field><field name="x_trigger_type">signing</field>
+        <field name="x_trigger_note">Mobilization, engineer and architect retainers, permit fees, initial labor</field>
+    </record>
+    <record id="terms_template_envelope_m2" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_envelope"/><field name="x_sequence">2</field>
+        <field name="x_name">Permit issuance</field><field name="x_percent">15</field><field name="x_trigger_type">permit</field>
+        <field name="x_trigger_note">Released against supplier POs, wire confirmations and permit receipt</field>
+    </record>
+    <record id="terms_template_envelope_m3" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_envelope"/><field name="x_sequence">3</field>
+        <field name="x_name">Window and door delivery to site</field><field name="x_percent">15</field><field name="x_trigger_type">delivery</field>
+        <field name="x_trigger_note">Triggers on actual delivery, not a calendar date</field>
+    </record>
+    <record id="terms_template_envelope_m4" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_envelope"/><field name="x_sequence">4</field>
+        <field name="x_name">Commencement of stucco and painting</field><field name="x_percent">15</field><field name="x_trigger_type">progress</field>
+    </record>
+    <record id="terms_template_envelope_m5" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_envelope"/><field name="x_sequence">5</field>
+        <field name="x_name">Substantial completion</field><field name="x_percent">15</field><field name="x_trigger_type">completion</field>
+        <field name="x_trigger_note">All trades installed and operational</field>
+    </record>
+    <record id="terms_template_envelope_m6" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_envelope"/><field name="x_sequence">6</field>
+        <field name="x_name">Final payment (retention)</field><field name="x_percent">10</field><field name="x_trigger_type">punch_list</field>
+        <field name="x_trigger_note">Within 15 business days of punch list completion and final inspection approval</field>
+        <field name="x_due_days">15</field><field name="x_due_business_days" eval="True"/>
+    </record>
+
+    <record id="terms_template_503515" model="swd.terms.template">
+        <field name="x_name">Condominium — 50 / 35 / 15</field>
+        <field name="x_sequence">30</field>
+    </record>
+    <record id="terms_template_503515_m1" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_503515"/><field name="x_sequence">1</field>
+        <field name="x_name">Deposit — association approval and ordering</field><field name="x_percent">50</field><field name="x_trigger_type">signing</field>
+    </record>
+    <record id="terms_template_503515_m2" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_503515"/><field name="x_sequence">2</field>
+        <field name="x_name">Delivery and installation start</field><field name="x_percent">35</field><field name="x_trigger_type">installation_start</field>
+    </record>
+    <record id="terms_template_503515_m3" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_503515"/><field name="x_sequence">3</field>
+        <field name="x_name">Final inspection</field><field name="x_percent">15</field><field name="x_trigger_type">inspection</field>
+    </record>
+
+    <record id="terms_template_304030" model="swd.terms.template">
+        <field name="x_name">Construction — 30 / 40 / 30</field>
+        <field name="x_sequence">40</field>
+    </record>
+    <record id="terms_template_304030_m1" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_304030"/><field name="x_sequence">1</field>
+        <field name="x_name">Deposit</field><field name="x_percent">30</field><field name="x_trigger_type">signing</field>
+    </record>
+    <record id="terms_template_304030_m2" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_304030"/><field name="x_sequence">2</field>
+        <field name="x_name">Progress</field><field name="x_percent">40</field><field name="x_trigger_type">progress</field>
+    </record>
+    <record id="terms_template_304030_m3" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_304030"/><field name="x_sequence">3</field>
+        <field name="x_name">Completion</field><field name="x_percent">30</field><field name="x_trigger_type">completion</field>
+    </record>
+
+    <record id="terms_template_5050" model="swd.terms.template">
+        <field name="x_name">Deposit and Completion — 50 / 50</field>
+        <field name="x_sequence">50</field>
+    </record>
+    <record id="terms_template_5050_m1" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_5050"/><field name="x_sequence">1</field>
+        <field name="x_name">Deposit</field><field name="x_percent">50</field><field name="x_trigger_type">signing</field>
+    </record>
+    <record id="terms_template_5050_m2" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_5050"/><field name="x_sequence">2</field>
+        <field name="x_name">Final payment</field><field name="x_percent">50</field><field name="x_trigger_type">completion</field>
+    </record>
+
+    <record id="terms_template_100" model="swd.terms.template">
+        <field name="x_name">Single Payment on Completion — 100</field>
+        <field name="x_sequence">60</field>
+    </record>
+    <record id="terms_template_100_m1" model="swd.terms.template.milestone">
+        <field name="x_template_id" ref="terms_template_100"/><field name="x_sequence">1</field>
+        <field name="x_name">Upon completion</field><field name="x_percent">100</field><field name="x_trigger_type">completion</field>
+    </record>
+</odoo>

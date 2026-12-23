@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_swd_payment_receipt" model="ir.actions.report">
+        <field name="name">Payment receipt (Construction)</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">swd_contract.report_swd_payment_receipt</field>
+        <field name="report_file">swd_contract.report_swd_payment_receipt</field>
+        <field name="print_report_name">'Receipt - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_swd_payment_receipt_document">
+        <t t-call="web.external_layout">
+            <t t-set="company" t-value="doc.company_id"/>
+            <t t-call="swd_contract.swd_doc_style"/>
+            <div class="page swd-doc">
+                <div class="swd-band">
+                    <h2>Payment Receipt <t t-out="doc.name"/></h2>
+                    <div class="swd-meta">Received <t t-out="doc.date" t-options="{'widget': 'date'}"/> ·
+                        <t t-out="dict(doc._fields['x_swd_method'].selection).get(doc.x_swd_method)"/>
+                        <t t-if="doc.x_project_id"> · <t t-out="doc.x_project_id.display_name"/></t></div>
+                </div>
+                <p>Received from <b t-out="doc.partner_id.name"/> the amount of
+                    <b t-out="doc.amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>.</p>
+                <p t-if="doc.x_cash_state != 'confirmed'" class="swd-tag wait">Pending verification — not yet confirmed as received</p>
+                <div class="swd-sec"><h4>Concepts covered</h4>
+                    <table class="swd-t">
+                        <thead><tr><th>Concept</th><th class="num">Applied</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="doc.x_allocation_ids.filtered(lambda a: a.x_state == 'active')" t-as="alloc">
+                                <td t-out="alloc._swd_concept()"/>
+                                <td class="num" t-out="alloc.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                            </tr>
+                            <tr t-if="doc.x_unapplied_amount &gt; 0.005">
+                                <td><i>Received, not yet applied</i></td>
+                                <td class="num" t-out="doc.x_unapplied_amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                            </tr>
+                        </tbody>
+                        <tfoot><tr><td>Total received</td>
+                            <td class="num" t-out="doc.amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr></tfoot>
+                    </table>
+                    <p class="swd-note">One payment, distributed across the concepts above. Distribution does not create additional income.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_swd_payment_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="swd_contract.report_swd_payment_receipt_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

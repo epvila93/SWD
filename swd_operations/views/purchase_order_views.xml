@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_view_form_swd" model="ir.ui.view">
+        <field name="name">purchase.order.form.swd</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="x_project_id"/>
+                <field name="x_contract_id" invisible="not x_project_id"/>
+                <field name="x_external_ref"/>
+                <field name="x_supplier_revision"/>
+                <field name="x_promised_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_swd_purchase" model="ir.actions.act_window">
+        <field name="name">Supplier orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_project_id', '!=', False)]</field>
+    </record>
+</odoo>

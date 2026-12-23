@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_product_catalog_view_list" model="ir.ui.view">
+        <field name="name">product.template.swd.catalog.list</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="default_code" string="Model"/>
+                <field name="name" string="Name"/>
+                <field name="x_swd_configurations"/>
+                <field name="x_swd_manufacturer_id"/>
+                <field name="x_swd_approval_ref"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="cost_currency_id" column_invisible="1"/>
+                <field name="standard_price" string="Reference cost" widget="monetary" options="{'currency_field': 'cost_currency_id'}"/>
+                <field name="list_price" string="Sales price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_product_catalog_view_search" model="ir.ui.view">
+        <field name="name">product.template.swd.catalog.search</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('default_code', 'ilike', self)]"/>
+                <field name="x_swd_manufacturer_id"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_swd_product_catalog" model="ir.actions.act_window">
+        <field name="name">Product catalog</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="swd_product_catalog_view_list"/>
+        <field name="search_view_id" ref="swd_product_catalog_view_search"/>
+        <field name="domain">[('x_is_swd_system', '=', True)]</field>
+        <field name="context">{'default_x_is_swd_system': True, 'default_type': 'consu'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first window or door system</p>
+            <p>Load a system once. Choosing it on an opening fills in the model, approval, cost and price.</p>
+        </field>
+    </record>
+</odoo>

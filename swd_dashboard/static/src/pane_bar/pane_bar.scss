@@ -1,0 +1,26 @@
+// Barra de avance, igual que la del portal: verde = pagado, azul = avance físico.
+.o_swd_pane_row {
+    --swd-pane-fill: #0E6F63;
+    --swd-pane-amber: #3E7F98;
+    --swd-pane-glass: #DFE9E7;
+    --swd-pane-muted: #525252;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 110px;
+}
+.o_swd_pane_row .o_swd_pane {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    background: var(--swd-pane-glass);
+    border: 0;
+    border-radius: 4px;
+    overflow: hidden;
+
+    i { position: absolute; inset: 0 auto 0 0; display: block; background: var(--swd-pane-fill); }
+    &.o_swd_pane_amber i { background: var(--swd-pane-amber); }
+    &::after { content: none; }
+}
+.o_swd_pane_pct { font-size: 12px; width: 38px; text-align: right; color: var(--swd-pane-muted); font-variant-numeric: tabular-nums; }

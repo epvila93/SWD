@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_payment_allocation_view_list" model="ir.ui.view">
+        <field name="name">swd.payment.allocation.list</field>
+        <field name="model">swd.payment.allocation</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="x_state == 'reversed'">
+                <field name="x_date"/>
+                <field name="x_payment_id"/>
+                <field name="x_partner_id"/>
+                <field name="x_project_id"/>
+                <field name="x_contract_id"/>
+                <field name="x_milestone_id"/>
+                <field name="x_invoice_id" optional="show"/>
+                <field name="x_amount" sum="Total"/>
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_counts" widget="boolean_toggle" optional="show"/>
+                <field name="x_state" widget="badge" width="140px" decoration-muted="x_state == 'reversed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="swd_payment_allocation_view_search" model="ir.ui.view">
+        <field name="name">swd.payment.allocation.search</field>
+        <field name="model">swd.payment.allocation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_payment_id"/>
+                <field name="x_project_id"/>
+                <field name="x_contract_id"/>
+                <filter name="active_alloc" string="Active" domain="[('x_state', '=', 'active')]"/>
+                <filter name="advances" string="Advances (no invoice)" domain="[('x_invoice_id', '=', False)]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_payment" string="Payment" context="{'group_by': 'x_payment_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_swd_payment_allocation" model="ir.actions.act_window">
+        <field name="name">Payment allocations</field>
+        <field name="res_model">swd.payment.allocation</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_active_alloc': 1}</field>
+    </record>
+</odoo>

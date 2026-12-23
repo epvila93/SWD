@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_invoice_wizard_view_form" model="ir.ui.view">
+        <field name="name">swd.invoice.wizard.form</field>
+        <field name="model">swd.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Invoice milestones">
+                <p class="text-muted">
+                    Select the eligible milestones to include. Each line keeps its contract and milestone; a milestone
+                    already invoiced (or reserved by a draft) cannot be billed again.
+                </p>
+                <group>
+                    <group>
+                        <field name="x_project_id" readonly="1"/>
+                        <field name="x_invoice_date"/>
+                        <field name="x_due_days"/>
+                    </group>
+                    <group>
+                        <field name="x_show_contract_balance" widget="boolean_toggle"/>
+                        <field name="x_show_all" widget="boolean_toggle" groups="swd_base.group_swd_manager"/>
+                        <field name="x_exception_reason" invisible="not x_show_all" required="x_show_all"/>
+                        <field name="x_currency_id" invisible="1"/>
+                        <field name="x_total" class="fw-bold"/>
+                    </group>
+                </group>
+                <field name="x_line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="x_include" widget="boolean_toggle"/>
+                        <field name="x_agreement"/>
+                        <field name="x_milestone_id" force_save="1"/>
+                        <field name="x_trigger_note" optional="show"/>
+                        <field name="x_net_amount"/>
+                        <field name="x_invoiced_amount"/>
+                        <field name="x_amount"/>
+                        <field name="x_currency_id" column_invisible="1"/>
+                        <field name="x_state" widget="badge"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_create_invoice" type="object" string="Create draft invoice" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

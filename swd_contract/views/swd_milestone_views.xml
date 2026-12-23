@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="swd_milestone_view_list" model="ir.ui.view">
+        <field name="name">swd.milestone.list</field>
+        <field name="model">swd.milestone</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-success="x_state == 'paid'" decoration-warning="x_state == 'eligible'" decoration-danger="x_state == 'blocked'">
+                <field name="x_project_id"/>
+                <field name="x_agreement_label" string="Agreement"/>
+                <field name="x_name"/>
+                <field name="x_trigger_type" optional="show"/>
+                <field name="x_due_date" optional="show"/>
+                <field name="x_net_amount" sum="Amount"/>
+                <field name="x_invoiced_amount" sum="Invoiced"/>
+                <field name="x_paid_amount" sum="Paid"/>
+                <field name="x_remaining_amount" sum="Remaining"/>
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'paid'"
+                       decoration-warning="x_state in ('eligible', 'partially_invoiced')" decoration-info="x_state in ('invoiced', 'partially_paid')"
+                       decoration-danger="x_state == 'blocked'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="swd_milestone_view_form" model="ir.ui.view">
+        <field name="name">swd.milestone.form</field>
+        <field name="model">swd.milestone</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_condition_met" type="object" string="Condition met" class="btn-primary"
+                            invisible="x_condition_met or not x_is_active"/>
+                    <button name="action_clear_condition" type="object" string="Clear condition" invisible="not x_condition_met"/>
+                    <button name="action_open_exception_wizard" type="object" string="Authorize exception"
+                            invisible="x_state not in ('planned', 'blocked') or not x_is_active" groups="swd_base.group_swd_manager"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="planned,eligible,invoiced,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <field name="x_agreement_label" class="text-muted"/>
+                        <h1><field name="x_name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Amount">
+                            <field name="x_is_active" invisible="1"/>
+                            <field name="x_currency_id" invisible="1"/>
+                            <field name="x_amount_type" readonly="x_is_active"/>
+                            <field name="x_percent" invisible="x_amount_type != 'percent'" readonly="x_is_active"/>
+                            <field name="x_fixed_amount" invisible="x_amount_type != 'fixed'" readonly="x_is_active"/>
+                            <field name="x_amount" readonly="1"/>
+                            <field name="x_adjustment_amount" invisible="not x_adjustment_amount"/>
+                            <field name="x_net_amount" class="fw-bold"/>
+                            <field name="x_invoiced_amount"/>
+                            <field name="x_paid_amount"/>
+                            <field name="x_remaining_amount"/>
+                        </group>
+                        <group string="Release">
+                            <field name="x_trigger_type"/>
+                            <field name="x_trigger_note"/>
+                            <field name="x_planned_date" invisible="x_trigger_type != 'date'"/>
+                            <field name="x_condition_met" widget="boolean_toggle"/>
+                            <field name="x_condition_date"/>
+                            <field name="x_due_days"/>
+                            <field name="x_due_business_days" widget="boolean_toggle"/>
+                            <field name="x_due_date"/>
+                            <field name="x_manual_block" widget="boolean_toggle"/>
+                            <field name="x_block_reason" invisible="not x_manual_block"/>
+                            <field name="x_exception_eligible" widget="boolean_toggle" invisible="not x_exception_eligible"/>
+                            <field name="x_exception_reason" invisible="not x_exception_eligible"/>
+                            <field name="x_exception_user_id" invisible="not x_exception_eligible"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Evidence" name="evidence">
+                            <field name="x_evidence_ids" widget="many2many_binary"/>
+                        </page>
+                        <page string="Invoices" name="invoices">
+                            <field name="x_invoice_line_ids" readonly="1">
+                                <list>
+                                    <field name="move_id"/>
+                                    <field name="date"/>
+                                    <field name="parent_state"/>
+                                    <field name="price_total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payments" name="payments">
+                            <field name="x_allocation_ids" readonly="1">
+                                <list>
+                                    <field name="x_payment_id"/>
+                                    <field name="x_date"/>
+                                    <field name="x_amount"/>
+                                    <field name="x_state"/>
+                                    <field name="x_counts" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_milestone_view_search" model="ir.ui.view">
+        <field name="name">swd.milestone.search</field>
+        <field name="model">swd.milestone</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name"/>
+                <field name="x_project_id"/>
+                <field name="x_contract_id"/>
+                <field name="x_change_order_id"/>
+                <filter name="eligible" string="Eligible, not invoiced" domain="[('x_state', 'in', ('eligible', 'partially_invoiced'))]"/>
+                <filter name="blocked" string="Blocked" domain="[('x_state', '=', 'blocked')]"/>
+                <filter name="open" string="Not paid" domain="[('x_is_active', '=', True), ('x_state', '!=', 'paid')]"/>
+                <filter name="active_obligation" string="Active obligations" domain="[('x_is_active', '=', True)]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_swd_milestone" model="ir.actions.act_window">
+        <field name="name">Payment milestones</field>
+        <field name="res_model">swd.milestone</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_obligation': 1, 'search_default_group_project': 1}</field>
+    </record>
+    <record id="action_swd_milestone_eligible" model="ir.actions.act_window">
+        <field name="name">Ready to invoice</field>
+        <field name="res_model">swd.milestone</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_eligible': 1, 'search_default_group_project': 1}</field>
+    </record>
+</odoo>

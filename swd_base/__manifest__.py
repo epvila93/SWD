@@ -1,6 +1,6 @@
 {
     "name": "SWD Base",
-    "version": "19.0.2.9.20261223",
+    "version": "19.0.2.10.20261224",
     "summary": "SF Window and Door — properties, project files, roles and company settings",
     "category": "Services/Construction",
     "author": "SF Window and Door Supply Corp.",

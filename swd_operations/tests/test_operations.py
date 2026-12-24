@@ -50,6 +50,17 @@ class TestOperations(SwdContractCase):
         self.assertTrue(opening.x_revision_alert)
         self.assertTrue(any("36.0" in m.body and "37.5" in m.body for m in opening.message_ids), "El valor original se conserva")
 
+    def test_size_is_written_from_the_measurements(self):
+        opening = self.env["swd.opening"].create({"x_code": "W09", "x_project_id": self.project.id,
+                                                  "x_width_estimated": 36, "x_height_estimated": 60})
+        self.assertEqual(opening.x_size_label, '36" × 60"')
+        opening.write({"x_width_verified": 36.5, "x_height_verified": 59.875})
+        self.assertEqual(opening.x_size_label, '36½" × 59⅞"')
+
+    def test_size_written_by_hand_is_kept(self):
+        opening = self.env["swd.opening"].create({"x_code": "W10", "x_project_id": self.project.id, "x_size_label": "to confirm"})
+        self.assertEqual(opening.x_size_label, "to confirm")
+
     def test_a23_submitted_permit_is_not_approved(self):
         permit = self.env["swd.permit"].create({"x_name": "Permit", "x_project_id": self.project.id})
         permit.action_submit()

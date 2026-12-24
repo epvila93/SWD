@@ -1,5 +1,12 @@
 # Changelog
 
+## 24-12-2026 (v19.0.2.10) — Medidas, recordatorios y español al actualizar
+
+- La medida de cada apertura se completa con el ancho y el alto; antes salía vacía en listas, portal y pedidos si no se escribía aparte. Las aperturas existentes se completan al actualizar.
+- Reenviar un estimado sustituye el recordatorio de llamada; antes se acumulaban.
+- Al actualizar una base ya instalada se recargan los textos en español. Antes quedaban nombres anteriores, como "Informes" en el menú Dinero.
+- La lista de materiales del proyecto deja el color en la etiqueta de estado, como las demás.
+
 ## 24-12-2026 (v19.0.2.9) — Vistas, búsquedas y menús
 
 - Tarjetas (kanban) en proyectos, estimados, contratos, órdenes de cambio, pagos previstos, aberturas, permisos, pendientes finales, avances, documentos, compras, facturas, gastos, notas, propiedades, galería y solicitudes web. Proyectos y pendientes finales cambian de estado arrastrando la tarjeta.

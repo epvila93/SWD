@@ -22,6 +22,14 @@ CHECKLIST = [
     ("x_chk_finishes", "Finishes"),
 ]
 
+EIGHTHS = ("", "⅛", "¼", "⅜", "½", "⅝", "¾", "⅞")
+
+
+def _inches(value):
+    """36.5 se lee en obra como 36½"."""
+    whole, eighths = divmod(value * 8, 8)
+    return f'{whole:g}{EIGHTHS[int(eighths)]}"' if eighths.is_integer() else f'{value:g}"'
+
 
 class SwdOpening(models.Model):
     """An opening is the hole in the wall; the product is what fills it. Both are tracked."""
@@ -58,7 +66,10 @@ class SwdOpening(models.Model):
     x_height_estimated = fields.Float(string="Estimated height (in)")
     x_width_verified = fields.Float(string="Verified width (in)")
     x_height_verified = fields.Float(string="Verified height (in)")
-    x_size_label = fields.Char(string="Size", help='Display size, e.g. 69" × 109¾"')
+    x_size_label = fields.Char(
+        string="Size", compute="_compute_x_size_label", store=True, readonly=False,
+        help='Display size, e.g. 69" × 109¾". Filled in from width and height.',
+    )
     x_quantity = fields.Integer(string="Qty", default=1)
     x_currency_id = fields.Many2one(related="x_project_id.x_currency_id")
     x_unit_cost = fields.Monetary(groups="swd_base.group_swd_sales,swd_base.group_swd_purchasing,swd_base.group_swd_accounting", string="Unit cost", currency_field="x_currency_id")
@@ -106,6 +117,14 @@ class SwdOpening(models.Model):
     def _compute_x_totals(self):
         for opening in self:
             opening.x_cost_total = opening.x_quantity * opening.x_unit_cost
+
+    @api.depends("x_width_estimated", "x_height_estimated", "x_width_verified", "x_height_verified")
+    def _compute_x_size_label(self):
+        """La medida verificada manda; sin medidas se respeta lo que alguien escribió."""
+        for opening in self:
+            width = opening.x_width_verified or opening.x_width_estimated
+            height = opening.x_height_verified or opening.x_height_estimated
+            opening.x_size_label = f"{_inches(width)} × {_inches(height)}" if width and height else opening.x_size_label
 
     @api.depends("x_purchase_line_id.qty_received", "x_purchase_line_id.product_qty", "x_purchase_line_id.order_id.state")
     def _compute_x_delivery_state(self):

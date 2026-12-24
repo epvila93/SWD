@@ -1,6 +1,6 @@
 {
     "name": "SWD Office Console",
-    "version": "19.0.2.9.20261223",
+    "version": "19.0.2.10.20261224",
     "summary": "Office dashboard: contracted vs collected, alerts, pending signatures, ready-to-invoice and project health",
     "category": "Services/Construction",
     "author": "SF Window and Door Supply Corp.",

@@ -72,6 +72,15 @@ class TestEstimates(SwdContractCase):
         order.action_confirm()
         self.assertFalse(order.activity_ids)
 
+    def test_sending_again_keeps_one_reminder(self):
+        order = self._estimate()
+        manual = order.activity_schedule("mail.mail_activity_data_call", summary="Llamar por el color")
+        manual.automated = False
+        order._swd_schedule_follow_up()
+        order._swd_schedule_follow_up()
+        self.assertEqual(len(order.activity_ids - manual), 1)
+        self.assertTrue(manual.exists())
+
     def test_email_marks_it_as_sent(self):
         order = self._estimate()
         self.assertTrue(order.name.startswith("EST-"))

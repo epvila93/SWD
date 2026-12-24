@@ -37,7 +37,7 @@
                     <button name="action_swd_create_purchase_orders" type="object" string="Order approved openings"
                             class="btn-secondary mb-2" groups="swd_base.group_swd_purchasing,swd_base.group_swd_manager"/>
                     <field name="x_opening_ids" context="{'default_x_project_id': id}">
-                        <list decoration-warning="x_revision_alert" decoration-success="x_state == 'installed'">
+                        <list decoration-warning="x_revision_alert">
                             <field name="x_code"/>
                             <field name="x_location"/>
                             <field name="x_system"/>
@@ -47,7 +47,7 @@
                             <field name="x_approval_ref" optional="hide"/>
                             <field name="x_delivery_state" widget="badge" width="120px" optional="show"/>
                             <field name="x_revision_alert" column_invisible="1"/>
-                            <field name="x_state" widget="badge" width="140px"/>
+                            <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'installed'" decoration-warning="x_state in ('backorder', 'production')" decoration-info="x_state in ('ordered', 'received')"/>
                         </list>
                     </field>
                     <separator string="Supplier orders &amp; deliveries" groups="swd_base.group_swd_purchasing"/>

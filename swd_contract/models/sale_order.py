@@ -126,6 +126,8 @@ class SaleOrder(models.Model):
 
     def _swd_schedule_follow_up(self):
         """Un estimado enviado sin respuesta se pierde: queda un recordatorio para llamar al cliente."""
+        # Al reenviar se sustituye el recordatorio anterior; las llamadas que alguien programó a mano no se tocan.
+        self.activity_unlink(["mail.mail_activity_data_call"])
         for order in self:
             order.activity_schedule(
                 "mail.mail_activity_data_call", user_id=(order.user_id or self.env.user).id,

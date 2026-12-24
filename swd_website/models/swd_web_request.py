@@ -28,7 +28,8 @@ class SwdWebRequest(models.Model):
     x_lang = fields.Char(string="Page language", readonly=True)
     x_state = fields.Selection(
         [("new", "To answer"), ("contacted", "Contacted"), ("converted", "Estimate started"), ("discarded", "Discarded")],
-        string="Status", default="new", required=True, readonly=True, index=True, copy=False)
+        string="Status", default="new", required=True, readonly=True, index=True, copy=False,
+        group_expand=True)
     x_partner_id = fields.Many2one("res.partner", string="Client", readonly=True, copy=False)
     x_company_id = fields.Many2one("res.company", string="Company", required=True, default=lambda self: self.env.company)
 

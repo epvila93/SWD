@@ -53,7 +53,8 @@ class SaleOrder(models.Model):
                                     help="The client sees the gallery of completed projects inside this estimate.")
     x_gallery_url = fields.Char(compute="_compute_x_gallery_url", string="Gallery link")
     x_estimate_state = fields.Selection(
-        ESTIMATE_STATES, string="Estimate status", compute="_compute_x_estimate_state", store=True, index=True
+        ESTIMATE_STATES, string="Estimate status", compute="_compute_x_estimate_state", store=True, index=True,
+        group_expand=True,
     )
 
     @api.depends("state", "x_contract_id", "x_change_order_id")

@@ -203,11 +203,13 @@ msgstr ""
 
 #. module: swd_base
 #: model:ir.model.fields,field_description:swd_base.field_swd_property__x_city
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_search
 msgid "City"
 msgstr "Ciudad"
 
 #. module: swd_base
 #: model:ir.model.fields.selection,name:swd_base.selection__res_partner__x_swd_role__client
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_calendar
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_list
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
@@ -236,11 +238,6 @@ msgid "Closeout documents pending"
 msgstr "Documentos de cierre pendientes"
 
 #. module: swd_base
-#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
-msgid "Closeout pending"
-msgstr "Cierre pendiente"
-
-#. module: swd_base
 #: model:ir.model.fields.selection,name:swd_base.selection__swd_property__x_property_type__commercial
 msgid "Commercial"
 msgstr "Comercial"
@@ -263,8 +260,9 @@ msgstr "Identidad de la compañía"
 
 #. module: swd_base
 #: model:ir.model.fields,field_description:swd_base.field_project_project__x_target_date
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
 msgid "Completion target"
-msgstr "Meta de finalización"
+msgstr "Fecha objetivo"
 
 #. module: swd_base
 #: model:ir.model,name:swd_base.model_swd_compliance_doc
@@ -433,11 +431,6 @@ msgid "Document"
 msgstr "Documento"
 
 #. module: swd_base
-#: model:ir.model.fields,field_description:swd_base.field_project_project__x_documentary_status
-msgid "Documentary status"
-msgstr "Estado documental"
-
-#. module: swd_base
 #: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_documentary_status__complete
 msgid "Documentation complete"
 msgstr "Documentación completa"
@@ -514,6 +507,7 @@ msgstr "Gastos"
 
 #. module: swd_base
 #: model:ir.model.fields.selection,name:swd_base.selection__swd_compliance_doc__x_status__expired
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_compliance_doc_view_search
 msgid "Expired"
 msgstr "Vencido"
 
@@ -703,15 +697,11 @@ msgid "Licenses"
 msgstr "Licencias"
 
 #. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_calendar
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_list
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
 msgid "Manager"
 msgstr "Gerente"
-
-#. module: swd_base
-#: model:ir.ui.menu,name:swd_base.menu_swd_operations
-msgid "Materials & site"
-msgstr "Materiales y obra"
 
 #. module: swd_base
 #: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__message_has_error
@@ -862,12 +852,6 @@ msgid "Permit authority"
 msgstr "Autoridad de permisos"
 
 #. module: swd_base
-#: model:ir.model.fields,field_description:swd_base.field_project_project__x_physical_status
-#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
-msgid "Physical status"
-msgstr "Estado físico"
-
-#. module: swd_base
 #: model:ir.model.fields,field_description:swd_base.field_swd_compliance_doc__x_reference
 msgid "Policy / number"
 msgstr "Póliza / número"
@@ -912,6 +896,8 @@ msgstr "Tipo de proyecto"
 #: model:ir.actions.act_window,name:swd_base.action_swd_project
 #: model:ir.model.fields,field_description:swd_base.field_swd_property__x_project_ids
 #: model:ir.ui.menu,name:swd_base.menu_swd_files
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_activity
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_calendar
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_form
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_list
 msgid "Projects"
@@ -960,11 +946,6 @@ msgstr "Registrar la primera propiedad"
 #: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__repair
 msgid "Repair / service"
 msgstr "Reparación / servicio"
-
-#. module: swd_base
-#: model:ir.ui.menu,name:swd_base.menu_swd_reporting
-msgid "Reports"
-msgstr "Informes"
 
 #. module: swd_base
 #: model:ir.model.fields.selection,name:swd_base.selection__swd_portal_access__x_role__representative
@@ -1146,11 +1127,6 @@ msgid "Supplier orders, costs, receipts and follow-up."
 msgstr "Pedidos a proveedores, costos, recepciones y seguimiento."
 
 #. module: swd_base
-#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__supply_install
-msgid "Supply & install windows/Doors"
-msgstr "Suministro e instalación de ventanas y puertas"
-
-#. module: swd_base
 #: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__supply_only
 msgid "Supply only"
 msgstr "Solo suministro"
@@ -1197,6 +1173,7 @@ msgstr "Dar seguimiento a seguros, licencias y exenciones"
 
 #. module: swd_base
 #: model:ir.model.fields,field_description:swd_base.field_swd_property__x_property_type
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_compliance_doc_view_search
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
 #: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_search
 msgid "Type"
@@ -1326,3 +1303,89 @@ msgstr "SWD: Invitación al portal del cliente"
 #: model:mail.template,subject:swd_base.mail_template_portal_invite
 msgid "Your project portal is ready"
 msgstr "Su portal del proyecto está listo"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_kanban
+msgid "<span class=\"text-muted\">Completion target</span>"
+msgstr "<span class=\"text-muted\">Fecha objetivo</span>"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_property_view_kanban
+msgid "<span class=\"text-muted\">Projects</span>"
+msgstr "<span class=\"text-muted\">Proyectos</span>"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_compliance_doc_view_search
+msgid "Expiration date"
+msgstr "Fecha de vencimiento"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_operations
+msgid "Job site"
+msgstr "Obra"
+
+#. module: swd_base
+#: model:ir.ui.menu,name:swd_base.menu_swd_reporting
+msgid "Money"
+msgstr "Dinero"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "My projects"
+msgstr "Mis proyectos"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Office"
+msgstr "Oficina"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Paperwork pending"
+msgstr "Papeles pendientes"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_documentary_status
+msgid "Paperwork status"
+msgstr "Estado de los papeles"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Past completion target"
+msgstr "Pasados de la fecha objetivo"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_compliance_doc_view_search
+msgid "Required for contracts"
+msgstr "Obligatorios para contratos"
+
+#. module: swd_base
+#: model:ir.model.fields.selection,name:swd_base.selection__project_project__x_project_type__supply_install
+msgid "Supply & install windows and doors"
+msgstr "Suministro e instalación de ventanas y puertas"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_list
+msgid "Target"
+msgstr "Objetivo"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Without dates"
+msgstr "Sin fechas"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_form
+msgid "Work"
+msgstr "Trabajo"
+
+#. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_project_project__x_physical_status
+#: model_terms:ir.ui.view,arch_db:swd_base.swd_project_view_search
+msgid "Work status"
+msgstr "Estado de la obra"

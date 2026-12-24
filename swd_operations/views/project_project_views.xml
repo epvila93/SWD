@@ -12,7 +12,7 @@
                 </button>
                 <button name="action_swd_purchases" type="object" class="oe_stat_button" icon="fa-truck"
                         groups="swd_base.group_swd_purchasing,swd_base.group_swd_manager">
-                    <span class="o_stat_text">Supplier Orders</span>
+                    <span class="o_stat_text">Supplier orders</span>
                 </button>
                 <button name="action_swd_documents" type="object" class="oe_stat_button" icon="fa-folder-open">
                     <span class="o_stat_text">Documents</span>
@@ -31,7 +31,7 @@
             <xpath expr="//field[@name='x_documentary_status']" position="after">
                 <field name="x_financial_status" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"/>
             </xpath>
-            <page name="swd_contracts" position="after">
+            <page name="swd_billing" position="after">
                 <page string="Materials" name="swd_openings">
                     <button name="action_swd_add_opening" type="object" string="Add product" class="btn-secondary mb-2 me-2"/>
                     <button name="action_swd_create_purchase_orders" type="object" string="Order approved openings"
@@ -41,10 +41,10 @@
                             <field name="x_code"/>
                             <field name="x_location"/>
                             <field name="x_system"/>
-                            <field name="x_configuration"/>
-                            <field name="x_size_label"/>
+                            <field name="x_configuration" optional="hide"/>
+                            <field name="x_size_label" optional="show"/>
                             <field name="x_quantity" sum="Units"/>
-                            <field name="x_approval_ref" optional="show"/>
+                            <field name="x_approval_ref" optional="hide"/>
                             <field name="x_delivery_state" widget="badge" width="120px" optional="show"/>
                             <field name="x_revision_alert" column_invisible="1"/>
                             <field name="x_state" widget="badge" width="140px"/>
@@ -55,8 +55,8 @@
                         <list decoration-danger="x_is_late">
                             <field name="name"/>
                             <field name="partner_id" string="Supplier"/>
-                            <field name="x_external_ref"/>
-                            <field name="x_promised_date"/>
+                            <field name="x_external_ref" optional="hide"/>
+                            <field name="x_promised_date" optional="show"/>
                             <field name="receipt_status" widget="badge" width="120px"/>
                             <field name="x_is_late" column_invisible="1"/>
                             <field name="currency_id" column_invisible="1"/>
@@ -72,6 +72,65 @@
                 <field name="x_warranty_labor_years" invisible="not x_warranty_start"/>
             </field>
             <page name="swd_details" position="before">
+                <page string="Permits &amp; progress" name="swd_site">
+                    <separator string="Progress by trade"/>
+                    <field name="x_trade_ids" context="{'default_x_project_id': id}">
+                        <list editable="bottom">
+                            <field name="x_sequence" widget="handle"/>
+                            <field name="x_name"/>
+                            <field name="x_weight" optional="show"/>
+                            <field name="x_progress" widget="progressbar" options="{'editable': true}"/>
+                            <field name="x_status"/>
+                            <field name="x_note" optional="show"/>
+                        </list>
+                    </field>
+                    <separator string="Permits &amp; inspections"/>
+                    <field name="x_permit_ids" context="{'default_x_project_id': id}">
+                        <list>
+                            <field name="x_name"/>
+                            <field name="x_kind" optional="hide"/>
+                            <field name="x_authority" optional="show"/>
+                            <field name="x_permit_number" optional="show"/>
+                            <field name="x_deadline" string="Deadline" widget="remaining_days" optional="show" invisible="x_state in ('approved', 'rejected')"/>
+                            <field name="x_next_action" optional="show"/>
+                            <field name="x_state" widget="badge" width="140px"/>
+                        </list>
+                    </field>
+                    <separator string="Punch list"/>
+                    <field name="x_punch_ids" context="{'default_x_project_id': id}">
+                        <list editable="bottom">
+                            <field name="x_location"/>
+                            <field name="x_description"/>
+                            <field name="x_responsible_id" widget="many2one_avatar_user"/>
+                            <field name="x_priority" widget="priority"/>
+                            <field name="x_deadline"/>
+                            <field name="x_blocking_milestone_id" domain="[('x_project_id', '=', parent.id)]" optional="hide"/>
+                            <field name="x_state"/>
+                        </list>
+                    </field>
+                    <separator string="Timeline &amp; photos"/>
+                    <field name="x_update_ids" context="{'default_x_project_id': id}">
+                        <list decoration-muted="not x_published">
+                            <field name="x_date"/>
+                            <field name="x_kind"/>
+                            <field name="x_title"/>
+                            <field name="x_published" widget="boolean_toggle" readonly="1"/>
+                            <button name="action_publish" type="object" string="Publish" icon="fa-globe" invisible="x_published"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Documents &amp; photos" name="swd_documents">
+                    <field name="x_document_ids" context="{'default_x_swd_project_id': id, 'default_res_model': 'project.project', 'default_res_id': id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="x_swd_title" optional="show"/>
+                            <field name="x_swd_doc_type"/>
+                            <field name="x_swd_doc_date"/>
+                            <field name="x_swd_published" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                    <p class="text-muted small">The client only sees what is marked as published.</p>
+                </page>
                 <page string="Expenses" name="swd_profit" groups="swd_base.group_swd_accounting">
                     <p class="text-muted small">Internal only. The client never sees costs or profit.</p>
                     <div class="o_swd_tab_actions">
@@ -122,65 +181,22 @@
                     </field>
                     <p class="text-muted small">Expected profit is not cash. Supplier orders count as commitments until billed; bills, receipts and labor are cost.</p>
                 </page>
-                <page string="Permits &amp; progress" name="swd_site">
-                    <separator string="Progress by trade"/>
-                    <field name="x_trade_ids" context="{'default_x_project_id': id}">
-                        <list editable="bottom">
-                            <field name="x_sequence" widget="handle"/>
-                            <field name="x_name"/>
-                            <field name="x_weight"/>
-                            <field name="x_progress" widget="progressbar" options="{'editable': true}"/>
-                            <field name="x_status"/>
-                            <field name="x_note"/>
-                        </list>
-                    </field>
-                    <separator string="Permits &amp; inspections"/>
-                    <field name="x_permit_ids" context="{'default_x_project_id': id}">
-                        <list>
-                            <field name="x_name"/>
-                            <field name="x_kind"/>
-                            <field name="x_authority"/>
-                            <field name="x_permit_number"/>
-                            <field name="x_next_action"/>
-                            <field name="x_state" widget="badge" width="140px"/>
-                        </list>
-                    </field>
-                    <separator string="Punch list"/>
-                    <field name="x_punch_ids" context="{'default_x_project_id': id}">
-                        <list editable="bottom">
-                            <field name="x_location"/>
-                            <field name="x_description"/>
-                            <field name="x_responsible_id" widget="many2one_avatar_user"/>
-                            <field name="x_priority" widget="priority"/>
-                            <field name="x_deadline"/>
-                            <field name="x_blocking_milestone_id" domain="[('x_project_id', '=', parent.id)]"/>
-                            <field name="x_state"/>
-                        </list>
-                    </field>
-                    <separator string="Timeline &amp; photos"/>
-                    <field name="x_update_ids" context="{'default_x_project_id': id}">
-                        <list decoration-muted="not x_published">
-                            <field name="x_date"/>
-                            <field name="x_kind"/>
-                            <field name="x_title"/>
-                            <field name="x_published" widget="boolean_toggle" readonly="1"/>
-                            <button name="action_publish" type="object" string="Publish" icon="fa-globe" invisible="x_published"/>
-                        </list>
-                    </field>
-                </page>
-                <page string="Documents &amp; photos" name="swd_documents">
-                    <field name="x_document_ids" context="{'default_x_swd_project_id': id, 'default_res_model': 'project.project', 'default_res_id': id}">
-                        <list decoration-success="x_swd_published">
-                            <field name="name"/>
-                            <field name="x_swd_title" optional="show"/>
-                            <field name="x_swd_doc_type"/>
-                            <field name="x_swd_doc_date"/>
-                            <field name="x_swd_published" widget="boolean_toggle"/>
-                        </list>
-                    </field>
-                    <p class="text-muted small">The client only sees what is marked as published.</p>
-                </page>
             </page>
+        </field>
+    </record>
+
+    <record id="swd_project_view_kanban_operations" model="ir.ui.view">
+        <field name="name">project.project.swd.kanban.operations</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="swd_contract.swd_project_view_kanban_contract"/>
+        <field name="arch" type="xml">
+            <div name="swd_card_body" position="inside">
+                <field name="x_physical_progress" widget="progressbar"/>
+                <div class="d-flex flex-wrap gap-1">
+                    <span class="badge rounded-pill text-bg-warning align-self-start" invisible="not x_pending_permit_count">Permits pending: <field name="x_pending_permit_count"/></span>
+                    <span class="badge rounded-pill text-bg-warning align-self-start" invisible="not x_open_punch_count">Punch items: <field name="x_open_punch_count"/></span>
+                </div>
+            </div>
         </field>
     </record>
 </odoo>

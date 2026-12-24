@@ -53,6 +53,15 @@
     i, .o_swd_fill { position: absolute; inset: 0 auto 0 0; background: var(--swd-fill); display: block; }
 }
 
+// Ancho × alto en una sola línea, como se dicta en obra.
+.o_swd_measure {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+
+    .o_field_widget { flex: 0 0 72px; width: 72px; margin: 0; }
+}
+
 .o_swd_ledger td { vertical-align: top; }
 
 // Proyecto, contrato y orden de cambio llevan tablas anchas: el historial va

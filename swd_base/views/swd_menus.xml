@@ -4,15 +4,15 @@
               groups="group_swd_installer,group_swd_accounting,group_swd_purchasing"
               web_icon="swd_base,static/description/icon.png"/>
 
-    <!-- Dos módulos: Proyectos y Estimados (swd_contract). Lo demás son listas de consulta entre proyectos. -->
+    <!-- Proyectos y Estimados son el trabajo diario; Obra y Dinero reúnen lo de todos los proyectos. -->
     <menuitem id="menu_swd_files" name="Projects" parent="menu_swd_root" sequence="10"/>
-    <menuitem id="menu_swd_reporting" name="Reports" parent="menu_swd_root" sequence="80"
-              groups="group_swd_installer,group_swd_accounting,group_swd_purchasing"/>
-    <menuitem id="menu_swd_commercial" name="Contracts &amp; changes" parent="menu_swd_reporting" sequence="10"
+    <menuitem id="menu_swd_commercial" name="Contracts &amp; changes" parent="menu_swd_files" sequence="30"
               groups="group_swd_sales,group_swd_accounting"/>
+    <menuitem id="menu_swd_operations" name="Job site" parent="menu_swd_root" sequence="30"/>
+    <menuitem id="menu_swd_reporting" name="Money" parent="menu_swd_root" sequence="40"
+              groups="group_swd_accounting,group_swd_purchasing,group_swd_manager"/>
     <menuitem id="menu_swd_finance" name="Billing &amp; payments" parent="menu_swd_reporting" sequence="20"
               groups="group_swd_accounting,group_swd_manager"/>
-    <menuitem id="menu_swd_operations" name="Materials &amp; site" parent="menu_swd_reporting" sequence="30"/>
     <menuitem id="menu_swd_expenses" name="Expenses" parent="menu_swd_reporting" sequence="40"
               groups="group_swd_accounting,group_swd_purchasing"/>
     <menuitem id="menu_swd_config" name="Configuration" parent="menu_swd_root" sequence="90"

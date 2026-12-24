@@ -198,7 +198,7 @@
                             <div class="swd-sub" t-out="swd_sub or ''"/>
                         </div>
                         <div class="swd-spacer"/>
-                        <select t-if="project and len(accesses) &gt; 1" class="swd-psel" data-swd-switch="1" aria-label="Project">
+                        <select t-if="project and not preview and len(accesses) &gt; 1" class="swd-psel" data-swd-switch="1" aria-label="Project">
                             <t t-foreach="accesses" t-as="acc">
                                 <option t-att-value="'/my/swd/%s' % acc.x_project_id.id" t-att-selected="acc.x_project_id == project"
                                         t-out="acc.x_project_id.name"/>
@@ -211,6 +211,9 @@
                         <div class="swd-avatar" t-out="''.join(w[:1] for w in (partner.name or '?').split()[:2]).upper()"/>
                     </header>
                     <div class="swd-wrap">
+                        <div t-if="preview" class="swd-banner w" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'info'"/></t>
+                            <div>Office preview: this is what the client sees. Nothing can be signed or sent from here.
+                                <a class="text-decoration-underline" t-attf-href="/odoo/action-swd_base.action_swd_project/#{project.id}">Open the project file</a></div></div>
                         <t t-out="0"/>
                     </div>
                 </div>

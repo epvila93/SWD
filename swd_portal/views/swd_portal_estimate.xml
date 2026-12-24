@@ -119,6 +119,20 @@
         </t>
     </template>
 
+    <!-- Enlace de un proyecto que no es de quien inició sesión -->
+    <template id="page_no_access" name="SWD: No access with this user">
+        <t t-call="swd_portal.solo_layout">
+            <t t-set="page_title">Client portal</t>
+            <div class="swd-sheet"><div class="swd-sheet-b">
+                <h2>This page is not available with this user</h2>
+                <p>You are signed in as <b t-out="login"/>. If the email came to another address, sign in with that one.</p>
+                <a class="swd-btn swd-btn-p" href="/my/swd">Go to my projects</a>
+                <a class="swd-btn swd-btn-sec" t-attf-href="/web/session/logout?redirect=/web/login?redirect=#{target}">Sign in with another user</a>
+                <p class="swd-fineprint">Do you need your access? Contact <t t-out="company.name"/><t t-if="company.phone"> · <t t-out="company.phone"/></t><t t-if="company.email"> · <t t-out="company.email"/></t></p>
+            </div></div>
+        </t>
+    </template>
+
     <!-- Enlace que no abre ahora mismo: se dice por qué y con quién hablar -->
     <template id="page_estimate_unavailable" name="SWD: Estimate not available">
         <t t-call="swd_portal.solo_layout">

@@ -35,7 +35,7 @@ class SwdPermit(models.Model):
     _rec_name = "x_name"
 
     x_name = fields.Char(string="Requirement", required=True, translate=True)
-    x_kind = fields.Selection(PERMIT_KINDS, string="Kind", required=True, default="building")
+    x_kind = fields.Selection(PERMIT_KINDS, string="Type", required=True, default="building")
     x_project_id = fields.Many2one("project.project", string="Project", required=True, index=True,
                                    domain=[("x_is_swd", "=", True)])
     x_contract_id = fields.Many2one("swd.contract", string="Contract", domain="[('x_project_id', '=', x_project_id)]")
@@ -100,7 +100,7 @@ class SwdPunchItem(models.Model):
     x_deadline = fields.Date(string="Deadline")
     x_state = fields.Selection(
         [("open", "Open"), ("in_progress", "In progress"), ("done", "Done"), ("accepted", "Accepted by client")],
-        default="open", string="Status", tracking=True,
+        default="open", string="Status", tracking=True, group_expand=True,
     )
     x_blocking_milestone_id = fields.Many2one(
         "swd.milestone", string="Blocks milestone", domain="[('x_project_id', '=', x_project_id)]",

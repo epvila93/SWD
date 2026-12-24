@@ -30,6 +30,8 @@ CONTACT_MAX_LENGTH = 4000
 NOTE_PAGES = {"project": "", "contract": "/contract/{id}", "change_order": "/orders", "opening": "/schedule", "invoice": "/payments"}
 REVIEWERS = ("owner", "representative")
 RATING_VALUES = ("1", "2", "3", "4", "5")
+# Quién de la oficina puede ver importes en la vista previa del portal.
+FINANCIAL_GROUPS = ("swd_base.group_swd_sales", "swd_base.group_swd_accounting")
 NOTE_FINANCIAL = ("contract", "change_order", "invoice")
 
 
@@ -59,12 +61,39 @@ class SwdPortal(CustomerPortal):
 
     def _swd_access(self, project_id):
         access = self._swd_accesses().filtered(lambda a: a.x_project_id.id == project_id)
-        if not access and request.env.user._is_internal():
-            # La oficina abre el enlace del correo con su sesión: va a la ficha, no a "página no encontrada".
-            abort(request.redirect(f"/odoo/action-swd_base.action_swd_project/{project_id}"))
         if not access:
-            raise NotFound()
+            access = self._swd_office_preview(project_id)
+        if not access:
+            abort(self._swd_no_access_page())
         return access[:1]
+
+    @staticmethod
+    def _swd_office_preview(project_id):
+        """La oficina abre los enlaces del correo y ve el portal del cliente, solo para mirar.
+
+        Es un acceso en memoria: no se guarda, no firma y no envía nada en nombre del cliente.
+        """
+        accesses = request.env["swd.portal.access"].sudo()
+        project = request.env["project.project"].browse(project_id).exists()
+        user = request.env.user
+        if not user._is_internal() or not project.x_is_swd or not project.has_access("read"):
+            return accesses
+        if request.httprequest.method == "POST":
+            raise Forbidden()
+        return accesses.new({
+            "x_project_id": project.id, "x_partner_id": project.partner_id.id, "x_role": "viewer", "x_can_sign": False,
+            "x_can_view_financials": any(user.has_group(group) for group in FINANCIAL_GROUPS),
+        })
+
+    @staticmethod
+    def _swd_no_access_page():
+        """Misma respuesta si el proyecto no existe o es de otro: no revela cuál de las dos."""
+        company = request.env.company.sudo()
+        page = request.render("swd_portal.page_no_access", {
+            "company": company, "login": request.env.user.login, "target": request.httprequest.path,
+        }, status=404)
+        page.flatten()
+        return page
 
     def _swd_check_financial(self, access):
         if not access.x_can_view_financials:
@@ -98,6 +127,7 @@ class SwdPortal(CustomerPortal):
         values = self._swd_base_values(project.company_id or request.env.company, page)
         values.update({
             "access": access,
+            "preview": not access.id,
             "project": project,
             "currency": project.x_currency_id or values["currency"],
             "pending_orders": project.x_change_order_ids.filtered(lambda o: o.x_state == "sent" and o.x_portal_visible),
@@ -115,6 +145,7 @@ class SwdPortal(CustomerPortal):
             "accesses": self._swd_accesses(),
             "project": False,
             "access": False,
+            "preview": False,
             "company": company.sudo(),
             "currency": company.currency_id,
             "partner": request.env.user.partner_id,

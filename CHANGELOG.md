@@ -1,5 +1,24 @@
 # Changelog
 
+## 24-12-2026 (v19.0.2.9) — Vistas, búsquedas y menús
+
+- Tarjetas (kanban) en proyectos, estimados, contratos, órdenes de cambio, pagos previstos, aberturas, permisos, pendientes finales, avances, documentos, compras, facturas, gastos, notas, propiedades, galería y solicitudes web. Proyectos y pendientes finales cambian de estado arrastrando la tarjeta.
+- Calendarios de proyectos, vencimientos, facturas, entregas, permisos, pendientes finales, avances y cuadrilla. Facturas y vencimientos son de solo lectura.
+- Vistas de actividades, gráficos y tablas dinámicas donde ayudan a decidir.
+- Búsquedas con filtros de trabajo ("Vencidas", "Por pedir", "Sin recibo", "Fuera de plazo"…), fechas y agrupaciones. Panel lateral en aberturas y documentos.
+- Listas: lo esencial siempre visible y lo demás como columna opcional. El color queda en la etiqueta de estado, no en la fila entera.
+- Formularios: grupos con título, medidas en una línea (ancho × alto), cintas de estado y botones que dicen la acción. Pestañas del proyecto en el orden del trabajo.
+- Menú: Consola, Proyectos, Estimados, Obra, Dinero y Configuración. Desaparece "Reports", que mezclaba informes con listas de trabajo.
+- Se quitan tres campos calculados sin uso (no guardaban datos) y la vista suelta de avance por oficio, que no tenía menú.
+
+## 24-12-2026 (v19.0.2.8) — Los enlaces de los correos abren siempre el portal
+
+- Los botones de los correos al cliente abren el portal con cualquier sesión. Si los abre alguien de la oficina, ve el portal como lo ve el cliente, con un aviso y un enlace al expediente.
+- Esa vista previa es solo para mirar: no firma, no deja notas y no cambia preferencias. Los importes se muestran solo a ventas, contabilidad y gerencia.
+- Los avisos genéricos de Odoo sobre una factura de obra abren los pagos del proyecto en nuestro portal, no la página genérica de facturas.
+- Quien abre un enlace con otro usuario lee qué pasa y puede entrar con el correcto.
+- Corregido: la dirección de la empresa se cortaba en el teléfono (página Contacto).
+
 ## 23-12-2026 (v19.0.2.7) — Correos, enlaces y documentos PDF
 
 - Corregido: "Abrir estimado" desde el correo daba "página no encontrada" si el estimado seguía en borrador, se había reabierto para cambiar precios o estaba perdido. Ahora el cliente lee qué pasa y con quién hablar; la oficina ve una vista previa.

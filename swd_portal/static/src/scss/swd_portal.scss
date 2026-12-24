@@ -196,7 +196,7 @@
 .swd-hr { height: 1px; background: var(--swd-line); margin: 14px 0; }
 .swd-split {
     display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px;
-    > b { font-family: var(--swd-mono); font-weight: 500; white-space: nowrap; }
+    > b { font-family: var(--swd-mono); font-weight: 500; white-space: nowrap; &.swd-mini { white-space: normal; text-align: right; } }
     &.swd-line { border-bottom: 1px solid var(--swd-line); }
     &.swd-strong { font-weight: 600; border-top: 1px solid var(--swd-mullion); }
 }

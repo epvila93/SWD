@@ -8,13 +8,36 @@
                 <field name="create_date" string="Received on"/>
                 <field name="x_project_id" optional="show"/>
                 <field name="x_partner_id"/>
-                <field name="x_kind"/>
                 <field name="x_subject"/>
-                <field name="x_body"/>
+                <field name="x_kind" optional="hide"/>
+                <field name="x_body" optional="show"/>
                 <field name="x_state" widget="badge" width="120px" decoration-warning="x_state == 'open'" decoration-success="x_state == 'answered'"/>
             </list>
         </field>
     </record>
+    <record id="swd_client_note_view_kanban" model="ir.ui.view">
+        <field name="name">swd.client.note.kanban</field>
+        <field name="model">swd.client.note</field>
+        <field name="arch" type="xml">
+            <kanban records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0" create="0">
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_subject" class="fw-bold fs-5"/>
+                        <field name="x_state" widget="badge" decoration-success="x_state in ('answered',)" decoration-warning="x_state in ('open',)"/>
+                    </div>
+                    <field name="x_project_id" class="text-muted"/>
+                    <field name="x_body" class="my-2"/>
+                    <footer class="pt-1">
+                        <field name="x_partner_id" class="text-muted small"/>
+                        <field name="create_date" widget="date" class="text-muted small ms-auto"/>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
     <record id="swd_client_note_view_form" model="ir.ui.view">
         <field name="name">swd.client.note.form</field>
         <field name="model">swd.client.note</field>
@@ -63,6 +86,8 @@
                 <filter name="answered" string="Answered" domain="[('x_state', '=', 'answered')]"/>
                 <group>
                     <filter name="by_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="by_client" string="Client" context="{'group_by': 'x_partner_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'x_state'}"/>
                 </group>
             </search>
         </field>
@@ -70,7 +95,7 @@
     <record id="action_swd_client_note" model="ir.actions.act_window">
         <field name="name">Client notes</field>
         <field name="res_model">swd.client.note</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No client notes yet</p>
             <p>Clients leave notes on the portal about their project, contracts, change orders, windows and invoices.</p></field>
     </record>

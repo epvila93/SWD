@@ -237,6 +237,7 @@ msgstr "Contáctenos para su estimado gratis"
 
 #. module: swd_website
 #: model:ir.model.fields.selection,name:swd_website.selection__swd_web_request__x_state__contacted
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_search
 msgid "Contacted"
 msgstr "Contactado"
 
@@ -557,11 +558,6 @@ msgstr ""
 "dirección, por eso la revisamos en cada abertura."
 
 #. module: swd_website
-#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_search
-msgid "In progress"
-msgstr "En proceso"
-
-#. module: swd_website
 #: model_terms:ir.ui.view,arch_db:swd_website.page_home
 msgid "Installation"
 msgstr "Instalación"
@@ -792,6 +788,7 @@ msgstr "Contacto rápido"
 #. module: swd_website
 #: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_form
 #: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_list
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_search
 msgid "Received on"
 msgstr "Recibido el"
 
@@ -858,6 +855,7 @@ msgstr ""
 
 #. module: swd_website
 #: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_service
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_search
 msgid "Service"
 msgstr "Servicio"
 
@@ -899,6 +897,7 @@ msgstr "Empiece su proyecto hoy"
 
 #. module: swd_website
 #: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_state
+#: model_terms:ir.ui.view,arch_db:swd_website.swd_web_request_view_search
 msgid "Status"
 msgstr "Estado"
 

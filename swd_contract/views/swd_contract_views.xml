@@ -4,22 +4,83 @@
         <field name="name">swd.contract.list</field>
         <field name="model">swd.contract</field>
         <field name="arch" type="xml">
-            <list decoration-muted="x_state in ('cancelled', 'superseded', 'rejected')" decoration-info="x_state in ('sent', 'negotiation')">
+            <list decoration-muted="x_state in ('cancelled', 'superseded', 'rejected')">
                 <field name="x_name"/>
                 <field name="x_title"/>
                 <field name="x_project_id"/>
-                <field name="x_partner_id" optional="show"/>
-                <field name="x_contract_type" optional="show"/>
+                <field name="x_partner_id" optional="hide"/>
+                <field name="x_contract_type" optional="hide"/>
+                <field name="x_date" optional="hide"/>
+                <field name="x_responsible_id" widget="many2one_avatar_user" optional="hide"/>
                 <field name="x_signed_amount" sum="Total" optional="hide"/>
                 <field name="x_current_value" sum="Total"/>
                 <field name="x_invoiced_amount" sum="Total" optional="show"/>
-                <field name="x_paid_amount" sum="Total"/>
-                <field name="x_balance" sum="Total"/>
+                <field name="x_paid_amount" string="Paid" sum="Total" optional="show"/>
+                <field name="x_balance" string="Balance" sum="Total"/>
                 <field name="x_currency_id" column_invisible="1"/>
                 <field name="x_state" widget="badge" width="140px"
                        decoration-success="x_state == 'signed'" decoration-info="x_state in ('sent', 'negotiation')"
                        decoration-muted="x_state in ('closed', 'cancelled', 'superseded')" decoration-danger="x_state == 'rejected'"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
             </list>
+        </field>
+    </record>
+
+    <record id="swd_contract_view_kanban" model="ir.ui.view">
+        <field name="name">swd.contract.kanban</field>
+        <field name="model">swd.contract</field>
+        <field name="arch" type="xml">
+            <kanban records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0">
+                <field name="x_currency_id"/>
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_title" class="fw-bold fs-5"/>
+                        <field name="x_state" widget="badge" decoration-success="x_state in ('signed',)" decoration-info="x_state in ('sent', 'negotiation')" decoration-danger="x_state in ('rejected',)" decoration-muted="x_state in ('closed', 'cancelled', 'superseded')"/>
+                    </div>
+                    <field name="x_project_id" class="text-muted"/>
+                    <field name="x_partner_id" class="text-muted"/>
+                    <div class="d-flex flex-column gap-1 my-2">
+                    <div class="d-flex justify-content-between gap-2"><span class="text-muted">Current value</span><field name="x_current_value" class="fw-bold"/></div>
+                    <div class="d-flex justify-content-between gap-2"><span class="text-muted">Paid</span><field name="x_paid_amount"/></div>
+                    <div class="d-flex justify-content-between gap-2"><span class="text-muted">Balance</span><field name="x_balance"/></div>
+                    </div>
+                    <footer class="pt-1">
+                        <field name="x_name" class="text-muted small"/>
+                        <div class="d-flex align-items-center gap-2 ms-auto"><field name="activity_ids" widget="kanban_activity"/><field name="x_responsible_id" widget="many2one_avatar_user"/></div>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="swd_contract_view_activity" model="ir.ui.view">
+        <field name="name">swd.contract.activity</field>
+        <field name="model">swd.contract</field>
+        <field name="arch" type="xml">
+            <activity string="Contracts">
+                <templates>
+                    <div t-name="activity-box" class="d-flex flex-column">
+                        <field name="x_title" class="o_text_block fw-bold"/>
+                        <field name="x_project_id" class="o_text_block text-muted"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="swd_contract_view_pivot" model="ir.ui.view">
+        <field name="name">swd.contract.pivot</field>
+        <field name="model">swd.contract</field>
+        <field name="arch" type="xml">
+            <pivot string="Contracts" sample="1">
+                <field name="x_project_id" type="row"/>
+                <field name="x_current_value" type="measure"/>
+                <field name="x_invoiced_amount" type="measure"/>
+                <field name="x_paid_amount" type="measure"/>
+                <field name="x_balance" type="measure"/>
+            </pivot>
         </field>
     </record>
 
@@ -33,15 +94,18 @@
                     <button name="action_send" type="object" string="Send for signature" class="btn-primary" invisible="x_state not in ('draft', 'negotiation')"/>
                     <button name="action_open_sign_wizard" type="object" string="Record signature" class="btn-primary" invisible="x_state != 'sent'"/>
                     <button name="action_email_client" type="object" string="Email to client" icon="fa-envelope-o" invisible="x_state not in ('sent', 'signed', 'closed')"/>
-                    <button name="action_negotiation" type="object" string="Client requests changes" invisible="x_state != 'sent'"/>
-                    <button name="action_reject" type="object" string="Rejected" invisible="x_state not in ('sent', 'negotiation')"/>
+                    <button name="action_negotiation" type="object" string="Client asks for changes" invisible="x_state != 'sent'"/>
+                    <button name="action_reject" type="object" string="Mark rejected" invisible="x_state not in ('sent', 'negotiation')"/>
                     <button name="action_new_change_order" type="object" string="New change order" invisible="x_state != 'signed'"/>
-                    <button name="action_close" type="object" string="Close" invisible="x_state != 'signed'"/>
+                    <button name="action_close" type="object" string="Close contract" invisible="x_state != 'signed'"/>
                     <button name="action_reset_draft" type="object" string="Back to draft" invisible="x_state not in ('sent', 'negotiation', 'rejected', 'cancelled')"/>
-                    <button name="action_cancel" type="object" string="Cancel" invisible="x_state in ('cancelled', 'closed')" confirm="Cancel this contract?"/>
+                    <button name="action_cancel" type="object" string="Cancel contract" invisible="x_state in ('cancelled', 'closed')" confirm="Cancel this contract?"/>
                     <field name="x_state" widget="statusbar" statusbar_visible="draft,sent,signed,closed"/>
                 </header>
                 <sheet>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="x_state != 'cancelled'"/>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="x_state != 'rejected'"/>
+                    <widget name="web_ribbon" title="Superseded" bg_color="text-bg-secondary" invisible="x_state != 'superseded'"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_versions" type="object" class="oe_stat_button" icon="fa-files-o">
                             <field name="x_version_count" widget="statinfo" string="Versions"/>
@@ -67,7 +131,7 @@
                         </group>
                     </group>
                     <group class="o_swd_money_strip">
-                        <group>
+                        <group string="Contract value">
                             <field name="x_currency_id" invisible="1"/>
                             <field name="x_fee_percent" readonly="x_state not in ('draft', 'negotiation')"
                                    invisible="not x_fee_percent and x_state not in ('draft', 'negotiation')"/>
@@ -78,7 +142,7 @@
                             <field name="x_co_amount" invisible="not x_co_amount"/>
                             <field name="x_current_value" class="fw-bold"/>
                         </group>
-                        <group>
+                        <group string="Billing">
                             <field name="x_invoiced_amount"/>
                             <field name="x_paid_amount"/>
                             <field name="x_balance" class="fw-bold"/>
@@ -146,7 +210,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Credits" name="credits" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting">
+                        <page string="Credits &amp; adjustments" name="credits" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting">
                             <field name="x_adjustment_ids" context="{'default_x_contract_id': id}">
                                 <list>
                                     <field name="x_date"/>
@@ -158,7 +222,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Scope text" name="scope_text">
+                        <page string="Contract text" name="scope_text">
                             <group>
                                 <field name="x_scope_html" readonly="x_state not in ('draft', 'negotiation')"/>
                                 <field name="x_exclusions_html" readonly="x_state not in ('draft', 'negotiation')"/>
@@ -170,7 +234,7 @@
                         <page string="Other details" name="other">
                             <group>
                                 <field name="x_contract_type"/>
-                                <field name="x_responsible_id"/>
+                                <field name="x_responsible_id" widget="many2one_avatar_user"/>
                                 <field name="x_estimate_id" readonly="1" invisible="not x_estimate_id"/>
                                 <field name="x_markup_cap" readonly="x_state not in ('draft', 'negotiation')"/>
                                 <field name="x_company_id" groups="base.group_multi_company"/>
@@ -207,8 +271,13 @@
                 <filter name="to_sign" string="Awaiting signature" domain="[('x_state', 'in', ('sent', 'negotiation'))]"/>
                 <filter name="active_contracts" string="Signed / active" domain="[('x_state', '=', 'signed')]"/>
                 <filter name="with_balance" string="With balance" domain="[('x_balance', '&gt;', 0.005)]"/>
+                <filter name="drafts" string="Drafts" domain="[('x_state', '=', 'draft')]"/>
+                <separator/>
+                <filter name="mine" string="My contracts" domain="[('x_responsible_id', '=', uid)]"/>
+                <filter name="date" string="Contract date" date="x_date"/>
                 <group>
                     <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_client" string="Client" context="{'group_by': 'x_partner_id'}"/>
                     <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
                     <filter name="group_type" string="Type" context="{'group_by': 'x_contract_type'}"/>
                 </group>
@@ -219,7 +288,7 @@
     <record id="action_swd_contract" model="ir.actions.act_window">
         <field name="name">Contracts</field>
         <field name="res_model">swd.contract</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,pivot,activity,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a contract</p>
             <p>Draft → sent → signed. Once signed, price and text are frozen; changes go through change orders or credits.</p>
@@ -236,9 +305,9 @@
                 <field name="x_sent_date"/>
                 <field name="x_amount"/>
                 <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'accepted'" decoration-muted="x_state == 'superseded'"/>
-                <field name="x_signed_by_name"/>
-                <field name="x_signed_date"/>
-                <field name="x_attachment_id"/>
+                <field name="x_signed_by_name" optional="show"/>
+                <field name="x_signed_date" optional="show"/>
+                <field name="x_attachment_id" optional="hide"/>
             </list>
         </field>
     </record>
@@ -248,15 +317,16 @@
         <field name="arch" type="xml">
             <form create="0" edit="0">
                 <sheet>
+                    <div class="oe_title"><h1><field name="x_display"/></h1></div>
                     <group>
-                        <group>
+                        <group string="Document">
                             <field name="x_contract_id"/>
                             <field name="x_change_order_id"/>
                             <field name="x_version"/>
                             <field name="x_state"/>
                             <field name="x_amount"/>
                         </group>
-                        <group>
+                        <group string="Signature">
                             <field name="x_sent_date"/>
                             <field name="x_signed_by_name"/>
                             <field name="x_signed_date"/>

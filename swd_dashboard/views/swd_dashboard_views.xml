@@ -5,7 +5,7 @@
         <field name="tag">swd_dashboard</field>
     </record>
 
-    <menuitem id="menu_swd_dashboard" name="Office console" parent="swd_base.menu_swd_files" action="action_swd_dashboard"
+    <menuitem id="menu_swd_dashboard" name="Office console" parent="swd_base.menu_swd_root" action="action_swd_dashboard"
               sequence="1" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"/>
 
     <record id="swd_project_view_list_pane" model="ir.ui.view">
@@ -14,7 +14,7 @@
         <field name="inherit_id" ref="swd_base.swd_project_view_list"/>
         <field name="arch" type="xml">
             <field name="x_target_date" position="after">
-                <field name="x_physical_progress" widget="swd_pane_bar" string="Physical" optional="show"/>
+                <field name="x_physical_progress" widget="swd_pane_bar" string="Progress" optional="show"/>
             </field>
         </field>
     </record>

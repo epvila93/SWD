@@ -1,6 +1,7 @@
 import base64
 
 from odoo import Command
+from odoo.http import Request
 from odoo.tests import HttpCase, tagged
 
 
@@ -44,12 +45,40 @@ class TestPortalAccess(HttpCase):
         self.assertEqual(response.status_code, 404)
 
     def test_office_opens_the_client_link(self):
-        """La oficina recibe copia del correo: su enlace lleva a la ficha del proyecto."""
+        """El enlace del correo abre el portal también con sesión de oficina, y solo para mirar."""
+        self.env.ref("base.user_admin").group_ids += self.env.ref("swd_base.group_swd_manager")
         self.authenticate("admin", "admin")
-        for path in ("", "/contracts", "/payments"):
+        for path in ("", "/contracts", "/orders", "/payments", "/schedule", "/progress", "/documents", "/contact"):
             page = self.url_open(f"/my/swd/{self.project_a.id}{path}", allow_redirects=False)
-            self.assertEqual(page.status_code, 303, path)
-            self.assertIn(f"/{self.project_a.id}", page.headers["Location"])
+            self.assertEqual(page.status_code, 200, path)
+            self.assertIn("Office preview", page.text)
+            self.assertNotIn('method="post"', page.text, path)
+        accesses = self.env["swd.portal.access"].search_count([])
+        token = Request.csrf_token(self)
+        note = self.url_open(f"/my/swd/{self.project_a.id}/note", data={"csrf_token": token, "kind": "project", "body": "x"})
+        self.assertEqual(note.status_code, 403)
+        self.assertFalse(self.project_a.x_client_note_ids)
+        self.assertEqual(self.env["swd.portal.access"].search_count([]), accesses)
+
+    def test_office_without_money_role_sees_no_amounts(self):
+        self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Site", "login": "site_only", "password": "site_only1",
+            "group_ids": [Command.set([self.env.ref("swd_base.group_swd_site_manager").id])],
+        })
+        self.authenticate("site_only", "site_only1")
+        self.assertEqual(self.url_open(f"/my/swd/{self.project_a.id}").status_code, 200)
+        self.assertEqual(self.url_open(f"/my/swd/{self.project_a.id}/payments").status_code, 403)
+
+    def test_other_client_gets_a_way_out(self):
+        self.authenticate("client_a", "client_a_pwd1")
+        page = self.url_open(f"/my/swd/{self.project_b.id}")
+        self.assertEqual(page.status_code, 404)
+        self.assertIn("not available with this user", page.text)
+        self.assertNotIn(self.project_b.name, page.text)
+
+    def test_project_invoice_links_to_our_portal(self):
+        move = self.env["account.move"].create({"move_type": "out_invoice", "partner_id": self.client_a.id, "x_project_id": self.project_a.id})
+        self.assertTrue(move.get_portal_url().startswith(f"/my/swd/{self.project_a.id}/payments"))
 
     def test_a18_other_project_file_is_not_found(self):
         self.authenticate("client_a", "client_a_pwd1")

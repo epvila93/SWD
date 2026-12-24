@@ -24,6 +24,7 @@ class SwdGalleryWork(models.Model):
     x_project_type = fields.Selection(PROJECT_TYPES, string="Type of work", default="supply_install")
     x_description = fields.Text(string="What was done", translate=True)
     x_photo_ids = fields.Many2many("ir.attachment", "swd_gallery_photo_rel", "work_id", "attachment_id", string="Photos")
+    x_cover = fields.Binary(compute="_compute_x_cover", string="Cover photo")
     x_photo_count = fields.Integer(compute="_compute_x_photo_count", string="Photo count")
     x_client_ok = fields.Boolean(string="The owner agreed to show this work")
     x_published = fields.Boolean(string="Published", readonly=True, copy=False, index=True)
@@ -35,6 +36,11 @@ class SwdGalleryWork(models.Model):
     def _compute_x_photo_count(self):
         for work in self:
             work.x_photo_count = len(work.x_photo_ids)
+
+    @api.depends("x_photo_ids")
+    def _compute_x_cover(self):
+        for work in self:
+            work.x_cover = work._swd_photos()[:1].datas
 
     @api.constrains("x_published", "x_photo_ids", "x_client_ok")
     def _check_publishable(self):

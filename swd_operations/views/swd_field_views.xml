@@ -5,16 +5,18 @@
         <field name="name">swd.permit.list</field>
         <field name="model">swd.permit</field>
         <field name="arch" type="xml">
-            <list decoration-success="x_state == 'approved'" decoration-danger="x_state == 'rejected'" decoration-warning="x_state == 'corrections'">
+            <list decoration-muted="x_state in ('approved', 'rejected', 'expired')">
                 <field name="x_project_id" optional="show"/>
                 <field name="x_name"/>
-                <field name="x_kind"/>
-                <field name="x_authority"/>
-                <field name="x_permit_number" optional="show"/>
-                <field name="x_request_date" optional="show"/>
-                <field name="x_deadline" optional="show"/>
+                <field name="x_kind" optional="hide"/>
+                <field name="x_authority" optional="show"/>
+                <field name="x_permit_number" optional="hide"/>
+                <field name="x_request_date" optional="hide"/>
+                <field name="x_deadline" string="Deadline" widget="remaining_days" optional="show" invisible="x_state in ('approved', 'rejected')"/>
                 <field name="x_next_action" optional="show"/>
-                <field name="x_state" widget="badge" width="180px"/>
+                <field name="x_state" widget="badge" width="180px" decoration-success="x_state == 'approved'" decoration-info="x_state == 'submitted'"
+                       decoration-warning="x_state == 'corrections'" decoration-danger="x_state in ('rejected', 'expired')"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
             </list>
         </field>
     </record>
@@ -24,16 +26,16 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_submit" type="object" string="Submitted" invisible="x_state not in ('draft', 'corrections')"/>
-                    <button name="action_corrections" type="object" string="Corrections requested" invisible="x_state != 'submitted'"/>
-                    <button name="action_approve" type="object" string="Approved (with evidence)" class="btn-primary" invisible="x_state not in ('submitted', 'corrections')"/>
-                    <button name="action_reject" type="object" string="Rejected" invisible="x_state not in ('submitted', 'corrections')"/>
+                    <button name="action_submit" type="object" string="Mark submitted" invisible="x_state not in ('draft', 'corrections')"/>
+                    <button name="action_corrections" type="object" string="Record corrections" invisible="x_state != 'submitted'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="x_state not in ('submitted', 'corrections')"/>
+                    <button name="action_reject" type="object" string="Mark rejected" invisible="x_state not in ('submitted', 'corrections')"/>
                     <field name="x_state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
                 </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="x_name" placeholder="Building permit — Town of Palm Shores"/></h1></div>
                     <group>
-                        <group>
+                        <group string="Request">
                             <field name="x_project_id"/>
                             <field name="x_contract_id"/>
                             <field name="x_kind"/>
@@ -41,7 +43,7 @@
                             <field name="x_contact_id"/>
                             <field name="x_permit_number"/>
                         </group>
-                        <group>
+                        <group string="Follow-up">
                             <field name="x_request_date"/>
                             <field name="x_deadline"/>
                             <field name="x_next_action"/>
@@ -52,8 +54,10 @@
                             <field name="x_portal_visible" widget="boolean_toggle"/>
                         </group>
                     </group>
-                    <field name="x_response" placeholder="What the authority answered or asked to correct…"/>
                     <notebook>
+                        <page string="Response" name="response">
+                            <field name="x_response" placeholder="What the authority answered or asked to correct…"/>
+                        </page>
                         <page string="Approval evidence" name="evidence">
                             <field name="x_evidence_ids" widget="many2many_binary"/>
                         </page>
@@ -66,10 +70,89 @@
             </form>
         </field>
     </record>
+    <record id="swd_permit_view_kanban" model="ir.ui.view">
+        <field name="name">swd.permit.kanban</field>
+        <field name="model">swd.permit</field>
+        <field name="arch" type="xml">
+            <kanban records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0">
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_name" class="fw-bold fs-5"/>
+                        <field name="x_state" widget="badge" decoration-success="x_state in ('approved',)" decoration-info="x_state in ('submitted',)" decoration-warning="x_state in ('corrections',)" decoration-danger="x_state in ('rejected', 'expired')"/>
+                    </div>
+                    <field name="x_project_id" class="text-muted"/>
+                    <field name="x_authority" class="small"/>
+                    <div class="d-flex justify-content-between gap-2" invisible="not x_next_action"><span class="text-muted">Next action</span><field name="x_next_action"/></div>
+                    <div class="d-flex justify-content-between gap-2" invisible="not x_deadline"><span class="text-muted">Deadline / visit</span><field name="x_deadline"/></div>
+                    <footer class="pt-1">
+                        <field name="x_kind" class="text-muted small"/>
+                        <div class="ms-auto"><field name="activity_ids" widget="kanban_activity"/></div>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="swd_permit_view_calendar" model="ir.ui.view">
+        <field name="name">swd.permit.calendar</field>
+        <field name="model">swd.permit</field>
+        <field name="arch" type="xml">
+            <calendar string="Permits &amp; inspections" date_start="x_deadline" color="x_project_id" mode="month" event_open_popup="1" quick_create="0">
+                <field name="x_project_id" filters="1"/>
+                <field name="x_kind"/>
+                <field name="x_authority"/>
+                <field name="x_next_action"/>
+                <field name="x_state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="swd_permit_view_activity" model="ir.ui.view">
+        <field name="name">swd.permit.activity</field>
+        <field name="model">swd.permit</field>
+        <field name="arch" type="xml">
+            <activity string="Permits &amp; inspections">
+                <templates>
+                    <div t-name="activity-box" class="d-flex flex-column">
+                        <field name="x_name" class="o_text_block fw-bold"/>
+                        <field name="x_project_id" class="o_text_block text-muted"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="swd_permit_view_search" model="ir.ui.view">
+        <field name="name">swd.permit.search</field>
+        <field name="model">swd.permit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name"/>
+                <field name="x_project_id"/>
+                <field name="x_authority"/>
+                <field name="x_permit_number"/>
+                <filter name="pending" string="Pending" domain="[('x_state', 'in', ('draft', 'submitted', 'corrections'))]"/>
+                <filter name="corrections" string="Corrections requested" domain="[('x_state', '=', 'corrections')]"/>
+                <filter name="approved" string="Approved" domain="[('x_state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="inspections" string="Inspections" domain="[('x_kind', '=', 'inspection')]"/>
+                <filter name="late" string="Past deadline" domain="[('x_deadline', '&lt;', context_today().strftime('%Y-%m-%d')), ('x_state', 'not in', ('approved', 'rejected'))]"/>
+                <filter name="deadline" string="Deadline" date="x_deadline"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'x_kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_swd_permit" model="ir.actions.act_window">
         <field name="name">Permits &amp; inspections</field>
         <field name="res_model">swd.permit</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,calendar,activity,form</field>
     </record>
 
     <!-- Punch list -->
@@ -77,21 +160,115 @@
         <field name="name">swd.punch.item.list</field>
         <field name="model">swd.punch.item</field>
         <field name="arch" type="xml">
-            <list editable="bottom" decoration-success="x_state == 'accepted'" decoration-muted="x_state == 'done'">
+            <list editable="bottom" decoration-muted="x_state in ('done', 'accepted')">
                 <field name="x_project_id" optional="show"/>
                 <field name="x_location"/>
                 <field name="x_description"/>
-                <field name="x_responsible_id" widget="many2one_avatar_user"/>
-                <field name="x_priority" widget="priority"/>
-                <field name="x_deadline"/>
-                <field name="x_blocking_milestone_id" optional="show"/>
-                <field name="x_state" widget="badge" width="180px"/>
+                <field name="x_responsible_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="x_priority" widget="priority" optional="show"/>
+                <field name="x_deadline" widget="remaining_days" optional="show"/>
+                <field name="x_blocking_milestone_id" optional="hide"/>
+                <field name="x_portal_visible" widget="boolean_toggle" optional="hide"/>
+                <field name="x_state" widget="badge" width="180px" decoration-success="x_state == 'accepted'" decoration-info="x_state in ('in_progress', 'done')"
+                       decoration-warning="x_state == 'open'"/>
             </list>
         </field>
     </record>
+    <record id="swd_punch_item_view_form" model="ir.ui.view">
+        <field name="name">swd.punch.item.form</field>
+        <field name="model">swd.punch.item</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="x_state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="x_description" placeholder="Touch up stucco around W03"/></h1></div>
+                    <group>
+                        <group string="Where">
+                            <field name="x_project_id"/>
+                            <field name="x_contract_id"/>
+                            <field name="x_location"/>
+                            <field name="x_portal_visible" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Follow-up">
+                            <field name="x_responsible_id" widget="many2one_avatar_user"/>
+                            <field name="x_priority" widget="priority"/>
+                            <field name="x_deadline"/>
+                            <field name="x_blocking_milestone_id"/>
+                        </group>
+                    </group>
+                    <separator string="Photos"/>
+                    <field name="x_photo_ids" widget="many2many_binary"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="swd_punch_item_view_kanban" model="ir.ui.view">
+        <field name="name">swd.punch.item.kanban</field>
+        <field name="model">swd.punch.item</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="x_state" group_create="0" group_edit="0" group_delete="0" quick_create="0">
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_description" class="fw-bold fs-5"/>
+                    </div>
+                    <field name="x_project_id" class="text-muted"/>
+                    <field name="x_location" class="small"/>
+                    <div class="d-flex justify-content-between gap-2" invisible="not x_deadline"><span class="text-muted">Deadline</span><field name="x_deadline"/></div>
+                    <footer class="pt-1">
+                        <field name="x_priority" widget="priority"/>
+                        <field name="x_responsible_id" widget="many2one_avatar_user" class="ms-auto"/>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="swd_punch_item_view_calendar" model="ir.ui.view">
+        <field name="name">swd.punch.item.calendar</field>
+        <field name="model">swd.punch.item</field>
+        <field name="arch" type="xml">
+            <calendar string="Punch list" date_start="x_deadline" color="x_responsible_id" mode="month" event_open_popup="1" quick_create="0">
+                <field name="x_project_id" filters="1"/>
+                <field name="x_location"/>
+                <field name="x_responsible_id" filters="1"/>
+                <field name="x_state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="swd_punch_item_view_search" model="ir.ui.view">
+        <field name="name">swd.punch.item.search</field>
+        <field name="model">swd.punch.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_description"/>
+                <field name="x_project_id"/>
+                <field name="x_location"/>
+                <field name="x_responsible_id"/>
+                <filter name="open" string="To do" domain="[('x_state', 'in', ('open', 'in_progress'))]"/>
+                <filter name="done" string="Done" domain="[('x_state', 'in', ('done', 'accepted'))]"/>
+                <separator/>
+                <filter name="mine" string="Assigned to me" domain="[('x_responsible_id', '=', uid)]"/>
+                <filter name="urgent" string="High priority" domain="[('x_priority', 'in', ('1', '2'))]"/>
+                <filter name="late" string="Past deadline" domain="[('x_deadline', '&lt;', context_today().strftime('%Y-%m-%d')), ('x_state', 'in', ('open', 'in_progress'))]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_responsible" string="Responsible" context="{'group_by': 'x_responsible_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_swd_punch_item" model="ir.actions.act_window">
         <field name="name">Punch list</field>
         <field name="res_model">swd.punch.item</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">list,kanban,calendar,form</field>
     </record>
 </odoo>

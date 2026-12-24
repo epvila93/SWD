@@ -4,21 +4,76 @@
         <field name="name">swd.milestone.list</field>
         <field name="model">swd.milestone</field>
         <field name="arch" type="xml">
-            <list create="0" decoration-success="x_state == 'paid'" decoration-warning="x_state == 'eligible'" decoration-danger="x_state == 'blocked'">
+            <list create="0" decoration-muted="x_state == 'paid'">
                 <field name="x_project_id"/>
                 <field name="x_agreement_label" string="Agreement"/>
                 <field name="x_name"/>
+                <field name="x_partner_id" optional="hide"/>
                 <field name="x_trigger_type" optional="show"/>
-                <field name="x_due_date" optional="show"/>
+                <field name="x_due_date" widget="remaining_days" optional="show" invisible="x_state == 'paid'"/>
                 <field name="x_net_amount" sum="Amount"/>
-                <field name="x_invoiced_amount" sum="Invoiced"/>
-                <field name="x_paid_amount" sum="Paid"/>
+                <field name="x_invoiced_amount" sum="Invoiced" optional="show"/>
+                <field name="x_paid_amount" sum="Paid" optional="show"/>
                 <field name="x_remaining_amount" sum="Remaining"/>
                 <field name="x_currency_id" column_invisible="1"/>
                 <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'paid'"
                        decoration-warning="x_state in ('eligible', 'partially_invoiced')" decoration-info="x_state in ('invoiced', 'partially_paid')"
                        decoration-danger="x_state == 'blocked'"/>
             </list>
+        </field>
+    </record>
+
+    <record id="swd_milestone_view_kanban" model="ir.ui.view">
+        <field name="name">swd.milestone.kanban</field>
+        <field name="model">swd.milestone</field>
+        <field name="arch" type="xml">
+            <kanban records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0" create="0">
+                <field name="x_currency_id"/>
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_name" class="fw-bold fs-5"/>
+                        <field name="x_state" widget="badge" decoration-success="x_state in ('paid',)" decoration-info="x_state in ('invoiced', 'partially_paid')" decoration-warning="x_state in ('eligible', 'partially_invoiced')" decoration-danger="x_state in ('blocked',)"/>
+                    </div>
+                    <field name="x_project_id" class="text-muted"/>
+                    <field name="x_agreement_label" class="small"/>
+                    <div class="d-flex flex-column gap-1 my-2">
+                    <div class="d-flex justify-content-between gap-2"><span class="text-muted">Amount</span><field name="x_net_amount" class="fw-bold"/></div>
+                    <div class="d-flex justify-content-between gap-2"><span class="text-muted">Remaining</span><field name="x_remaining_amount"/></div>
+                    <div class="d-flex justify-content-between gap-2" invisible="not x_due_date"><span class="text-muted">Due date</span><field name="x_due_date"/></div>
+                    </div>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="swd_milestone_view_calendar" model="ir.ui.view">
+        <field name="name">swd.milestone.calendar</field>
+        <field name="model">swd.milestone</field>
+        <field name="arch" type="xml">
+            <calendar create="0" edit="0" string="Payment schedule" date_start="x_due_date" color="x_project_id" mode="month" event_open_popup="1" quick_create="0">
+                <field name="x_project_id" filters="1"/>
+                <field name="x_agreement_label"/>
+                <field name="x_net_amount"/>
+                <field name="x_remaining_amount"/>
+                <field name="x_state"/>
+                <field name="x_currency_id" invisible="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="swd_milestone_view_pivot" model="ir.ui.view">
+        <field name="name">swd.milestone.pivot</field>
+        <field name="model">swd.milestone</field>
+        <field name="arch" type="xml">
+            <pivot string="Payment schedule" sample="1">
+                <field name="x_project_id" type="row"/>
+                <field name="x_state" type="col"/>
+                <field name="x_net_amount" type="measure"/>
+                <field name="x_paid_amount" type="measure"/>
+                <field name="x_remaining_amount" type="measure"/>
+            </pivot>
         </field>
     </record>
 
@@ -111,12 +166,18 @@
                 <field name="x_project_id"/>
                 <field name="x_contract_id"/>
                 <field name="x_change_order_id"/>
-                <filter name="eligible" string="Eligible, not invoiced" domain="[('x_state', 'in', ('eligible', 'partially_invoiced'))]"/>
+                <field name="x_partner_id"/>
+                <filter name="eligible" string="Ready to invoice" domain="[('x_state', 'in', ('eligible', 'partially_invoiced'))]"/>
                 <filter name="blocked" string="Blocked" domain="[('x_state', '=', 'blocked')]"/>
                 <filter name="open" string="Not paid" domain="[('x_is_active', '=', True), ('x_state', '!=', 'paid')]"/>
                 <filter name="active_obligation" string="Active obligations" domain="[('x_is_active', '=', True)]"/>
+                <separator/>
+                <filter name="overdue" string="Overdue" domain="[('x_due_date', '&lt;', context_today().strftime('%Y-%m-%d')), ('x_is_active', '=', True), ('x_state', '!=', 'paid')]"/>
+                <filter name="due" string="Due date" date="x_due_date"/>
                 <group>
                     <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_client" string="Client" context="{'group_by': 'x_partner_id'}"/>
+                    <filter name="group_due" string="Due month" context="{'group_by': 'x_due_date:month'}"/>
                     <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
                 </group>
             </search>
@@ -124,15 +185,15 @@
     </record>
 
     <record id="action_swd_milestone" model="ir.actions.act_window">
-        <field name="name">Payment milestones</field>
+        <field name="name">Payment schedule</field>
         <field name="res_model">swd.milestone</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,calendar,pivot,form</field>
         <field name="context">{'search_default_active_obligation': 1, 'search_default_group_project': 1}</field>
     </record>
     <record id="action_swd_milestone_eligible" model="ir.actions.act_window">
         <field name="name">Ready to invoice</field>
         <field name="res_model">swd.milestone</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,calendar,pivot,form</field>
         <field name="context">{'search_default_eligible': 1, 'search_default_group_project': 1}</field>
     </record>
 </odoo>

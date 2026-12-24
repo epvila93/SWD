@@ -17,13 +17,15 @@
                     <button name="action_swd_send" type="object" string="Send again" invisible="x_estimate_state != 'sent'"/>
                     <button name="action_swd_convert" type="object" string="Convert" class="btn-primary"
                             invisible="x_estimate_state != 'approved'"/>
-                    <button name="action_swd_lost" type="object" string="Not approved"
+                    <button name="action_swd_lost" type="object" string="Mark not approved"
                             invisible="x_estimate_state not in ('sent', 'approved')"/>
                     <button name="action_swd_reopen" type="object" string="Back to draft"
                             invisible="x_estimate_state not in ('sent', 'approved', 'lost')"/>
                     <field name="x_estimate_state" widget="statusbar" statusbar_visible="draft,sent,approved,converted"/>
                 </header>
                 <sheet>
+                    <widget name="web_ribbon" title="Not approved" bg_color="text-bg-danger" invisible="x_estimate_state != 'lost'"/>
+                    <widget name="web_ribbon" title="Converted" invisible="x_estimate_state != 'converted'"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_swd_open_project" type="object" class="oe_stat_button" icon="fa-folder-open-o"
                                 invisible="not x_project_id">
@@ -62,6 +64,7 @@
                             <field name="user_id" string="Follow-up by" widget="many2one_avatar_user"/>
                         </group>
                     </group>
+                    <separator string="What is included"/>
                     <field name="order_line" context="{'swd_estimate': True}" readonly="x_estimate_state not in ('draft', 'sent')">
                         <list editable="bottom" decoration-muted="x_is_fee">
                             <control>
@@ -118,7 +121,7 @@
                 <field name="date_order" string="Date" options="{'show_time': false}" optional="show"/>
                 <field name="validity_date" string="Valid until" optional="hide"/>
                 <field name="activity_ids" widget="list_activity" string="Follow-up" optional="show"/>
-                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="user_id" string="Follow-up by" optional="hide" widget="many2one_avatar_user"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="amount_total" string="Total" sum="Total" widget="monetary"/>
                 <field name="x_project_id" optional="hide"/>
@@ -145,23 +148,87 @@
                 <filter name="converted" string="Converted" domain="[('x_estimate_state', '=', 'converted')]"/>
                 <separator/>
                 <filter name="mine" string="My estimates" domain="[('user_id', '=', uid)]"/>
+                <filter name="expired" string="Expired" domain="[('validity_date', '&lt;', context_today().strftime('%Y-%m-%d')), ('x_estimate_state', 'in', ('draft', 'sent'))]"/>
+                <filter name="lost" string="Not approved" domain="[('x_estimate_state', '=', 'lost')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date_order"/>
                 <group>
                     <filter name="group_state" string="Status" context="{'group_by': 'x_estimate_state'}"/>
                     <filter name="group_client" string="Client" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_user" string="Follow-up by" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date_order:month'}"/>
                 </group>
             </search>
+        </field>
+    </record>
+
+    <record id="sale_order_swd_estimate_view_kanban" model="ir.ui.view">
+        <field name="name">sale.order.kanban.swd</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="x_estimate_state" records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0">
+                <field name="currency_id"/>
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_title" class="fw-bold fs-5"/>
+                        <field name="name" class="text-muted small text-nowrap"/>
+                    </div>
+                    <field name="partner_id" class="text-muted"/>
+                    <field name="x_property_id" class="small text-muted"/>
+                    <div class="d-flex justify-content-between gap-2" invisible="not validity_date"><span class="text-muted">Valid until</span><field name="validity_date"/></div>
+                    <footer class="pt-1">
+                        <field name="amount_total" widget="monetary" class="fw-bold"/>
+                        <div class="d-flex align-items-center gap-2 ms-auto"><field name="activity_ids" widget="kanban_activity"/><field name="user_id" widget="many2one_avatar_user"/></div>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="sale_order_swd_estimate_view_activity" model="ir.ui.view">
+        <field name="name">sale.order.activity.swd</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <activity string="Estimates">
+                <templates>
+                    <div t-name="activity-box" class="d-flex flex-column">
+                        <field name="x_title" class="o_text_block fw-bold"/>
+                        <field name="partner_id" class="o_text_block text-muted"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="sale_order_swd_estimate_view_graph" model="ir.ui.view">
+        <field name="name">sale.order.graph.swd</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <graph string="Estimates" type="bar" sample="1">
+                <field name="date_order" interval="month"/>
+                <field name="x_estimate_state"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
         </field>
     </record>
 
     <record id="action_swd_estimate" model="ir.actions.act_window">
         <field name="name">Estimates</field>
         <field name="res_model">sale.order</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">kanban,list,activity,graph,form</field>
         <field name="domain">[('x_is_estimate', '=', True)]</field>
         <field name="context">{'default_x_is_estimate': True, 'search_default_open': 1}</field>
         <field name="search_view_id" ref="sale_order_view_search_swd_estimate"/>
         <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('sale_order_swd_estimate_view_kanban')}),
             Command.create({'view_mode': 'list', 'view_id': ref('sale_order_view_list_swd_estimate')}),
+            Command.create({'view_mode': 'activity', 'view_id': ref('sale_order_swd_estimate_view_activity')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('sale_order_swd_estimate_view_graph')}),
             Command.create({'view_mode': 'form', 'view_id': ref('sale_order_view_form_swd_estimate')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create the first estimate</p>

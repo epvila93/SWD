@@ -4,23 +4,26 @@
         <field name="name">swd.opening.list</field>
         <field name="model">swd.opening</field>
         <field name="arch" type="xml">
-            <list decoration-warning="x_revision_alert" decoration-success="x_state == 'installed'" decoration-info="x_state in ('backorder', 'production')">
+            <list multi_edit="1" decoration-warning="x_revision_alert">
                 <field name="x_project_id" optional="show"/>
                 <field name="x_code"/>
                 <field name="x_location"/>
                 <field name="x_system"/>
-                <field name="x_configuration"/>
-                <field name="x_size_label"/>
+                <field name="x_configuration" optional="hide"/>
+                <field name="x_size_label" optional="show"/>
                 <field name="x_quantity" sum="Units"/>
-                <field name="x_approval_ref" optional="show"/>
+                <field name="x_manufacturer_id" optional="hide"/>
+                <field name="x_approval_ref" optional="hide"/>
                 <field name="x_unit_cost" optional="hide" groups="swd_base.group_swd_manager,swd_base.group_swd_purchasing"/>
-                <field name="x_cost_total" optional="show" sum="Cost" groups="swd_base.group_swd_manager,swd_base.group_swd_purchasing"/>
-                <field name="x_purchase_id" optional="show"/>
+                <field name="x_cost_total" optional="hide" sum="Cost" groups="swd_base.group_swd_manager,swd_base.group_swd_purchasing"/>
+                <field name="x_purchase_id" optional="hide"/>
+                <field name="x_expected_date" string="Expected" optional="show"/>
                 <field name="x_delivery_state" widget="badge" width="120px" optional="show"/>
                 <field name="x_currency_id" column_invisible="1"/>
                 <field name="x_revision_alert" column_invisible="1"/>
                 <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'installed'"
                        decoration-warning="x_state in ('backorder', 'production')" decoration-info="x_state in ('ordered', 'received')"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
             </list>
         </field>
     </record>
@@ -85,47 +88,59 @@
                         <field name="x_location" placeholder="Master bath"/>
                     </div>
                     <group>
-                        <group string="Product">
+                        <group string="Where it goes">
                             <field name="x_project_id"/>
                             <field name="x_contract_id"/>
                             <field name="x_opening_type"/>
+                            <field name="x_level"/>
+                            <field name="x_portal_visible" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Measurements">
+                            <label for="x_width_estimated" string="Estimated (in)"/>
+                            <div class="o_swd_measure">
+                                <field name="x_width_estimated"/> <span class="text-muted">wide ×</span>
+                                <field name="x_height_estimated"/> <span class="text-muted">high</span>
+                            </div>
+                            <label for="x_width_verified" string="Verified on site (in)"/>
+                            <div class="o_swd_measure">
+                                <field name="x_width_verified"/> <span class="text-muted">wide ×</span>
+                                <field name="x_height_verified"/> <span class="text-muted">high</span>
+                            </div>
+                            <field name="x_size_label"/>
+                            <field name="x_quantity"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Product">
                             <field name="x_product_id"/>
                             <field name="x_system"/>
                             <field name="x_configuration"/>
                             <field name="x_manufacturer_id"/>
                             <field name="x_frame_finish"/>
                             <field name="x_glass"/>
-                            <field name="x_impact" widget="boolean_toggle"/>
-                            <field name="x_low_e" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Approval &amp; price">
                             <field name="x_approval_ref"/>
                             <field name="x_design_pressure"/>
-                        </group>
-                        <group string="Measurements">
-                            <field name="x_level"/>
-                            <field name="x_width_estimated"/>
-                            <field name="x_height_estimated"/>
-                            <field name="x_width_verified"/>
-                            <field name="x_height_verified"/>
-                            <field name="x_size_label"/>
-                            <field name="x_quantity"/>
+                            <field name="x_impact" widget="boolean_toggle"/>
+                            <field name="x_low_e" widget="boolean_toggle"/>
                             <field name="x_currency_id" invisible="1"/>
                             <field name="x_unit_cost" groups="swd_base.group_swd_manager,swd_base.group_swd_purchasing"/>
                             <field name="x_unit_price" groups="swd_base.group_swd_sales"/>
-                            <field name="x_portal_visible" widget="boolean_toggle"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Ordering &amp; delivery" name="delivery">
                             <group>
-                                <group>
+                                <group string="Supplier order">
                                     <field name="x_purchase_line_id" readonly="1"/>
                                     <field name="x_purchase_id"/>
                                     <field name="x_qty_received"/>
                                     <field name="x_delivery_state"/>
                                     <field name="x_expected_date"/>
                                 </group>
-                                <group>
-                                    <field name="x_defect_note"/>
+                                <group string="Problems">
+                                    <field name="x_defect_note" placeholder="Broken glass, missing hardware, claim number…"/>
                                 </group>
                             </group>
                         </page>
@@ -151,6 +166,64 @@
         </field>
     </record>
 
+    <record id="swd_opening_view_kanban" model="ir.ui.view">
+        <field name="name">swd.opening.kanban</field>
+        <field name="model">swd.opening</field>
+        <field name="arch" type="xml">
+            <kanban records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0">
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_code" class="fw-bold fs-5"/>
+                        <field name="x_state" widget="badge" decoration-success="x_state in ('installed', 'corrected')" decoration-info="x_state in ('ordered', 'received')" decoration-warning="x_state in ('backorder', 'production')"/>
+                    </div>
+                    <field name="x_location" class="text-muted"/>
+                    <field name="x_project_id" class="small text-muted"/>
+                    <div class="my-2">
+                        <div><field name="x_system"/> <field name="x_configuration"/></div>
+                        <div class="text-muted"><field name="x_size_label"/></div>
+                    </div>
+                    <span class="badge rounded-pill text-bg-warning align-self-start" invisible="not x_revision_alert">Revised after ordering</span>
+                    <div class="d-flex justify-content-between gap-2" invisible="not x_expected_date or x_state in ('received', 'installed', 'corrected')"><span class="text-muted">Expected delivery</span><field name="x_expected_date"/></div>
+                    <footer class="pt-1">
+                        <span class="text-muted">Qty <field name="x_quantity"/></span>
+                        <div class="ms-auto"><field name="activity_ids" widget="kanban_activity"/></div>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="swd_opening_view_calendar" model="ir.ui.view">
+        <field name="name">swd.opening.calendar</field>
+        <field name="model">swd.opening</field>
+        <field name="arch" type="xml">
+            <calendar string="Expected deliveries" date_start="x_expected_date" color="x_project_id" mode="month" event_open_popup="1" quick_create="0">
+                <field name="x_project_id" filters="1"/>
+                <field name="x_location"/>
+                <field name="x_system"/>
+                <field name="x_quantity"/>
+                <field name="x_state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="swd_opening_view_activity" model="ir.ui.view">
+        <field name="name">swd.opening.activity</field>
+        <field name="model">swd.opening</field>
+        <field name="arch" type="xml">
+            <activity string="Openings">
+                <templates>
+                    <div t-name="activity-box" class="d-flex flex-column">
+                        <field name="x_code" class="o_text_block fw-bold"/>
+                        <field name="x_project_id" class="o_text_block text-muted"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
     <record id="swd_opening_view_search" model="ir.ui.view">
         <field name="name">swd.opening.search</field>
         <field name="model">swd.opening</field>
@@ -159,12 +232,24 @@
                 <field name="x_code"/>
                 <field name="x_project_id"/>
                 <field name="x_system"/>
+                <field name="x_location"/>
+                <field name="x_manufacturer_id"/>
+                <filter name="to_measure" string="To measure" domain="[('x_state', '=', 'to_measure')]"/>
+                <filter name="to_order" string="Approved, to order" domain="[('x_state', '=', 'approved')]"/>
                 <filter name="pending_delivery" string="Pending / backorder" domain="[('x_state', 'in', ('ordered', 'production', 'backorder'))]"/>
                 <filter name="revised" string="Revised after ordering" domain="[('x_revision_alert', '=', True)]"/>
+                <filter name="to_install" string="Received, to install" domain="[('x_state', '=', 'received')]"/>
+                <separator/>
+                <filter name="expected" string="Expected delivery" date="x_expected_date"/>
                 <group>
                     <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
                     <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
+                    <filter name="group_manufacturer" string="Manufacturer" context="{'group_by': 'x_manufacturer_id'}"/>
                 </group>
+                <searchpanel>
+                    <field name="x_project_id" icon="fa-folder-open-o" enable_counters="1"/>
+                    <field name="x_state" icon="fa-tasks" select="multi" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
@@ -172,7 +257,7 @@
     <record id="action_swd_opening" model="ir.actions.act_window">
         <field name="name">Openings &amp; products</field>
         <field name="res_model">swd.opening</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,calendar,activity,form</field>
         <!-- Cada obra tiene su propio calendario de aberturas: se agrupan por expediente -->
         <field name="context">{'search_default_group_project': 1}</field>
         <field name="help" type="html">

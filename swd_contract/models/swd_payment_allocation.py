@@ -38,7 +38,6 @@ class SwdPaymentAllocation(models.Model):
         string="Status",
     )
     x_counts = fields.Boolean(compute="_compute_x_counts", store=True, string="Counts")
-    x_is_advance = fields.Boolean(compute="_compute_x_is_advance", string="Advance")
     x_reversal_reason = fields.Char(string="Reversal reason", readonly=True)
     x_reversed_by_id = fields.Many2one("res.users", string="Reversed by", readonly=True)
     x_reversed_date = fields.Datetime(string="Reversed on", readonly=True)
@@ -64,11 +63,6 @@ class SwdPaymentAllocation(models.Model):
     def _compute_x_counts(self):
         for allocation in self:
             allocation.x_counts = allocation.x_state == "active" and allocation.x_payment_id.x_counts
-
-    @api.depends("x_invoice_id")
-    def _compute_x_is_advance(self):
-        for allocation in self:
-            allocation.x_is_advance = not allocation.x_invoice_id
 
     def _compute_x_display(self):
         for allocation in self:

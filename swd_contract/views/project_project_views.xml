@@ -64,7 +64,7 @@
                         <list delete="0" create="0">
                             <field name="x_name"/>
                             <field name="x_title"/>
-                            <field name="x_contract_type"/>
+                            <field name="x_contract_type" optional="hide"/>
                             <field name="x_current_value" sum="Total"/>
                             <field name="x_paid_amount" sum="Total"/>
                             <field name="x_balance" sum="Total"/>
@@ -76,9 +76,9 @@
                     <field name="x_change_order_ids" context="{'default_x_project_id': id}">
                         <list delete="0" create="0">
                             <field name="x_name"/>
-                            <field name="x_revision"/>
                             <field name="x_title"/>
-                            <field name="x_contract_id"/>
+                            <field name="x_contract_id" optional="hide"/>
+                            <field name="x_revision" optional="hide"/>
                             <field name="x_amount"/>
                             <field name="x_currency_id" column_invisible="1"/>
                             <field name="x_state" widget="badge" width="140px"/>
@@ -87,12 +87,12 @@
                 </page>
                 <page string="Invoices &amp; payments" name="swd_billing" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting">
                     <group>
-                        <group>
+                        <group string="Agreed">
                             <field name="x_fin_original"/>
                             <field name="x_fin_changes"/>
                             <field name="x_fin_pending_approval"/>
                         </group>
-                        <group>
+                        <group string="Billed">
                             <field name="x_fin_invoiced"/>
                             <field name="x_fin_invoice_balance"/>
                             <field name="x_fin_to_invoice"/>
@@ -130,15 +130,44 @@
                         <list decoration-muted="x_state == 'reversed'">
                             <field name="x_date"/>
                             <field name="x_payment_id"/>
-                            <field name="x_contract_id"/>
+                            <field name="x_contract_id" optional="hide"/>
                             <field name="x_milestone_id"/>
                             <field name="x_amount" sum="Applied"/>
                             <field name="x_currency_id" column_invisible="1"/>
-                            <field name="x_state"/>
+                            <field name="x_state" widget="badge" width="120px"/>
                         </list>
                     </field>
                 </page>
             </page>
+        </field>
+    </record>
+
+    <record id="swd_project_view_kanban_contract" model="ir.ui.view">
+        <field name="name">project.project.swd.kanban.contract</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="swd_base.swd_project_view_kanban"/>
+        <field name="arch" type="xml">
+            <div name="swd_card_body" position="inside">
+                <div class="d-flex justify-content-between gap-2" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"><span class="text-muted">Contracted</span><field name="x_fin_current" class="fw-bold"/></div>
+                <div class="d-flex justify-content-between gap-2" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"><span class="text-muted">Left to collect</span><field name="x_fin_contract_balance"/></div>
+            </div>
+            <templates position="before">
+                <field name="x_currency_id"/>
+            </templates>
+        </field>
+    </record>
+
+    <record id="swd_project_view_list_contract" model="ir.ui.view">
+        <field name="name">project.project.swd.list.contract</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="swd_base.swd_project_view_list"/>
+        <field name="arch" type="xml">
+            <field name="x_physical_status" position="before">
+                <field name="x_currency_id" column_invisible="1"/>
+                <field name="x_fin_current" string="Contracted" optional="show" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"/>
+                <field name="x_fin_contract_balance" optional="hide" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"/>
+                <field name="x_fin_paid_pct" widget="progressbar" optional="hide" groups="swd_base.group_swd_sales,swd_base.group_swd_accounting"/>
+            </field>
         </field>
     </record>
 </odoo>

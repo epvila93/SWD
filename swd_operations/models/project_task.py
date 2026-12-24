@@ -9,8 +9,3 @@ class ProjectTask(models.Model):
     x_opening_ids = fields.Many2many("swd.opening", string="Openings")
     x_permit_id = fields.Many2one("swd.permit", string="Depends on permit",
                                   help="The task cannot start until this permit is approved.")
-    x_permit_ready = fields.Boolean(compute="_compute_x_permit_ready", string="Permit ready")
-
-    def _compute_x_permit_ready(self):
-        for task in self:
-            task.x_permit_ready = not task.x_permit_id or task.x_permit_id.x_state == "approved"

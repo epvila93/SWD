@@ -518,7 +518,7 @@ msgstr "Todas las piezas"
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
 msgid "Amount"
-msgstr "Monto"
+msgstr "Importe"
 
 #. module: swd_portal
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_payments
@@ -622,6 +622,7 @@ msgid "Client allows showing it"
 msgstr "El cliente permite mostrarla"
 
 #. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_no_access
 #: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
 msgid "Client portal"
 msgstr "Portal del cliente"
@@ -695,7 +696,7 @@ msgstr "Trabajo terminado"
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_contract
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_overview
 msgid "Completion target"
-msgstr "Meta de finalización"
+msgstr "Fecha objetivo"
 
 #. module: swd_portal
 #: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__condo
@@ -867,6 +868,7 @@ msgid "Description"
 msgstr "Descripción"
 
 #. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_account_move__display_name
 #: model:ir.model.fields,field_description:swd_portal.field_project_project__display_name
 #: model:ir.model.fields,field_description:swd_portal.field_sale_order__display_name
 #: model:ir.model.fields,field_description:swd_portal.field_swd_change_order__display_name
@@ -878,6 +880,7 @@ msgstr "Nombre mostrado"
 
 #. module: swd_portal
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_private
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_no_access
 msgid "Do you need your access? Contact"
 msgstr "¿Necesita su acceso? Comuníquese con"
 
@@ -1048,6 +1051,7 @@ msgid "How was our work?"
 msgstr "¿Cómo fue nuestro trabajo?"
 
 #. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_account_move__id
 #: model:ir.model.fields,field_description:swd_portal.field_project_project__id
 #: model:ir.model.fields,field_description:swd_portal.field_sale_order__id
 #: model:ir.model.fields,field_description:swd_portal.field_swd_change_order__id
@@ -1486,6 +1490,7 @@ msgstr "Publicar"
 #. module: swd_portal
 #: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_published
 #: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_form
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_search
 msgid "Published"
 msgstr "Publicado"
 
@@ -1796,11 +1801,6 @@ msgid "Supplier"
 msgstr "Proveedor"
 
 #. module: swd_portal
-#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__supply_install
-msgid "Supply & install windows/Doors"
-msgstr "Suministro e instalación de ventanas/puertas"
-
-#. module: swd_portal
 #: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__supply_only
 msgid "Supply only"
 msgstr "Solo suministro"
@@ -1967,6 +1967,7 @@ msgstr "Activar"
 
 #. module: swd_portal
 #: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_project_type
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_search
 msgid "Type of work"
 msgstr "Tipo de trabajo"
 
@@ -2069,6 +2070,7 @@ msgstr "Días hábiles"
 
 #. module: swd_portal
 #: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_year
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_search
 msgid "Year"
 msgstr "Año"
 
@@ -2337,3 +2339,76 @@ msgstr "Estamos actualizando su estimado"
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
 msgid "Write to us"
 msgstr "Escríbanos"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_no_access
+msgid ". If the email came to another address, sign in with that one."
+msgstr ". Si el correo llegó a otra dirección, entre con esa."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_no_access
+msgid "Go to my projects"
+msgstr "Ir a mis proyectos"
+
+#. module: swd_portal
+#: model:ir.model,name:swd_portal.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid ""
+"Office preview: this is what the client sees. Nothing can be signed or sent "
+"from here."
+msgstr ""
+"Vista previa de la oficina: esto es lo que ve el cliente. Desde aquí no se "
+"puede firmar ni enviar nada."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_layout
+msgid "Open the project file"
+msgstr "Abrir el expediente"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_no_access
+msgid "Sign in with another user"
+msgstr "Entrar con otro usuario"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_no_access
+msgid "This page is not available with this user"
+msgstr "Esta página no está disponible con este usuario"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_no_access
+msgid "You are signed in as"
+msgstr "Inició sesión como"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_kanban
+msgid ""
+"<span class=\"badge rounded-pill text-bg-success flex-shrink-0\" "
+"invisible=\"not x_published\">Published</span>"
+msgstr ""
+"<span class=\"badge rounded-pill text-bg-success flex-shrink-0\" "
+"invisible=\"not x_published\">Publicado</span>"
+
+#. module: swd_portal
+#: model:ir.model.fields,field_description:swd_portal.field_swd_gallery_work__x_cover
+msgid "Cover photo"
+msgstr "Foto de portada"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_search
+msgid "Not published"
+msgstr "Sin publicar"
+
+#. module: swd_portal
+#: model:ir.model.fields.selection,name:swd_portal.selection__swd_gallery_work__x_project_type__supply_install
+msgid "Supply & install windows and doors"
+msgstr "Suministro e instalación de ventanas y puertas"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.swd_gallery_work_view_kanban
+msgid "photos"
+msgstr "fotos"

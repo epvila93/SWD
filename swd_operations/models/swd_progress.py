@@ -48,14 +48,22 @@ class SwdProjectUpdate(models.Model):
     x_kind = fields.Selection(
         [("milestone", "Milestone"), ("delivery", "Delivery"), ("payment", "Payment"), ("change", "Change order"),
          ("inspection", "Inspection"), ("blocker", "Blocker / delay"), ("photo", "Photos"), ("note", "Note")],
-        default="note", string="Kind",
+        default="note", string="Type",
     )
     x_photo_ids = fields.Many2many(
         "ir.attachment", "swd_project_update_photo_rel", "update_id", "attachment_id", string="Photos"
     )
+    x_cover = fields.Binary(compute="_compute_x_cover", string="Cover photo")
     x_published = fields.Boolean(string="Published to client")
     x_published_date = fields.Datetime(string="Published on", readonly=True)
     x_author_id = fields.Many2one("res.users", string="Author", default=lambda self: self.env.user)
+
+    @api.depends("x_photo_ids")
+    def _compute_x_cover(self):
+        """Primera foto, para reconocer el avance de un vistazo en las tarjetas."""
+        for update in self:
+            photos = update.sudo().x_photo_ids.filtered(lambda a: (a.mimetype or "").startswith("image/"))
+            update.x_cover = photos[:1].datas
 
     def write(self, vals):
         if "x_published" in vals and not self.env.context.get("swd_publish"):

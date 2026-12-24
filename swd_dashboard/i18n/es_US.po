@@ -219,8 +219,8 @@ msgstr "Pagos por verificar"
 
 #. module: swd_dashboard
 #: model_terms:ir.ui.view,arch_db:swd_dashboard.swd_project_view_list_pane
-msgid "Physical"
-msgstr "Físico"
+msgid "Progress"
+msgstr "Avance"
 
 #. module: swd_dashboard
 #. odoo-javascript

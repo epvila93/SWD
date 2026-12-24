@@ -8,11 +8,33 @@
                 <field name="create_date" string="Received on"/>
                 <field name="x_name"/>
                 <field name="x_phone" widget="phone"/>
-                <field name="x_email" widget="email"/>
-                <field name="x_city"/>
+                <field name="x_email" widget="email" optional="show"/>
+                <field name="x_city" optional="show"/>
                 <field name="x_service"/>
                 <field name="x_state" widget="badge" width="140px" decoration-warning="x_state == 'new'" decoration-success="x_state == 'converted'"/>
             </list>
+        </field>
+    </record>
+
+    <record id="swd_web_request_view_kanban" model="ir.ui.view">
+        <field name="name">swd.web.request.kanban</field>
+        <field name="model">swd.web.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="x_state" records_draggable="0" group_create="0" group_edit="0" group_delete="0" quick_create="0" create="0">
+                <templates>
+                <t t-name="card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <field name="x_name" class="fw-bold fs-5"/>
+                    </div>
+                    <field name="x_service" class="text-muted"/>
+                    <field name="x_city" class="small"/>
+                    <div class="my-2"><field name="x_phone" widget="phone"/></div>
+                    <footer class="pt-1">
+                        <field name="create_date" widget="date" class="text-muted small"/>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
@@ -55,7 +77,13 @@
             <search>
                 <field name="x_name" filter_domain="['|', '|', ('x_name', 'ilike', self), ('x_email', 'ilike', self), ('x_phone', 'ilike', self)]"/>
                 <filter name="filter_new" string="To answer" domain="[('x_state', '=', 'new')]"/>
-                <filter name="filter_open" string="In progress" domain="[('x_state', '=', 'contacted')]"/>
+                <filter name="filter_open" string="Contacted" domain="[('x_state', '=', 'contacted')]"/>
+                <separator/>
+                <filter name="filter_date" string="Received on" date="create_date"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'x_state'}"/>
+                    <filter name="group_service" string="Service" context="{'group_by': 'x_service'}"/>
+                </group>
             </search>
         </field>
     </record>
@@ -63,12 +91,12 @@
     <record id="action_swd_web_request" model="ir.actions.act_window">
         <field name="name">Website requests</field>
         <field name="res_model">swd.web.request</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">kanban,list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No requests yet</p>
             <p>When someone fills in the free estimate form on your website, the request arrives here and in the console.</p>
         </field>
     </record>
-    <menuitem id="menu_swd_web_request" name="Website requests" parent="swd_base.menu_swd_files" action="action_swd_web_request" sequence="25"
+    <menuitem id="menu_swd_web_request" name="Website requests" parent="swd_contract.menu_swd_estimates_root" action="action_swd_web_request" sequence="10"
               groups="swd_base.group_swd_sales"/>
 </odoo>

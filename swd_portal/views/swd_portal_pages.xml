@@ -32,10 +32,10 @@
     <!-- ───────── Reusable: client notes about one record, or about one of a list (note_options) ───────── -->
     <template id="notes">
         <t t-set="own_notes" t-value="client_notes.filtered(lambda n: n.x_kind == note_kind and (note_options or n.x_res_id == note_id))"/>
-        <details class="swd-notes" t-att-id="'notes_%s' % note_kind if note_kind != 'change_order' else 'notes_change_order_%s' % note_id" t-att-open="'open' if own_notes else None">
+        <details t-if="own_notes or not preview" class="swd-notes" t-att-id="'notes_%s' % note_kind if note_kind != 'change_order' else 'notes_change_order_%s' % note_id" t-att-open="'open' if own_notes else None">
             <summary><t t-if="own_notes">Your notes (<t t-out="len(own_notes)"/>)</t><t t-else="">Leave a note</t></summary>
             <t t-call="swd_portal.note_items"/>
-            <form method="post" t-attf-action="/my/swd/#{project.id}/note" data-swd-busy="1">
+            <form t-if="not preview" method="post" t-attf-action="/my/swd/#{project.id}/note" data-swd-busy="1">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                 <input type="hidden" name="kind" t-att-value="note_kind"/>
                 <input t-if="not note_options" type="hidden" name="record_id" t-att-value="note_id"/>

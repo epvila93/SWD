@@ -5,15 +5,15 @@
         <field name="model">ir.attachment</field>
         <field name="priority">90</field>
         <field name="arch" type="xml">
-            <list decoration-success="x_swd_published">
+            <list>
                 <field name="name"/>
-                <field name="x_swd_title" optional="show"/>
-                <field name="x_swd_doc_type"/>
                 <field name="x_swd_project_id"/>
-                <field name="x_swd_doc_date"/>
+                <field name="x_swd_doc_type" string="Type"/>
+                <field name="x_swd_title" optional="hide"/>
+                <field name="x_swd_doc_date" string="Date" optional="show"/>
                 <field name="res_model" optional="hide"/>
                 <field name="create_date" optional="hide"/>
-                <field name="x_swd_published" widget="boolean_toggle"/>
+                <field name="x_swd_published" string="Published" widget="boolean_toggle"/>
             </list>
         </field>
     </record>
@@ -33,12 +33,67 @@
             </xpath>
         </field>
     </record>
+    <record id="ir_attachment_swd_view_kanban" model="ir.ui.view">
+        <field name="name">ir.attachment.kanban.swd</field>
+        <field name="model">ir.attachment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban create="0" group_create="0" group_edit="0" group_delete="0" quick_create="0" records_draggable="0">
+                <field name="mimetype"/>
+                <templates>
+                <t t-name="card">
+                    <img t-if="record.mimetype.raw_value and record.mimetype.raw_value.startsWith('image/')" class="w-100 rounded object-fit-cover mb-2" style="height: 140px"
+                         t-attf-src="/web/image/#{record.id.raw_value}/400x300" alt="Preview" loading="lazy"/>
+                    <div t-else="" class="d-flex align-items-center justify-content-center rounded bg-body-tertiary mb-2" style="height: 140px">
+                        <i class="fa fa-file-text-o fa-3x text-muted" title="Document"/>
+                    </div>
+                    <field name="name" class="fw-bold text-truncate"/>
+                    <field name="x_swd_project_id" class="text-muted small"/>
+                    <footer class="pt-1">
+                        <field name="x_swd_doc_type" class="small"/>
+                        <span class="badge rounded-pill text-bg-success ms-auto" invisible="not x_swd_published">Published</span>
+                    </footer>
+                </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="ir_attachment_swd_view_search" model="ir.ui.view">
+        <field name="name">ir.attachment.search.swd</field>
+        <field name="model">ir.attachment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('x_swd_title', 'ilike', self)]"/>
+                <field name="x_swd_project_id"/>
+                <filter name="published" string="Published" domain="[('x_swd_published', '=', True)]"/>
+                <filter name="internal" string="Internal only" domain="[('x_swd_published', '=', False)]"/>
+                <separator/>
+                <filter name="photos" string="Photos" domain="[('mimetype', '=like', 'image/%')]"/>
+                <filter name="date" string="Document date" date="x_swd_doc_date"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_swd_project_id'}"/>
+                    <filter name="group_type" string="Document type" context="{'group_by': 'x_swd_doc_type'}"/>
+                </group>
+                <searchpanel>
+                    <field name="x_swd_project_id" icon="fa-folder-open-o" enable_counters="1"/>
+                    <field name="x_swd_doc_type" icon="fa-files-o" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
     <record id="action_swd_document" model="ir.actions.act_window">
         <field name="name">Project documents</field>
         <field name="res_model">ir.attachment</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="ir_attachment_swd_view_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('ir_attachment_view_list_swd')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('ir_attachment_swd_view_kanban')}),
+            Command.create({'view_mode': 'form', 'view_id': False})]"/>
         <field name="domain">[('x_swd_project_id', '!=', False)]</field>
-        <field name="view_id" ref="ir_attachment_view_list_swd"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Documents linked to projects</p>
             <p>Only documents explicitly published are visible to the client. Supplier costs, payroll and internal notes never are.</p>

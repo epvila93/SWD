@@ -146,7 +146,7 @@
                         <b><t t-out="doc.x_reference or ''"/> · <t t-out="doc.x_expiration_date" t-options="{'widget': 'date'}"/></b></div>
                 </div></div>
                 <div class="swd-card"><div class="swd-card-h"><h3>Send a message</h3></div><div class="swd-card-b">
-                    <form method="post" t-attf-action="/my/swd/#{project.id}/contact" data-swd-busy="1">
+                    <form t-if="not preview" method="post" t-attf-action="/my/swd/#{project.id}/contact" data-swd-busy="1">
                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                         <label class="swd-field"><span>Subject</span><select name="subject">
                             <option>Question about an invoice</option>
@@ -158,7 +158,7 @@
                             <em class="swd-field-error">Write your message before sending it.</em></label>
                         <button type="submit" class="swd-btn swd-btn-p swd-btn-block">Send message</button>
                     </form>
-                    <form method="post" t-attf-action="/my/swd/#{project.id}/email-preference" class="swd-mt">
+                    <form t-if="not preview" method="post" t-attf-action="/my/swd/#{project.id}/email-preference" class="swd-mt">
                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                         <input t-if="not email_docs" type="hidden" name="email_docs" value="1"/>
                         <div class="swd-split"><span><b>Documents by email</b>

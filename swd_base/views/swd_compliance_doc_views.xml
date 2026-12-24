@@ -8,9 +8,9 @@
                 <field name="x_name"/>
                 <field name="x_kind"/>
                 <field name="x_reference"/>
-                <field name="x_holder_id"/>
+                <field name="x_holder_id" optional="show"/>
                 <field name="x_expiration_date"/>
-                <field name="x_days_left" string="Days left"/>
+                <field name="x_days_left" string="Days left" optional="show"/>
                 <field name="x_status" widget="badge" width="100px"
                        decoration-danger="x_status == 'expired'"
                        decoration-warning="x_status == 'expiring'"
@@ -18,6 +18,24 @@
                 <field name="x_required_for_contracts" widget="boolean_toggle"/>
                 <field name="x_portal_visible" widget="boolean_toggle"/>
             </list>
+        </field>
+    </record>
+
+    <record id="swd_compliance_doc_view_search" model="ir.ui.view">
+        <field name="name">swd.compliance.doc.search</field>
+        <field name="model">swd.compliance.doc</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name"/>
+                <field name="x_reference"/>
+                <field name="x_holder_id"/>
+                <filter name="expired" string="Expired" domain="[('x_expiration_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="required" string="Required for contracts" domain="[('x_required_for_contracts', '=', True)]"/>
+                <filter name="expiration" string="Expiration date" date="x_expiration_date"/>
+                <group>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'x_kind'}"/>
+                </group>
+            </search>
         </field>
     </record>
 

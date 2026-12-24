@@ -421,7 +421,7 @@ msgstr "Agregue al menos una línea de alcance antes de enviar."
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_change_order__x_added_days
 msgid "Added working days"
-msgstr "Días laborables adicionales"
+msgstr "Días hábiles añadidos"
 
 #. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_contract__x_contract_type__additional
@@ -437,11 +437,6 @@ msgstr "Trabajo adicional incluido"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_adjustment__x_amount
 msgid "Adjustment"
 msgstr "Ajuste"
-
-#. module: swd_contract
-#: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_is_advance
-msgid "Advance"
-msgstr "Anticipo"
 
 #. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_payment_allocation_view_search
@@ -537,7 +532,7 @@ msgstr "Aplicaciones"
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_list
 msgid "Amount"
-msgstr "Monto"
+msgstr "Importe"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_amount
@@ -653,6 +648,7 @@ msgstr "Apruebe el estimado antes de convertirlo."
 #. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__sale_order__x_estimate_state__approved
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_adjustment__x_state__approved
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_search
 msgid "Approved"
@@ -764,9 +760,11 @@ msgstr "Volver a borrador"
 #. odoo-python
 #: code:addons/swd_contract/models/project_project.py:0
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard_line__x_remaining
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_payment_split_wizard_view_form
 msgid "Balance"
 msgstr "Saldo"
@@ -845,10 +843,8 @@ msgstr "Fecha de calendario"
 
 #. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_form
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form_quick
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_client_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_estimate_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_extra_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_invoice_wizard_view_form
@@ -868,6 +864,7 @@ msgstr "¿Cancelar este contrato?"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_adjustment__x_state__cancelled
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_change_order__x_state__cancelled
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_contract__x_state__cancelled
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 msgid "Cancelled"
 msgstr "Cancelado"
 
@@ -962,6 +959,8 @@ msgstr "Orden de cambio enviada al firmante autorizado."
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__x_change_order_ids
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_change_order_ids
 #: model:ir.ui.menu,name:swd_contract.menu_swd_change_orders
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_activity
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_pivot
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
 msgid "Change orders"
@@ -1013,9 +1012,16 @@ msgstr "Quitar condición"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_milestone__x_partner_id
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_partner_id
 #: model:ir.model.fields,field_description:swd_contract.field_swd_project_wizard__x_partner_id
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_calendar
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_list
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_list
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
 msgid "Client"
 msgstr "Cliente"
 
@@ -1048,6 +1054,8 @@ msgstr "Facturas del cliente"
 #. module: swd_contract
 #: model:ir.actions.act_window,name:swd_contract.action_swd_payment
 #: model:ir.ui.menu,name:swd_contract.menu_swd_payments
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_graph
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_list
 msgid "Client payments"
 msgstr "Pagos del cliente"
 
@@ -1057,21 +1065,6 @@ msgstr "Pagos del cliente"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_signable_mixin__x_signed_channel__portal
 msgid "Client portal"
 msgstr "Portal del cliente"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
-msgid "Client requests changes"
-msgstr "El cliente solicita cambios"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
-msgid "Client requests revision"
-msgstr "El cliente solicita revisión"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
-msgid "Close"
-msgstr "Cerrar"
 
 #. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_contract__x_state__closed
@@ -1112,7 +1105,7 @@ msgstr "Finalización"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_estimate_wizard__x_target_date
 #: model:ir.model.fields,field_description:swd_contract.field_swd_project_wizard__x_target_date
 msgid "Completion target"
-msgstr "Meta de finalización"
+msgstr "Fecha objetivo"
 
 #. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_change_order__x_origin__concealed
@@ -1220,11 +1213,6 @@ msgid "Construction currency"
 msgstr "Moneda de la obra"
 
 #. module: swd_contract
-#: model:ir.actions.act_window,name:swd_contract.action_swd_invoice
-msgid "Construction invoices"
-msgstr "Facturas de construcción"
-
-#. module: swd_contract
 #: model:swd.terms.template,x_name:swd_contract.terms_template_304030
 msgid "Construction — 30 / 40 / 30"
 msgstr "Construcción — 30 / 40 / 30"
@@ -1283,6 +1271,7 @@ msgstr "Cantidad de contratos"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_date
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
 msgid "Contract date"
 msgstr "Fecha del contrato"
 
@@ -1368,6 +1357,8 @@ msgstr "Gastos generales y utilidad del contratista (%s%%)"
 #: model:ir.actions.act_window,name:swd_contract.action_swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__x_contract_ids
 #: model:ir.ui.menu,name:swd_contract.menu_swd_contracts
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_activity
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_pivot
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
 msgid "Contracts"
 msgstr "Contratos"
@@ -1397,6 +1388,7 @@ msgstr "Convertir estimado"
 
 #. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__sale_order__x_estimate_state__converted
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
 msgid "Converted"
 msgstr "Convertido"
@@ -1535,7 +1527,6 @@ msgstr "Monto del crédito"
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_milestone__x_adjustment_ids
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 msgid "Credits"
 msgstr "Créditos"
 
@@ -1543,6 +1534,7 @@ msgstr "Créditos"
 #: model:ir.actions.act_window,name:swd_contract.action_swd_adjustment
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_adjustment_ids
 #: model:ir.ui.menu,name:swd_contract.menu_swd_adjustments
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 msgid "Credits & adjustments"
 msgstr "Créditos y ajustes"
 
@@ -1602,6 +1594,8 @@ msgstr "Fecha de corte"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_change_order__x_date
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_date
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_date
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_list
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
@@ -1609,6 +1603,9 @@ msgstr "Fecha de corte"
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_search
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_search
 msgid "Date"
 msgstr "Fecha"
 
@@ -1740,6 +1737,7 @@ msgstr "Modelo del documento"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_adjustment__x_state__draft
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_change_order__x_state__draft
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_contract__x_state__draft
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
 msgid "Draft"
 msgstr "Borrador"
 
@@ -1769,8 +1767,9 @@ msgstr "Vence"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_milestone__x_due_date
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
 msgid "Due date"
-msgstr "Fecha de vencimiento"
+msgstr "Vencimiento"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_terms_template_milestone__x_due_days
@@ -1804,11 +1803,6 @@ msgstr "EA"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_milestone__x_state__eligible
 msgid "Eligible to invoice"
 msgstr "Listo para facturar"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
-msgid "Eligible, not invoiced"
-msgstr "Listo para facturar, sin facturar"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_client_wizard__x_email
@@ -1906,7 +1900,9 @@ msgstr "Costo interno estimado"
 #. module: swd_contract
 #: model:ir.actions.act_window,name:swd_contract.action_swd_estimate
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__x_estimate_ids
-#: model:ir.ui.menu,name:swd_contract.menu_swd_estimates
+#: model:ir.ui.menu,name:swd_contract.menu_swd_estimates_root
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_swd_estimate_view_activity
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_swd_estimate_view_graph
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
@@ -2051,6 +2047,8 @@ msgstr "Seguimiento"
 
 #. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
 msgid "Follow-up by"
 msgstr "Seguimiento por"
 
@@ -2278,6 +2276,7 @@ msgstr "Costo interno"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_invoice_id
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 msgid "Invoice"
 msgstr "Factura"
@@ -2305,6 +2304,7 @@ msgstr "Cantidad de facturas"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_invoice_wizard__x_invoice_date
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
 msgid "Invoice date"
 msgstr "Fecha de factura"
 
@@ -2350,8 +2350,11 @@ msgstr "Facturado (neto)"
 #. module: swd_contract
 #. odoo-python
 #: code:addons/swd_contract/models/project_project.py:0
+#: model:ir.actions.act_window,name:swd_contract.action_swd_invoice
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__x_invoice_ids
 #: model:ir.ui.menu,name:swd_contract.menu_swd_invoices
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_calendar
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
@@ -2600,6 +2603,7 @@ msgstr "Mensajes"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_method
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_list
 msgid "Method"
 msgstr "Método"
 
@@ -2789,6 +2793,7 @@ msgstr "N.º"
 #. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__sale_order__x_estimate_state__lost
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
 msgid "Not approved"
 msgstr "No aprobado"
 
@@ -3065,7 +3070,9 @@ msgstr "Otro evento"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__x_fin_overdue
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_kpi_table
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
 msgid "Overdue"
 msgstr "Vencido"
 
@@ -3096,9 +3103,11 @@ msgstr "PDF"
 #: code:addons/swd_contract/models/project_project.py:0
 #: model:ir.model.fields,field_description:swd_contract.field_swd_milestone__x_paid_amount
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_milestone__x_state__paid
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
 msgid "Paid"
@@ -3215,9 +3224,7 @@ msgid "Payment marked as returned. Allocations no longer count."
 msgstr "Pago marcado como devuelto. Las aplicaciones ya no cuentan."
 
 #. module: swd_contract
-#: model:ir.actions.act_window,name:swd_contract.action_swd_milestone
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__x_milestone_ids
-#: model:ir.ui.menu,name:swd_contract.menu_swd_milestones
 msgid "Payment milestones"
 msgstr "Hitos de pago"
 
@@ -3232,14 +3239,18 @@ msgid "Payment request / invoice (Construction)"
 msgstr "Solicitud de pago / factura (Construcción)"
 
 #. module: swd_contract
+#: model:ir.actions.act_window,name:swd_contract.action_swd_milestone
 #: model:ir.model.fields,field_description:swd_contract.field_sale_order__x_template_id
 #: model:ir.model.fields,field_description:swd_contract.field_swd_change_order__x_milestone_ids
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_milestone_ids
 #: model:ir.model.fields,field_description:swd_contract.field_swd_terms_template__x_milestone_ids
+#: model:ir.ui.menu,name:swd_contract.menu_swd_milestones
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_calendar
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_pivot
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_terms_template_view_form
 msgid "Payment schedule"
@@ -3377,6 +3388,7 @@ msgstr "Preparado para"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_extra_wizard_line__x_price_unit
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
 msgid "Price"
 msgstr "Precio"
 
@@ -3414,7 +3426,7 @@ msgstr "Productos / materiales"
 #. module: swd_contract
 #: model:swd.terms.template.milestone,x_name:swd_contract.terms_template_304030_m2
 msgid "Progress"
-msgstr "Progreso"
+msgstr "Avance"
 
 #. module: swd_contract
 #: model:ir.model,name:swd_contract.model_project_project
@@ -3433,11 +3445,14 @@ msgstr "Progreso"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_milestone__x_project_id
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_project_id
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_project_id
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
@@ -3516,6 +3531,7 @@ msgstr "Calificaciones"
 #. module: swd_contract
 #: model:ir.actions.act_window,name:swd_contract.action_swd_milestone_eligible
 #: model:ir.ui.menu,name:swd_contract.menu_swd_ready_to_invoice
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
 msgid "Ready to invoice"
 msgstr "Listo para facturar"
 
@@ -3617,6 +3633,8 @@ msgstr "Registrar firma"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract_line__x_reference
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_list
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
 msgid "Reference"
 msgstr "Referencia"
 
@@ -3629,7 +3647,6 @@ msgstr "Rechazar orden de cambio"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_change_order__x_state__rejected
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_contract__x_state__rejected
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_document_version__x_state__rejected
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 msgid "Rejected"
 msgstr "Rechazado"
@@ -3716,11 +3733,6 @@ msgstr "Usuario responsable"
 #: model:ir.model.fields.selection,name:swd_contract.selection__account_payment__x_cash_state__returned
 msgid "Returned / bounced"
 msgstr "Devuelto / rechazado"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_list
-msgid "Rev"
-msgstr "Rev."
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_reversal_reason
@@ -3900,11 +3912,6 @@ msgid "Scope of work and pricing"
 msgstr "Alcance de trabajo y precios"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
-msgid "Scope text"
-msgstr "Texto del alcance"
-
-#. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_extra_wizard_view_form
 msgid "Seamless gutters and downspouts"
 msgstr "Canaletas y bajantes sin juntas"
@@ -4010,6 +4017,7 @@ msgstr "Mixin de acuerdo firmable"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_signable_mixin__x_signature
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_document_version_view_form
 msgid "Signature"
 msgstr "Firma"
 
@@ -4178,6 +4186,7 @@ msgstr "Estado de cuenta"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_state
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
 msgid "Status"
@@ -4229,6 +4238,7 @@ msgstr "Resumen"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_change_order__x_state__superseded
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_contract__x_state__superseded
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_document_version__x_state__superseded
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 msgid "Superseded"
 msgstr "Sustituida"
 
@@ -4247,12 +4257,6 @@ msgstr "Cotización del proveedor, aprobación de producto o nota."
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_contract_line__x_category__supply
 msgid "Supply"
 msgstr "Suministro"
-
-#. module: swd_contract
-#: model:ir.model.fields.selection,name:swd_contract.selection__swd_estimate_wizard__x_project_type__supply_install
-#: model:ir.model.fields.selection,name:swd_contract.selection__swd_project_wizard__x_project_type__supply_install
-msgid "Supply & install windows/Doors"
-msgstr "Suministro e instalación de ventanas/puertas"
 
 #. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_estimate_wizard__x_project_type__supply_only
@@ -4499,6 +4503,8 @@ msgstr "Por facturar"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_extra_wizard__x_total
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_list
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
@@ -4554,6 +4560,7 @@ msgstr "Se activa con la entrega real, no con una fecha de calendario"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_contract_type
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
 msgid "Type"
 msgstr "Tipo"
@@ -4567,6 +4574,7 @@ msgstr "Tipo de la actividad de excepción registrada."
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_account_payment__x_unapplied_amount
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_unapplied
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_list
 msgid "Unapplied"
 msgstr "Sin aplicar"
 
@@ -5261,3 +5269,231 @@ msgstr "Firmado"
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 msgid "Statement of Account"
 msgstr "Estado de cuenta"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_kanban
+msgid "<span class=\"text-muted\">Added working days</span>"
+msgstr "<span class=\"text-muted\">Días hábiles añadidos</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_kanban
+msgid "<span class=\"text-muted\">Amount</span>"
+msgstr "<span class=\"text-muted\">Importe</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_kanban
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_kanban
+msgid "<span class=\"text-muted\">Balance</span>"
+msgstr "<span class=\"text-muted\">Saldo</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_kanban_contract
+msgid "<span class=\"text-muted\">Contracted</span>"
+msgstr "<span class=\"text-muted\">Contratado</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_kanban
+msgid "<span class=\"text-muted\">Current value</span>"
+msgstr "<span class=\"text-muted\">Valor actual</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_kanban
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_kanban
+msgid "<span class=\"text-muted\">Due date</span>"
+msgstr "<span class=\"text-muted\">Vencimiento</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_kanban_contract
+msgid "<span class=\"text-muted\">Left to collect</span>"
+msgstr "<span class=\"text-muted\">Por cobrar</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_kanban
+msgid "<span class=\"text-muted\">Paid</span>"
+msgstr "<span class=\"text-muted\">Pagado</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_kanban
+msgid "<span class=\"text-muted\">Remaining</span>"
+msgstr "<span class=\"text-muted\">Restante</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_kanban
+msgid "<span class=\"text-muted\">Total</span>"
+msgstr "<span class=\"text-muted\">Total</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_swd_estimate_view_kanban
+msgid "<span class=\"text-muted\">Valid until</span>"
+msgstr "<span class=\"text-muted\">Válido hasta</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
+msgid "Agreed"
+msgstr "Acordado"
+
+#. module: swd_contract
+#: model:ir.ui.menu,name:swd_contract.menu_swd_estimates
+msgid "All estimates"
+msgstr "Todos los estimados"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_form
+msgid "Amount & approval"
+msgstr "Importe y aprobación"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
+msgid "Billed"
+msgstr "Facturado"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+msgid "Billing"
+msgstr "Facturación"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+msgid "Cancel contract"
+msgstr "Cancelar contrato"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
+msgid "Cancel order"
+msgstr "Cancelar orden"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+msgid "Client asks for changes"
+msgstr "El cliente pide cambios"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+msgid "Close contract"
+msgstr "Cerrar contrato"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+msgid "Contract text"
+msgstr "Texto del contrato"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+msgid "Contract value"
+msgstr "Valor del contrato"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_list_contract
+msgid "Contracted"
+msgstr "Contratado"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_form
+msgid "Credit for unused material"
+msgstr "Crédito por material no usado"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_document_version_view_form
+msgid "Document"
+msgstr "Documento"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
+msgid "Drafts"
+msgstr "Borradores"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
+msgid "Due month"
+msgstr "Mes de vencimiento"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
+msgid "Expired"
+msgstr "Vencido"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
+msgid "Mark not approved"
+msgstr "Marcar como no aprobado"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
+msgid "Mark rejected"
+msgstr "Marcar como rechazado"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
+msgid "Month"
+msgstr "Mes"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
+msgid "My contracts"
+msgstr "Mis contratos"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
+msgid "Order"
+msgstr "Orden"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
+msgid "Payment method"
+msgstr "Forma de pago"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
+msgid "Payment status"
+msgstr "Estado del pago"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_payment_allocation_view_pivot
+msgid "Payments by project"
+msgstr "Pagos por proyecto"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_list
+msgid "Rev."
+msgstr "Rev."
+
+#. module: swd_contract
+#: model:ir.model.fields.selection,name:swd_contract.selection__swd_estimate_wizard__x_project_type__supply_install
+#: model:ir.model.fields.selection,name:swd_contract.selection__swd_project_wizard__x_project_type__supply_install
+msgid "Supply & install windows and doors"
+msgstr "Suministro e instalación de ventanas y puertas"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_search
+msgid "To approve"
+msgstr "Por aprobar"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
+msgid "To confirm"
+msgstr "Por confirmar"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_move_swd_view_search
+msgid "Unpaid"
+msgstr "Sin pagar"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
+msgid "What is included"
+msgstr "Qué incluye"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_adjustment_view_form
+msgid "Where it applies"
+msgstr "Dónde se aplica"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_swd_view_search
+msgid "With unapplied amount"
+msgstr "Con importe sin aplicar"

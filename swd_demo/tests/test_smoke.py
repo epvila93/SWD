@@ -251,10 +251,8 @@ class TestSmoke(HttpCase):
         self.authenticate("admin", "admin")
         self.assertEqual(self.url_open(f"/my/swd/{showcase.id}").status_code, 200)
         self.assertEqual(self.url_open(f"/my/swd/{showcase.id}/orders").status_code, 200)
-        # De los proyectos ajenos la oficina no ve el portal: va a la ficha interna.
-        other = self.url_open(f"/my/swd/{self.project.id}", allow_redirects=False)
-        self.assertEqual(other.status_code, 303)
-        self.assertIn("/odoo/", other.headers["Location"])
+        # Los proyectos de sus clientes los ve en vista previa.
+        self.assertIn("Office preview", self.url_open(f"/my/swd/{self.project.id}").text)
         fin = showcase._swd_financials()
         self.assertAlmostEqual(fin["current"], 69700.00, places=2)
         self.assertAlmostEqual(fin["applied"], 30500.00, places=2)

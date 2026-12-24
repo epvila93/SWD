@@ -12,14 +12,14 @@
                     <field name="x_state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <div class="oe_title"><h1><field name="x_name" placeholder="Credit for unused material"/></h1></div>
                     <group>
-                        <group>
+                        <group string="Where it applies">
                             <field name="x_contract_id" readonly="x_state != 'draft'"/>
-                            <field name="x_name"/>
                             <field name="x_kind"/>
                             <field name="x_milestone_id" readonly="x_state != 'draft'"/>
                         </group>
-                        <group>
+                        <group string="Amount &amp; approval">
                             <field name="x_original_amount"/>
                             <field name="x_amount" readonly="x_state != 'draft'"/>
                             <field name="x_date"/>
@@ -41,15 +41,35 @@
             <list>
                 <field name="x_date"/>
                 <field name="x_project_id"/>
-                <field name="x_contract_id"/>
+                <field name="x_contract_id" optional="show"/>
                 <field name="x_name"/>
-                <field name="x_original_amount"/>
+                <field name="x_kind" optional="show"/>
+                <field name="x_original_amount" optional="hide"/>
                 <field name="x_amount" sum="Total"/>
                 <field name="x_currency_id" column_invisible="1"/>
                 <field name="x_state" widget="badge" width="140px" decoration-success="x_state == 'approved'"/>
             </list>
         </field>
     </record>
+    <record id="swd_adjustment_view_search" model="ir.ui.view">
+        <field name="name">swd.adjustment.search</field>
+        <field name="model">swd.adjustment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_name"/>
+                <field name="x_project_id"/>
+                <field name="x_contract_id"/>
+                <filter name="to_approve" string="To approve" domain="[('x_state', '=', 'draft')]"/>
+                <filter name="approved" string="Approved" domain="[('x_state', '=', 'approved')]"/>
+                <filter name="date" string="Date" date="x_date"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'x_kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_swd_adjustment" model="ir.actions.act_window">
         <field name="name">Credits &amp; adjustments</field>
         <field name="res_model">swd.adjustment</field>

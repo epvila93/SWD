@@ -1,6 +1,6 @@
 {
     "name": "SWD Client Portal",
-    "version": "19.0.2.7.20261223",
+    "version": "19.0.2.9.20261223",
     "summary": "Private client portal: projects, contracts, change orders with e-signature, payments, schedule, progress and documents",
     "category": "Services/Construction",
     "author": "SF Window and Door Supply Corp.",

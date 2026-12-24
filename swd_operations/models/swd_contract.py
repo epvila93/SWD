@@ -17,7 +17,6 @@ class SwdContract(models.Model):
     x_cost_final = fields.Monetary(groups="swd_base.group_swd_sales,swd_base.group_swd_purchasing,swd_base.group_swd_accounting", compute="_compute_x_profit", currency_field="x_currency_id", string="Estimated final cost")
     x_profit_projected = fields.Monetary(groups="swd_base.group_swd_accounting", compute="_compute_x_profit", currency_field="x_currency_id", string="Projected profit")
     x_margin_projected = fields.Float(groups="swd_base.group_swd_accounting", compute="_compute_x_profit", string="Projected margin %")
-    x_cost_variance = fields.Monetary(groups="swd_base.group_swd_sales,swd_base.group_swd_purchasing,swd_base.group_swd_accounting", compute="_compute_x_profit", currency_field="x_currency_id", string="Cost variance")
 
     def _compute_x_profit(self):
         for contract in self:
@@ -29,7 +28,6 @@ class SwdContract(models.Model):
             contract.x_margin_projected = (
                 contract.x_profit_projected / contract.x_current_value * 100.0 if contract.x_current_value > 0 else 0.0
             )
-            contract.x_cost_variance = contract.x_cost_final - contract.x_budget_cost
 
     def _swd_after_sign(self):
         super()._swd_after_sign()

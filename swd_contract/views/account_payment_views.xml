@@ -54,10 +54,73 @@
         </field>
     </record>
 
+    <record id="account_payment_swd_view_list" model="ir.ui.view">
+        <field name="name">account.payment.list.swd</field>
+        <field name="model">account.payment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Client payments" decoration-muted="state in ('canceled', 'rejected')">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="partner_id" string="Client"/>
+                <field name="x_project_id"/>
+                <field name="x_swd_method" string="Method" optional="show"/>
+                <field name="memo" string="Reference" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total" widget="monetary"/>
+                <field name="x_unapplied_amount" sum="Unapplied" optional="show"/>
+                <field name="x_cash_state" widget="badge" width="160px" decoration-success="x_cash_state == 'confirmed'" decoration-warning="x_cash_state == 'pending'"
+                       decoration-danger="x_cash_state not in ('confirmed', 'pending')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="account_payment_swd_view_search" model="ir.ui.view">
+        <field name="name">account.payment.search.swd</field>
+        <field name="model">account.payment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" string="Client" operator="child_of"/>
+                <field name="x_project_id"/>
+                <field name="name"/>
+                <field name="memo" string="Reference"/>
+                <filter name="to_confirm" string="To confirm" domain="[('x_cash_state', '=', 'pending')]"/>
+                <filter name="unapplied" string="With unapplied amount" domain="[('x_unapplied_amount', '&gt;', 0.005)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'x_project_id'}"/>
+                    <filter name="group_client" string="Client" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_method" string="Payment method" context="{'group_by': 'x_swd_method'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="account_payment_swd_view_graph" model="ir.ui.view">
+        <field name="name">account.payment.graph.swd</field>
+        <field name="model">account.payment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <graph string="Client payments" type="bar" sample="1">
+                <field name="date" interval="month"/>
+                <field name="x_project_id"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
     <record id="action_swd_payment" model="ir.actions.act_window">
         <field name="name">Client payments</field>
         <field name="res_model">account.payment</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="search_view_id" ref="account_payment_swd_view_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('account_payment_swd_view_list')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('account_payment_swd_view_graph')}),
+            Command.create({'view_mode': 'form', 'view_id': False})]"/>
         <field name="domain">[('payment_type', '=', 'inbound'), ('partner_type', '=', 'customer')]</field>
         <field name="context">{'default_payment_type': 'inbound', 'default_partner_type': 'customer'}</field>
     </record>

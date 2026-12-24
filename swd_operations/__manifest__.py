@@ -1,6 +1,6 @@
 {
     "name": "SWD Operations",
-    "version": "19.0.2.7.20261223",
+    "version": "19.0.2.9.20261223",
     "summary": "Openings, purchasing and deliveries, costs, weekly labor, profitability, permits, inspections, punch list and progress",
     "category": "Services/Construction",
     "author": "SF Window and Door Supply Corp.",

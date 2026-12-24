@@ -8,9 +8,9 @@
             <list editable="bottom">
                 <field name="default_code" string="Model"/>
                 <field name="name" string="Name"/>
-                <field name="x_swd_configurations"/>
+                <field name="x_swd_configurations" optional="show"/>
                 <field name="x_swd_manufacturer_id"/>
-                <field name="x_swd_approval_ref"/>
+                <field name="x_swd_approval_ref" optional="show"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="cost_currency_id" column_invisible="1"/>
                 <field name="standard_price" string="Reference cost" widget="monetary" options="{'currency_field': 'cost_currency_id'}"/>
@@ -26,6 +26,11 @@
             <search>
                 <field name="name" filter_domain="['|', ('name', 'ilike', self), ('default_code', 'ilike', self)]"/>
                 <field name="x_swd_manufacturer_id"/>
+                <field name="x_swd_approval_ref"/>
+                <filter name="no_approval" string="Without NOA / FL approval" domain="[('x_swd_approval_ref', '=', False)]"/>
+                <group>
+                    <filter name="group_manufacturer" string="Manufacturer" context="{'group_by': 'x_swd_manufacturer_id'}"/>
+                </group>
             </search>
         </field>
     </record>

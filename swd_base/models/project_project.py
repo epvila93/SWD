@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 
 PROJECT_TYPES = [
-    ("supply_install", "Supply & install windows/Doors"),
+    ("supply_install", "Supply & install windows and doors"),
     ("install_only", "Installation only"),
     ("supply_only", "Supply only"),
     ("condo", "Condominium"),
@@ -39,10 +39,10 @@ class ProjectProject(models.Model):
     x_target_date = fields.Date(string="Completion target")
     x_duration_text = fields.Char(string="Estimated duration", translate=True)
     x_physical_status = fields.Selection(
-        PHYSICAL_STATUS, string="Physical status", default="preparation", tracking=True
+        PHYSICAL_STATUS, string="Work status", default="preparation", tracking=True, group_expand=True
     )
     x_documentary_status = fields.Selection(
-        DOCUMENTARY_STATUS, string="Documentary status", default="open", tracking=True
+        DOCUMENTARY_STATUS, string="Paperwork status", default="open", tracking=True
     )
     x_status_note = fields.Text(
         string="Status note for client",

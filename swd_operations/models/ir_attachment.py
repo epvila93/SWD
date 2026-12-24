@@ -24,7 +24,7 @@ class IrAttachment(models.Model):
 
     x_swd_project_id = fields.Many2one("project.project", string="Project", index=True)
     x_swd_published = fields.Boolean(string="Published to client", index=True)
-    x_swd_doc_type = fields.Selection(DOC_TYPES, string="Construction document type", default="other")
+    x_swd_doc_type = fields.Selection(DOC_TYPES, string="Document type", default="other")
     x_swd_title = fields.Char(string="Client title", translate=True)
     x_swd_doc_date = fields.Date(string="Document date")
 

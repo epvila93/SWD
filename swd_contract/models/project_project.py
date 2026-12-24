@@ -3,6 +3,8 @@ from markupsafe import Markup, escape
 from odoo import api, fields, models
 from odoo.tools import format_amount, format_date
 
+from .swd_signable_mixin import EMAIL_LAYOUT
+
 ACTIVE_CONTRACT = ("signed", "closed")
 OPEN_INVOICE_STATES = ("not_paid", "partial")
 
@@ -278,22 +280,28 @@ class ProjectProject(models.Model):
             "views": [(False, "form")], "target": "new",
             "context": {
                 "default_model": record._name, "default_res_ids": record.ids, "default_template_id": template.id,
-                "default_composition_mode": "comment", "default_email_layout_xmlid": "mail.mail_notification_light",
+                "default_composition_mode": "comment", "default_email_layout_xmlid": EMAIL_LAYOUT,
                 "default_partner_ids": partners.ids, "default_attachment_ids": attachment.ids,
-                "swd_lang": partners[:1].lang,
+                "swd_lang": partners[:1].lang, "swd_invite_project": self.id,
+                "swd_first_time": bool(self.x_portal_access_ids._swd_without_user(partners)),
             },
         }
+
+    def _swd_pdf_attachment(self, report, record, name):
+        """PDF listo para adjuntar al correo que se está redactando."""
+        attachments = self.env["ir.attachment"]
+        if self.env.context.get("swd_skip_pdf"):
+            return attachments
+        pdf, _fmt = self.env["ir.actions.report"]._render_qweb_pdf(report, record.ids)
+        return attachments.create({
+            "name": name, "raw": pdf, "mimetype": "application/pdf", "res_model": "mail.compose.message", "res_id": 0,
+        })
 
     def action_swd_email_client(self):
         """Estado de cuenta del proyecto en PDF, con enlace al portal."""
         self.ensure_one()
-        attachment = self.env["ir.attachment"]
-        if not self.env.context.get("swd_skip_pdf"):
-            pdf, _fmt = self.env["ir.actions.report"]._render_qweb_pdf("swd_contract.report_swd_statement", self.ids)
-            attachment = attachment.create({
-                "name": self.with_context(lang=self.partner_id.lang).env._("Statement %s.pdf", self.x_code), "raw": pdf, "mimetype": "application/pdf",
-                "res_model": "mail.compose.message", "res_id": 0,
-            })
+        name = self.with_context(lang=self.partner_id.lang).env._("Statement %s.pdf", self.x_code)
+        attachment = self._swd_pdf_attachment("swd_contract.report_swd_statement", self, name)
         return self._swd_compose_action(self, self.env.ref("swd_contract.mail_template_project"), attachment)
 
     def _swd_open_file(self):

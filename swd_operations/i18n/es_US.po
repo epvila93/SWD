@@ -42,48 +42,19 @@ msgid "'Scope - %s' % (object.x_code or object.name)"
 msgstr "'Scope - %s' % (object.x_code or object.name)"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope
-msgid "+ Change Order"
-msgstr "+ Orden de cambio"
-
-#. module: swd_operations
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_update_view_form
 msgid "26 of 28 units delivered to site"
 msgstr "26 de 28 unidades entregadas en obra"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "<b>Estimated final cost</b>"
 msgstr "<b>Costo final estimado</b>"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope_document
 msgid "<b>Exclusions</b>"
 msgstr "<b>Exclusiones</b>"
-
-#. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
-msgid "<b>Projected profit</b>"
-msgstr "<b>Utilidad proyectada</b>"
-
-#. module: swd_operations
-#: model:mail.template,body_html:swd_operations.mail_template_client_note
-msgid ""
-"<div>\n"
-"    <p>Hello,</p>\n"
-"    <p>We answered the note you left about <b><t t-out=\"object.x_subject\">your project</t></b>:</p>\n"
-"    <p style=\"white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;\" t-out=\"object.x_reply\">Our reply</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Open the project portal</a></p>\n"
-"</div>\n"
-"        "
-msgstr ""
-"<div>\n"
-"    <p>Hola:</p>\n"
-"    <p>Respondimos la nota que dejó sobre <b><t t-out=\"object.x_subject\">su proyecto</t></b>:</p>\n"
-"    <p style=\"white-space: pre-line; padding: 12px 16px; background-color: #F4F4F4;\" t-out=\"object.x_reply\">Nuestra respuesta</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Abrir el portal del proyecto</a></p>\n"
-"</div>\n"
-"        "
 
 #. module: swd_operations
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
@@ -110,12 +81,6 @@ msgstr "<span>Gastado</span>"
 #: code:addons/swd_operations/models/swd_client_note.py:0
 msgid "A client note cannot be modified. Write a reply instead."
 msgstr "La nota de un cliente no se puede modificar. Escriba una respuesta."
-
-#. module: swd_operations
-#. odoo-python
-#: code:addons/swd_operations/models/swd_progress.py:0
-msgid "A new update was published on your project portal: %s"
-msgstr "Se publicó una nueva actualización en el portal de su proyecto: %s"
 
 #. module: swd_operations
 #: model:ir.model.fields.selection,name:swd_operations.selection__swd_permit__x_kind__arc
@@ -173,7 +138,7 @@ msgid "Actual cost"
 msgstr "Costo real"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Actual cost (bills, receipts, labor)"
 msgstr "Costo real (facturas, recibos, mano de obra)"
 
@@ -244,7 +209,7 @@ msgstr "Las imputaciones suman %(a).2f pero el documento es de %(t).2f."
 #: model:ir.model.fields,field_description:swd_operations.field_swd_cost_allocation__x_amount
 #: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_amount
 #: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_amount
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
 msgid "Amount"
 msgstr "Monto"
@@ -406,7 +371,7 @@ msgid "Building permit — Town of Palm Shores"
 msgstr "Permiso de construcción — Town of Palm Shores"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
 msgid "By contract"
 msgstr "Por contrato"
@@ -422,7 +387,7 @@ msgid "Cash"
 msgstr "Efectivo"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Cash flow (received − disbursed)"
 msgstr "Flujo de caja (recibido − desembolsado)"
 
@@ -568,7 +533,7 @@ msgstr "Contacto"
 #: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_contract_id
 #: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_contract_id
 #: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_kind__contract
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Contract"
 msgstr "Contrato"
 
@@ -622,7 +587,7 @@ msgid "Cost allocations"
 msgstr "Imputaciones de costo"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Cost by category"
 msgstr "Costo por categoría"
 
@@ -700,7 +665,7 @@ msgid "Currency"
 msgstr "Moneda"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Current contract value"
 msgstr "Valor vigente del contrato"
 
@@ -714,7 +679,10 @@ msgstr "Tarifa diaria actual"
 #: model:ir.model.fields,field_description:swd_operations.field_swd_cost_entry__x_date
 #: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_date
 #: model:ir.model.fields,field_description:swd_operations.field_swd_project_update__x_date
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope_document
 msgid "Date"
 msgstr "Fecha"
 
@@ -818,7 +786,7 @@ msgid "Document date"
 msgstr "Fecha del documento"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Documentary"
 msgstr "Documental"
 
@@ -887,7 +855,7 @@ msgid "Engineering, permits & inspections"
 msgstr "Ingeniería, permisos e inspecciones"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Est. final cost"
 msgstr "Costo final est."
 
@@ -904,7 +872,7 @@ msgstr "Costo final estimado"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_project_project__x_cost_to_complete
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Estimated to complete"
 msgstr "Estimado para terminar"
 
@@ -944,7 +912,7 @@ msgid "Fee paid to authority"
 msgstr "Tarifa pagada a la autoridad"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Financial"
 msgstr "Financiero"
 
@@ -1092,11 +1060,6 @@ msgid "ID"
 msgstr "ID"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
-msgid "INTERNAL ·"
-msgstr "INTERNO ·"
-
-#. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_opening__activity_exception_icon
 #: model:ir.model.fields,field_description:swd_operations.field_swd_permit__activity_exception_icon
 msgid "Icon"
@@ -1151,7 +1114,7 @@ msgstr "Presupuesto inicial"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_budget_cost
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Initial cost budget"
 msgstr "Presupuesto de costos inicial"
 
@@ -1224,7 +1187,7 @@ msgstr "Es seguidor"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_description
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Item"
 msgstr "Artículo"
 
@@ -1306,7 +1269,7 @@ msgstr ""
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_location
 #: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_location
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Location"
 msgstr "Ubicación"
 
@@ -1323,7 +1286,7 @@ msgid "Manufacturer / supplier"
 msgstr "Fabricante / proveedor"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Margin"
 msgstr "Margen"
 
@@ -1604,7 +1567,7 @@ msgid "Open commitments"
 msgstr "Compromisos abiertos"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Open commitments (purchase orders not billed)"
 msgstr "Compromisos abiertos (órdenes de compra sin facturar)"
 
@@ -1784,7 +1747,7 @@ msgid "Permits & progress"
 msgstr "Permisos y avance"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Permits and inspections"
 msgstr "Permisos e inspecciones"
 
@@ -1796,7 +1759,7 @@ msgid "Photos"
 msgstr "Fotos"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Physical"
 msgstr "Físico"
 
@@ -1849,12 +1812,12 @@ msgid "Product warranty until"
 msgstr "Garantía de productos hasta"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Products"
 msgstr "Productos"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Profit"
 msgstr "Utilidad"
 
@@ -1862,11 +1825,6 @@ msgstr "Utilidad"
 #: model:ir.actions.report,name:swd_operations.action_report_swd_profitability
 msgid "Profitability report (internal)"
 msgstr "Informe de rentabilidad (interno)"
-
-#. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
-msgid "Profitability —"
-msgstr "Rentabilidad —"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_progress
@@ -1916,18 +1874,15 @@ msgstr "Foto de avance"
 #: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_project_id
 #: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_project_id
 #: model:ir.model.fields.selection,name:swd_operations.selection__swd_client_note__x_kind__project
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_client_note_view_search
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_search
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_search
 msgid "Project"
 msgstr "Proyecto"
-
-#. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
-msgid "Project Completion —"
-msgstr "Cierre del proyecto —"
 
 #. module: swd_operations
 #: model:ir.model,name:swd_operations.model_swd_cost_entry
@@ -1963,13 +1918,7 @@ msgid "Project expense report"
 msgstr "Informe de gastos del proyecto"
 
 #. module: swd_operations
-#. odoo-python
-#: code:addons/swd_operations/models/swd_progress.py:0
-msgid "Project update: %s"
-msgstr "Actualización del proyecto: %s"
-
-#. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Projected margin"
 msgstr "Margen proyectado"
 
@@ -1982,11 +1931,12 @@ msgstr "Margen proyectado %"
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_project_project__x_profit_projected
 #: model:ir.model.fields,field_description:swd_operations.field_swd_contract__x_profit_projected
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Projected profit"
 msgstr "Utilidad proyectada"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid ""
 "Projected profit is not realized accounting profit nor available cash. "
 "Shared costs are counted once."
@@ -2031,7 +1981,7 @@ msgstr "Ítem de la lista de pendientes (punch list)"
 #: model:ir.actions.act_window,name:swd_operations.action_swd_punch_item
 #: model:ir.model.fields,field_description:swd_operations.field_project_project__x_punch_ids
 #: model:ir.ui.menu,name:swd_operations.menu_swd_punch
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_project_view_form_operations
 msgid "Punch list"
 msgstr "Lista de pendientes (punch list)"
@@ -2069,7 +2019,7 @@ msgstr "Órdenes de compra"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_quantity
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 msgid "Qty"
 msgstr "Cant."
 
@@ -2080,12 +2030,12 @@ msgstr "Cantidad"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_rate
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 msgid "Rate"
 msgstr "Tarifa"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 msgid ""
 "Rates are frozen per line; this is an operational control, not payroll."
 msgstr ""
@@ -2214,7 +2164,7 @@ msgstr "Respuesta / correcciones"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_responsible_id
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Responsible"
 msgstr "Responsable"
 
@@ -2259,11 +2209,6 @@ msgstr "Línea de la orden de venta"
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_product_catalog_view_list
 msgid "Sales price"
 msgstr "Precio de venta"
-
-#. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope
-msgid "Scope of Work Summary —"
-msgstr "Resumen del alcance de trabajo —"
 
 #. module: swd_operations
 #: model:ir.actions.report,name:swd_operations.action_report_swd_scope
@@ -2320,8 +2265,8 @@ msgstr "Puerta corrediza"
 #: model:ir.model.fields,field_description:swd_operations.field_swd_permit__x_state
 #: model:ir.model.fields,field_description:swd_operations.field_swd_punch_item__x_state
 #: model:ir.model.fields,field_description:swd_operations.field_swd_trade_progress__x_status
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_opening_view_search
 msgid "Status"
 msgstr "Estado"
@@ -2339,11 +2284,6 @@ msgstr ""
 "Vencida: la fecha límite ya pasó\n"
 "Hoy: la fecha de la actividad es hoy\n"
 "Planificada: actividades futuras."
-
-#. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
-msgid "Status dimensions"
-msgstr "Dimensiones de estado"
 
 #. module: swd_operations
 #: model:ir.model.fields.selection,name:swd_operations.selection__swd_opening__x_opening_type__storefront
@@ -2504,7 +2444,7 @@ msgid "To prepare"
 msgstr "Por preparar"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_allocation_view_list
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_cost_entry_view_list
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_list
@@ -2530,7 +2470,7 @@ msgstr "Transporte, equipos y herramientas"
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_line_type
 #: model:ir.model.fields,field_description:swd_operations.field_swd_opening__x_opening_type
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 msgid "Type"
 msgstr "Tipo"
 
@@ -2606,7 +2546,7 @@ msgstr ""
 "            Asegúrese de usar el formato y el orden correctos, p. ej. Improve the configuration screen #feature #v16 @Mitchell !"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
 msgid "Value"
 msgstr "Valor"
 
@@ -2627,7 +2567,7 @@ msgid "W01, D03, E01…"
 msgstr "W01, D03, E01…"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Warranties"
 msgstr "Garantías"
 
@@ -2668,13 +2608,13 @@ msgstr "Historial de comunicación del sitio web"
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_week
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_search
 msgid "Week"
 msgstr "Semana"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 msgid "Weekly Labor Report"
 msgstr "Informe semanal de mano de obra"
 
@@ -2753,7 +2693,7 @@ msgid "Work"
 msgstr "Trabajo"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid ""
 "Work can be complete while documents or the final balance are still pending."
 msgstr ""
@@ -2762,13 +2702,13 @@ msgstr ""
 
 #. module: swd_operations
 #: model:ir.model.fields,field_description:swd_operations.field_swd_labor_line__x_employee_id
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
 #: model_terms:ir.ui.view,arch_db:swd_operations.swd_labor_line_view_search
 msgid "Worker"
 msgstr "Trabajador"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
 msgid "Workmanship"
 msgstr "Calidad de la ejecución"
 
@@ -2829,6 +2769,119 @@ msgid "move_type"
 msgstr "move_type"
 
 #. module: swd_operations
-#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability
-msgid "· never shared with clients"
-msgstr "· nunca se comparte con los clientes"
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope_document
+msgid "<b>Approved change orders</b>"
+msgstr "<b>Órdenes de cambio aprobadas</b>"
+
+#. module: swd_operations
+#: model:mail.template,body_html:swd_operations.mail_template_progress
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">There is news about your project</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\">We published a new update with photos and details in your portal.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Update</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title\">Windows installed</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Project</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">See the update</a></td></tr></table>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Hay novedades de su proyecto</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\">Publicamos un avance nuevo con fotos y detalles en su portal.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Avance</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title\">Windows installed</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Proyecto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Ver el avance</a></td></tr></table>\n"
+"</div>"
+
+#. module: swd_operations
+#: model:mail.template,body_html:swd_operations.mail_template_client_note
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">We answered your note</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\">This is our answer about <b><t t-out=\"object.x_subject\">your project</t></b>:</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><span style=\"display: block; padding: 14px 18px; background-color: #F3F6FC; border-left: 4px solid #006FE6; white-space: pre-line;\" t-out=\"object.x_reply\">Our reply</span></p>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Open my project</a></td></tr></table>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Respondimos su nota</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\">Esta es nuestra respuesta sobre <b><t t-out=\"object.x_subject\">your project</t></b>:</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><span style=\"display: block; padding: 14px 18px; background-color: #F3F6FC; border-left: 4px solid #006FE6; white-space: pre-line;\" t-out=\"object.x_reply\">Nuestra respuesta</span></p>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Abrir mi proyecto</a></td></tr></table>\n"
+"</div>"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+msgid "Coverage"
+msgstr "Cobertura"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+msgid "From"
+msgstr "Desde"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_labor_document
+msgid "Internal control, not payroll"
+msgstr "Control interno, no es nómina"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
+msgid "Internal, never shared with clients"
+msgstr "Interno, nunca se comparte con clientes"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+msgid "No pending items."
+msgstr "No hay pendientes."
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope_document
+msgid "Owner / Client"
+msgstr "Propietario / Cliente"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_profitability_document
+msgid "Profitability"
+msgstr "Rentabilidad"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+msgid "Project Completion"
+msgstr "Cierre del proyecto"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope_document
+msgid "Project address"
+msgstr "Dirección del proyecto"
+
+#. module: swd_operations
+#: model:mail.template,subject:swd_operations.mail_template_progress
+msgid "Project update: {{ object.x_title }}"
+msgstr "Avance del proyecto: {{ object.x_title }}"
+
+#. module: swd_operations
+#: model:mail.template,name:swd_operations.mail_template_progress
+msgid "SWD: Project update to client"
+msgstr "SWD: Avance del proyecto al cliente"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_scope_document
+msgid "Scope of Work Summary"
+msgstr "Resumen del alcance"
+
+#. module: swd_operations
+#: model_terms:ir.ui.view,arch_db:swd_operations.report_swd_completion_document
+msgid "Until"
+msgstr "Hasta"

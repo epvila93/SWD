@@ -174,8 +174,6 @@ msgid "Check the email address. It should look like name@example.com."
 msgstr "Revise el correo. Debe ser parecido a nombre@ejemplo.com."
 
 #. module: swd_website
-#. odoo-python
-#: code:addons/swd_website/models/swd_web_request.py:0
 #: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_city
 msgid "City or ZIP"
 msgstr "Ciudad o código postal"
@@ -307,8 +305,6 @@ msgid "Door repair"
 msgstr "Reparación de puertas"
 
 #. module: swd_website
-#. odoo-python
-#: code:addons/swd_website/models/swd_web_request.py:0
 #: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_email
 msgid "Email"
 msgstr "Correo"
@@ -642,12 +638,6 @@ msgstr ""
 "exige el suyo antes de empezar."
 
 #. module: swd_website
-#. odoo-python
-#: code:addons/swd_website/models/swd_web_request.py:0
-msgid "Name"
-msgstr "Nombre"
-
-#. module: swd_website
 #: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
 msgid "Next photo"
 msgstr "Foto siguiente"
@@ -734,8 +724,6 @@ msgid "Patio doors with impact glass facing the water"
 msgstr "Puertas de patio con vidrio de impacto frente al agua"
 
 #. module: swd_website
-#. odoo-python
-#: code:addons/swd_website/models/swd_web_request.py:0
 #: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_phone
 msgid "Phone"
 msgstr "Teléfono"
@@ -869,8 +857,6 @@ msgstr ""
 "cambiar."
 
 #. module: swd_website
-#. odoo-python
-#: code:addons/swd_website/models/swd_web_request.py:0
 #: model:ir.model.fields,field_description:swd_website.field_swd_web_request__x_service
 msgid "Service"
 msgstr "Servicio"
@@ -1094,12 +1080,6 @@ msgid "Website Request"
 msgstr "Solicitud del sitio web"
 
 #. module: swd_website
-#. odoo-python
-#: code:addons/swd_website/models/swd_web_request.py:0
-msgid "Website request: %s"
-msgstr "Solicitud del sitio web: %s"
-
-#. module: swd_website
 #: model:ir.actions.act_window,name:swd_website.action_swd_web_request
 #: model:ir.ui.menu,name:swd_website.menu_swd_web_request
 msgid "Website requests"
@@ -1241,3 +1221,43 @@ msgstr "Casa de dos pisos con puertas corredizas frente a la piscina"
 #: model_terms:ir.ui.view,arch_db:swd_website.page_gallery
 msgid "Upper floor with black-framed windows"
 msgstr "Piso superior con ventanas de marco negro"
+
+#. module: swd_website
+#: model:mail.template,body_html:swd_website.mail_template_web_request
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\"><t t-out=\"object.x_name\">Name</t> asked for an estimate</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Reply to this email to write to them directly.</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><span t-if=\"object.x_message\" style=\"display: block; padding: 14px 18px; background-color: #F3F6FC; border-left: 4px solid #006FE6; white-space: pre-line;\" t-out=\"object.x_message\">Message</span></p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr t-if=\"object.x_phone\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Phone</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_phone\"/></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Email</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_email\"/></td></tr>\n"
+"        <tr t-if=\"object.x_city\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">City or ZIP</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_city\"/></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Service</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"dict(object._fields['x_service']._description_selection(object.env)).get(object.x_service)\">Windows</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/odoo/action-swd_website.action_swd_web_request/{{ object.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Open the request</a></td></tr></table>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\"><t t-out=\"object.x_name\">Name</t> pidió un estimado</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Responda a este correo para escribirle directamente.</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><span t-if=\"object.x_message\" style=\"display: block; padding: 14px 18px; background-color: #F3F6FC; border-left: 4px solid #006FE6; white-space: pre-line;\" t-out=\"object.x_message\">Message</span></p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr t-if=\"object.x_phone\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Teléfono</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_phone\"/></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Correo</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_email\"/></td></tr>\n"
+"        <tr t-if=\"object.x_city\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Ciudad o código postal</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_city\"/></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Servicio</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"dict(object._fields['x_service']._description_selection(object.env)).get(object.x_service)\">Windows</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/odoo/action-swd_website.action_swd_web_request/{{ object.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Abrir la solicitud</a></td></tr></table>\n"
+"</div>"
+
+#. module: swd_website
+#: model:mail.template,name:swd_website.mail_template_web_request
+msgid "SWD: Website request to the office"
+msgstr "SWD: Solicitud del sitio web a la oficina"
+
+#. module: swd_website
+#: model:mail.template,subject:swd_website.mail_template_web_request
+msgid "Website request: {{ object.x_name }}"
+msgstr "Solicitud del sitio web: {{ object.x_name }}"

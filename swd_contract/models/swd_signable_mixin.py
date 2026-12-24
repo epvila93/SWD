@@ -7,7 +7,7 @@ from odoo import Command, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_round
 
-EMAIL_LAYOUT = "mail.mail_notification_light"
+EMAIL_LAYOUT = "swd_base.mail_layout"
 
 _logger = logging.getLogger(__name__)
 
@@ -186,8 +186,12 @@ class SwdSignableMixin(models.AbstractModel):
         if self.env.context.get("swd_no_email"):
             return
         partners, attachment = self.x_project_id._swd_email_partners(), self._swd_email_attachment()
+        accesses = self.x_project_id.x_portal_access_ids
+        newcomers = accesses._swd_without_user(partners).x_partner_id
+        accesses._swd_invite_missing(newcomers)
         for partner in partners:
-            self._swd_email_template().sudo().with_context(swd_lang=partner.lang).send_mail(
+            context = {"swd_lang": partner.lang, "swd_first_time": partner in newcomers}
+            self._swd_email_template().sudo().with_context(**context).send_mail(
                 self.id, email_layout_xmlid=EMAIL_LAYOUT,
                 email_values={"recipient_ids": [Command.link(partner.id)], "attachment_ids": attachment.ids},
             )

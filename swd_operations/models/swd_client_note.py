@@ -91,7 +91,7 @@ class SwdClientNote(models.Model):
         if not access or not access.x_email_docs or not self.x_partner_id.email:
             return
         self.env.ref("swd_operations.mail_template_client_note").sudo().send_mail(
-            self.id, email_layout_xmlid="mail.mail_notification_light",
+            self.id, email_layout_xmlid="swd_base.mail_layout",
             email_values={"recipient_ids": [Command.link(self.x_partner_id.id)]},
         )
 

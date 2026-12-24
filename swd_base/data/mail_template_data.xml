@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate: la oficina puede cambiar el texto de los correos sin perderlo al actualizar. -->
+<odoo noupdate="1">
+    <record id="mail_template_portal_invite" model="mail.template">
+        <field name="name">SWD: Client portal invitation</field>
+        <field name="model_id" ref="portal.model_portal_wizard_user"/>
+        <field name="subject">Your project portal is ready</field>
+        <field name="email_from">{{ (user.company_id).email_formatted or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.user_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;">Follow your project online</h1>
+    <p style="margin: 0 0 14px;">Hello,</p>
+    <p style="margin: 0 0 14px;">We created your private access. There you can read and sign documents, see your payments and follow the progress.</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Your user</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="object.user_id.login">name@example.com</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.user_id.partner_id._get_signup_url() }}" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Create my password</a></td></tr></table>
+    <p style="margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;">This link is personal and expires in a few days. If it expired, use Reset Password on the sign-in page.</p>
+</div>
+        </field>
+    </record>
+</odoo>

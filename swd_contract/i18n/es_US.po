@@ -202,11 +202,6 @@ msgstr ""
 "            una parte puede estar facturada, otra puede depender de las condiciones de la obra y otra puede estar vencida."
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
-msgid ". Reference:"
-msgstr ". Referencia:"
-
-#. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
 msgid "12 Palm St, Jupiter, 33458"
 msgstr "12 Palm St, Jupiter, 33458"
@@ -279,91 +274,6 @@ msgstr ""
 "<b>EJEMPLO.</b> El pago final funciona como retención. El margen (markup) de"
 " las órdenes de cambio está limitado al 15% del costo directo, incluyendo "
 "gastos generales y ganancia."
-
-#. module: swd_contract
-#: model:mail.template,body_html:swd_contract.mail_template_project
-msgid ""
-"<div>\n"
-"    <p>Hello,</p>\n"
-"    <p>Attached is the statement of account of <b><t t-out=\"object.name\">your project</t></b>. Contracts, payments and progress are always up to date on the portal.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Open the project portal</a></p>\n"
-"    <p>Questions? Just reply to this email.</p>\n"
-"</div>\n"
-"        "
-msgstr ""
-"<div>\n"
-"    <p>Hola:</p>\n"
-"    <p>Adjuntamos el estado de cuenta de <b><t t-out=\"object.name\">su proyecto</t></b>. En el portal siempre verá al día sus contratos, pagos y avance.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.id }}/\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Abrir el portal del proyecto</a></p>\n"
-"    <p>¿Preguntas? Responda a este correo.</p>\n"
-"</div>\n"
-"        "
-
-#. module: swd_contract
-#: model:mail.template,body_html:swd_contract.mail_template_estimate
-msgid ""
-"<div>\n"
-"    <p>Hello,</p>\n"
-"    <p>Here is the estimate for <b><t t-out=\"object.x_title or object.name\">your project</t></b>. The PDF is attached; you can also review it and approve it online.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Review the estimate</a></p>\n"
-"    <p t-if=\"object.x_gallery_url\"><a t-attf-href=\"{{ object.get_base_url() }}{{ object.x_gallery_url }}\">See our completed projects</a></p>\n"
-"    <p>Questions? Just reply to this email.</p>\n"
-"    <p style=\"font-size: 11px; color: #6F6F6F;\">This link opens the estimate without a password: anyone you share it with can see it. Once the contract is signed, your documents are private and open only with your own user and password.</p>\n"
-"</div>\n"
-"        "
-msgstr ""
-"<div>\n"
-"    <p>Hola:</p>\n"
-"    <p>Este es el estimado de <b><t t-out=\"object.x_title or object.name\">su proyecto</t></b>. Va adjunto en PDF; también puede revisarlo y aprobarlo en línea.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Revisar el estimado</a></p>\n"
-"    <p t-if=\"object.x_gallery_url\"><a t-attf-href=\"{{ object.get_base_url() }}{{ object.x_gallery_url }}\">Ver nuestros proyectos realizados</a></p>\n"
-"    <p>¿Preguntas? Responda a este correo.</p>\n"
-"    <p style=\"font-size: 11px; color: #6F6F6F;\">Este enlace abre el estimado sin contraseña: cualquier persona con quien lo comparta puede verlo. Una vez firmado el contrato, sus documentos son privados y solo se abren con su propio usuario y contraseña.</p>\n"
-"</div>\n"
-"        "
-
-#. module: swd_contract
-#: model:mail.template,body_html:swd_contract.mail_template_swd_change_order
-msgid ""
-"<div>\n"
-"    <p>Hello,</p>\n"
-"    <p>The change order <b><t t-out=\"object.x_title\">Extra work</t></b> for <b><t t-out=\"object.x_project_id.name\">your project</t></b> is ready. The PDF is attached; you can review and approve it on the portal.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Open the project portal</a></p>\n"
-"    <p>Questions? Just reply to this email.</p>\n"
-"</div>\n"
-"        "
-msgstr ""
-"<div>\n"
-"    <p>Hola:</p>\n"
-"    <p>La orden de cambio <b><t t-out=\"object.x_title\">Trabajo adicional</t></b> de <b><t t-out=\"object.x_project_id.name\">su proyecto</t></b> está lista. Adjuntamos el PDF; puede revisarla y aprobarla en el portal.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Abrir el portal del proyecto</a></p>\n"
-"    <p>¿Preguntas? Responda a este correo.</p>\n"
-"</div>\n"
-"        "
-
-#. module: swd_contract
-#: model:mail.template,body_html:swd_contract.mail_template_swd_contract
-msgid ""
-"<div>\n"
-"    <p>Hello,</p>\n"
-"    <p>The contract <b><t t-out=\"object.x_title\">Main contract</t></b> for <b><t t-out=\"object.x_project_id.name\">your project</t></b> is ready. The PDF is attached; you can review and sign it on the portal.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Open the project portal</a></p>\n"
-"    <p>Questions? Just reply to this email.</p>\n"
-"</div>\n"
-"        "
-msgstr ""
-"<div>\n"
-"    <p>Hola:</p>\n"
-"    <p>El contrato <b><t t-out=\"object.x_title\">Contrato principal</t></b> de <b><t t-out=\"object.x_project_id.name\">su proyecto</t></b> está listo. Adjuntamos el PDF; puede revisarlo y firmarlo en el portal.</p>\n"
-"    <p><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts\" style=\"display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;\">Abrir el portal del proyecto</a></p>\n"
-"    <p>¿Preguntas? Responda a este correo.</p>\n"
-"</div>\n"
-"        "
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
-msgid "<i>Received, not yet applied</i>"
-msgstr "<i>Recibido, aún sin aplicar</i>"
 
 #. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
@@ -631,6 +541,7 @@ msgstr "Monto"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_amount
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
 msgid "Amount received"
 msgstr "Monto recibido"
 
@@ -695,11 +606,6 @@ msgstr "Aplicado"
 #: code:addons/swd_contract/models/swd_payment_allocation.py:0
 msgid "Applied money is reversed with a reason, never deleted."
 msgstr "El dinero aplicado se revierte con un motivo, nunca se elimina."
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
-msgid "Applied to"
-msgstr "Aplicado a"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__x_fin_applied
@@ -1340,11 +1246,6 @@ msgid "Contract (optional, you can add it later)"
 msgstr "Contrato (opcional, puede agregarlo después)"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
-msgid "Contract Agreement —"
-msgstr "Acuerdo de contrato —"
-
-#. module: swd_contract
 #: model:ir.model,name:swd_contract.model_swd_adjustment
 msgid "Contract Credit / Adjustment"
 msgstr "Crédito / ajuste del contrato"
@@ -1432,11 +1333,6 @@ msgid "Contract templates"
 msgstr "Plantillas de contrato"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
-msgid "Contractor"
-msgstr "Contratista"
-
-#. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_sale_order__x_fee_amount
 #: model:ir.model.fields,field_description:swd_contract.field_swd_change_order__x_fee_amount
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_fee_amount
@@ -1465,11 +1361,6 @@ msgstr "Contratista responsable"
 #: code:addons/swd_contract/models/swd_signable_mixin.py:0
 msgid "Contractor overhead and profit (%s%%)"
 msgstr "Gastos generales y utilidad del contratista (%s%%)"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
-msgid "Contractor —"
-msgstr "Contratista —"
 
 #. module: swd_contract
 #. odoo-python
@@ -1711,6 +1602,10 @@ msgstr "Fecha de corte"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_change_order__x_date
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_date
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_date
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
@@ -1795,6 +1690,7 @@ msgstr "Visualización"
 #: model:ir.model.fields,field_description:swd_contract.field_account_move__display_name
 #: model:ir.model.fields,field_description:swd_contract.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:swd_contract.field_account_payment__display_name
+#: model:ir.model.fields,field_description:swd_contract.field_mail_compose_message__display_name
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__display_name
 #: model:ir.model.fields,field_description:swd_contract.field_sale_order__display_name
 #: model:ir.model.fields,field_description:swd_contract.field_sale_order_line__display_name
@@ -1866,6 +1762,7 @@ msgstr ""
 "congelan; los cambios se hacen mediante órdenes de cambio o créditos."
 
 #. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 msgid "Due"
 msgstr "Vence"
@@ -1962,6 +1859,7 @@ msgstr "Ingrese el monto recibido."
 #: model:ir.actions.report,name:swd_contract.action_report_swd_estimate
 #: model:ir.model.fields,field_description:swd_contract.field_sale_order__x_is_estimate
 #: model:ir.model.fields,field_description:swd_contract.field_swd_estimate_wizard__x_order_id
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_search_swd_estimate
@@ -1989,11 +1887,6 @@ msgstr "Estado del estimado"
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
 msgid "Estimate total"
 msgstr "Total del estimado"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
-msgid "Estimate —"
-msgstr "Estimado —"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_duration_text
@@ -2116,11 +2009,6 @@ msgstr "Pago final"
 #: model:swd.terms.template.milestone,x_name:swd_contract.terms_template_envelope_m6
 msgid "Final payment (retention)"
 msgstr "Pago final (retención)"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
-msgid "Financial Summary —"
-msgstr "Resumen financiero —"
 
 #. module: swd_contract
 #: model:ir.actions.report,name:swd_contract.action_report_swd_financial_summary
@@ -2254,6 +2142,7 @@ msgstr "Cómo pagar"
 #: model:ir.model.fields,field_description:swd_contract.field_account_move__id
 #: model:ir.model.fields,field_description:swd_contract.field_account_move_line__id
 #: model:ir.model.fields,field_description:swd_contract.field_account_payment__id
+#: model:ir.model.fields,field_description:swd_contract.field_mail_compose_message__id
 #: model:ir.model.fields,field_description:swd_contract.field_project_project__id
 #: model:ir.model.fields,field_description:swd_contract.field_sale_order__id
 #: model:ir.model.fields,field_description:swd_contract.field_sale_order_line__id
@@ -2909,7 +2798,7 @@ msgid "Not paid"
 msgstr "No pagado"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_signatures
 msgid "Not signed yet"
 msgstr "Aún sin firmar"
 
@@ -3186,6 +3075,8 @@ msgid "Overdue:"
 msgstr "Vencido:"
 
 #. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_parties_block
 msgid "Owner / Client"
 msgstr "Propietario / Cliente"
@@ -3194,12 +3085,6 @@ msgstr "Propietario / Cliente"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_change_order__x_origin__owner
 msgid "Owner request"
 msgstr "Solicitud del propietario"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
-msgid "Owner —"
-msgstr "Propietario —"
 
 #. module: swd_contract
 #: model:ir.model.fields,field_description:swd_contract.field_swd_document_version__x_attachment_id
@@ -3212,6 +3097,7 @@ msgstr "PDF"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_milestone__x_paid_amount
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_milestone__x_state__paid
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_form
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_list
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
@@ -3412,11 +3298,6 @@ msgid "Pending verification"
 msgstr "Pendiente de verificación"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
-msgid "Pending verification — not yet confirmed as received"
-msgstr "Pendiente de verificación — aún no confirmado como recibido"
-
-#. module: swd_contract
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_milestone__x_amount_type__percent
 msgid "Percentage"
 msgstr "Porcentaje"
@@ -3552,6 +3433,11 @@ msgstr "Progreso"
 #: model:ir.model.fields,field_description:swd_contract.field_swd_milestone__x_project_id
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_allocation__x_project_id
 #: model:ir.model.fields,field_description:swd_contract.field_swd_payment_split_wizard__x_project_id
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_contract_view_search
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_milestone_view_search
@@ -3560,6 +3446,10 @@ msgid "Project"
 msgstr "Proyecto"
 
 #. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_parties_block
 msgid "Project address"
 msgstr "Dirección del proyecto"
@@ -3685,6 +3575,7 @@ msgid "Received from"
 msgstr "Recibido de"
 
 #. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_kpi_table
 msgid "Received, not yet applied"
 msgstr "Recibido, aún sin aplicar"
@@ -4182,8 +4073,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:swd_contract.field_swd_change_order__x_signed_by_name
 #: model:ir.model.fields,field_description:swd_contract.field_swd_contract__x_signed_by_name
 #: model:ir.model.fields,field_description:swd_contract.field_swd_signable_mixin__x_signed_by_name
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_signatures
 msgid "Signed by"
 msgstr "Firmado por"
 
@@ -4274,11 +4164,6 @@ msgid "Statement %s.pdf"
 msgstr "Estado de cuenta %s.pdf"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
-msgid "Statement of Account —"
-msgstr "Estado de cuenta —"
-
-#. module: swd_contract
 #: model:ir.actions.report,name:swd_contract.action_report_swd_statement
 msgid "Statement of account"
 msgstr "Estado de cuenta"
@@ -4346,11 +4231,6 @@ msgstr "Resumen"
 #: model:ir.model.fields.selection,name:swd_contract.selection__swd_document_version__x_state__superseded
 msgid "Superseded"
 msgstr "Sustituida"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
-msgid "Superseded — not valid for signature"
-msgstr "Sustituida — no válida para firma"
 
 #. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_parties_block
@@ -4748,6 +4628,7 @@ msgstr ""
 " El documento firmado se conserva como evidencia."
 
 #. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_form_swd_estimate
 #: model_terms:ir.ui.view,arch_db:swd_contract.sale_order_view_list_swd_estimate
 msgid "Valid until"
@@ -5015,11 +4896,6 @@ msgid "out_invoice"
 msgstr "out_invoice"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
-msgid "the amount of"
-msgstr "el monto de"
-
-#. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
 msgid "to confirm."
 msgstr "para confirmar."
@@ -5052,20 +4928,6 @@ msgid "{{ object.x_name }} — {{ object.x_title }}"
 msgstr "{{ object.x_name }} — {{ object.x_title }}"
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
-msgid ""
-"·\n"
-"                        Due"
-msgstr ""
-"·\n"
-"                        Vence"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
-msgid "· IP"
-msgstr "· IP"
-
-#. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_change_order_view_form
 msgid "· Order"
 msgstr "· Orden"
@@ -5076,26 +4938,6 @@ msgid "· Rev"
 msgstr "· Rev."
 
 #. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
-msgid "· amends"
-msgstr "· enmienda a"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
-msgid "· revision"
-msgstr "· revisión"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
-msgid "· signed"
-msgstr "· firmado"
-
-#. module: swd_contract
-#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_estimate_document
-msgid "· valid until"
-msgstr "· válido hasta"
-
-#. module: swd_contract
 #: model_terms:ir.ui.view,arch_db:swd_contract.swd_project_view_form_contract
 msgid ""
 "· values derived from signed agreements, approved changes and confirmed "
@@ -5103,3 +4945,319 @@ msgid ""
 msgstr ""
 "· valores derivados de acuerdos firmados, cambios aprobados y pagos "
 "confirmados."
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_doc_layout
+msgid "&amp;nbsp;|&amp;nbsp;"
+msgstr "&amp;nbsp;|&amp;nbsp;"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_signatures
+msgid ", IP"
+msgstr ", IP"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
+msgid ", revision"
+msgstr ", revisión"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_signatures
+msgid "<b>Contractor</b>,"
+msgstr "<b>Contratista</b>,"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_signatures
+msgid "<b>Owner</b>,"
+msgstr "<b>Propietario</b>,"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
+msgid "<b>Total</b>"
+msgstr "<b>Total</b>"
+
+#. module: swd_contract
+#: model:mail.template,body_html:swd_contract.mail_template_swd_change_order
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\"><t t-if=\"object.x_state == 'approved'\">Your approved change order</t><t t-else=\"\">A change order needs your answer</t></h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><t t-if=\"object.x_state == 'approved'\">The PDF is attached. You can also open it online at any time.</t><t t-else=\"\">The PDF is attached. The work in this order starts once you approve it.</t></p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Change order</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title\">Main contract</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Project</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Amount</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_amount(object.x_amount, object.x_currency_id)\">$ 0.00</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\"><t t-if=\"object.x_state == 'approved'\">Open the change order</t><t t-else=\"\">Review the change order</t></a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">Questions? Just reply to this email.</p>\n"
+"    <p t-if=\"ctx.get('swd_first_time')\" style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">First time here? You will get another email to create your password. After that, sign in with your email address.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\"><t t-if=\"object.x_state == 'approved'\">Su orden de cambio aprobada</t><t t-else=\"\">Una orden de cambio espera su respuesta</t></h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><t t-if=\"object.x_state == 'approved'\">El PDF va adjunto. También puede abrirlo en línea cuando quiera.</t><t t-else=\"\">El PDF va adjunto. El trabajo de esta orden empieza cuando usted la apruebe.</t></p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Orden de cambio</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title\">Main contract</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Proyecto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Monto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_amount(object.x_amount, object.x_currency_id)\">$ 0.00</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\"><t t-if=\"object.x_state == 'approved'\">Abrir la orden de cambio</t><t t-else=\"\">Revisar la orden de cambio</t></a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">¿Preguntas? Responda a este correo.</p>\n"
+"    <p t-if=\"ctx.get('swd_first_time')\" style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">¿Primera vez? Recibirá otro correo para crear su contraseña. Después entre con su dirección de correo.</p>\n"
+"</div>"
+
+#. module: swd_contract
+#: model:mail.template,body_html:swd_contract.mail_template_swd_contract
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\"><t t-if=\"object.x_state in ('signed', 'closed')\">Your signed contract</t><t t-else=\"\">Your contract is ready</t></h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><t t-if=\"object.x_state in ('signed', 'closed')\">The PDF is attached. You can also open it online at any time.</t><t t-else=\"\">The PDF is attached. You can also read it and sign it online.</t></p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Contract</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title\">Main contract</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Project</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Amount</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_amount(object.x_signed_amount or object.x_proposed_amount, object.x_currency_id)\">$ 0.00</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\"><t t-if=\"object.x_state in ('signed', 'closed')\">Open the contract</t><t t-else=\"\">Review and sign</t></a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">Questions? Just reply to this email.</p>\n"
+"    <p t-if=\"ctx.get('swd_first_time')\" style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">First time here? You will get another email to create your password. After that, sign in with your email address.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\"><t t-if=\"object.x_state in ('signed', 'closed')\">Su contrato firmado</t><t t-else=\"\">Su contrato está listo</t></h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\"><t t-if=\"object.x_state in ('signed', 'closed')\">El PDF va adjunto. También puede abrirlo en línea cuando quiera.</t><t t-else=\"\">El PDF va adjunto. También puede leerlo y firmarlo en línea.</t></p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Contrato</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title\">Main contract</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Proyecto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Monto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_amount(object.x_signed_amount or object.x_proposed_amount, object.x_currency_id)\">$ 0.00</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\"><t t-if=\"object.x_state in ('signed', 'closed')\">Abrir el contrato</t><t t-else=\"\">Revisar y firmar</t></a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">¿Preguntas? Responda a este correo.</p>\n"
+"    <p t-if=\"ctx.get('swd_first_time')\" style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">¿Primera vez? Recibirá otro correo para crear su contraseña. Después entre con su dirección de correo.</p>\n"
+"</div>"
+
+#. module: swd_contract
+#: model:mail.template,body_html:swd_contract.mail_template_receipt
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Thank you for your payment</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\">Your receipt is attached. It shows what this payment covers.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Received</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_amount(object.amount, object.currency_id)\">$ 0.00</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Date</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_date(object.date)\">12/31/2026</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Project</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/payments\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">See my payments</a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">Questions? Just reply to this email.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Gracias por su pago</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\">Su recibo va adjunto. Muestra qué cubre este pago.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Recibido</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_amount(object.amount, object.currency_id)\">$ 0.00</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Fecha</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_date(object.date)\">12/31/2026</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Proyecto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/payments\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Ver mis pagos</a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">¿Preguntas? Responda a este correo.</p>\n"
+"</div>"
+
+#. module: swd_contract
+#: model:mail.template,body_html:swd_contract.mail_template_invoice
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">You have a new invoice</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\">The PDF is attached, with the payment instructions.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Invoice</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.name\">INV/2026/00001</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Project</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"        <tr t-if=\"object.invoice_date_due\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Due date</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_date(object.invoice_date_due)\">12/31/2026</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Amount due</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_amount(object.amount_residual, object.currency_id)\">$ 0.00</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/payments\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">See my payments</a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">Questions? Just reply to this email.</p>\n"
+"    <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">For your safety: our bank details never change by email. If you receive a message with a different account, call us before you pay.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Tiene una factura nueva</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\">El PDF va adjunto, con las instrucciones de pago.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Factura</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.name\">INV/2026/00001</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Proyecto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_project_id.name\">your project</t></td></tr>\n"
+"        <tr t-if=\"object.invoice_date_due\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Vence</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_date(object.invoice_date_due)\">12/31/2026</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Monto por pagar</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_amount(object.amount_residual, object.currency_id)\">$ 0.00</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/payments\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Ver mis pagos</a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">¿Preguntas? Responda a este correo.</p>\n"
+"    <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">Por su seguridad: nuestros datos bancarios nunca cambian por correo. Si recibe un mensaje con otra cuenta, llámenos antes de pagar.</p>\n"
+"</div>"
+
+#. module: swd_contract
+#: model:mail.template,body_html:swd_contract.mail_template_estimate
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Your estimate is ready</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\">The PDF is attached. You can also open it online, ask a question or approve it.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Work</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title or object.name\">your project</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Total</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_amount(object.amount_total, object.currency_id)\">$ 0.00</t></td></tr>\n"
+"        <tr t-if=\"object.validity_date\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Valid until</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_date(object.validity_date)\">12/31/2026</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Open the estimate</a></td></tr></table>\n"
+"    <p t-if=\"object.x_gallery_url\" style=\"margin: 0 0 14px;\"><a t-attf-href=\"{{ object.get_base_url() }}{{ object.x_gallery_url }}\" style=\"color: #006FE6;\">See our completed projects</a></p>\n"
+"    <p style=\"margin: 0 0 14px;\">Questions? Just reply to this email.</p>\n"
+"    <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">This link opens the estimate without a password: anyone you share it with can see it. Once the contract is signed, your documents are private and open only with your own user and password.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Su estimado está listo</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\">El PDF va adjunto. También puede abrirlo en línea, hacer una pregunta o aprobarlo.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Trabajo</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"object.x_title or object.name\">your project</t></td></tr>\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;\">Total</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;\"><t t-out=\"format_amount(object.amount_total, object.currency_id)\">$ 0.00</t></td></tr>\n"
+"        <tr t-if=\"object.validity_date\"><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Válido hasta</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"format_date(object.validity_date)\">12/31/2026</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Abrir el estimado</a></td></tr></table>\n"
+"    <p t-if=\"object.x_gallery_url\" style=\"margin: 0 0 14px;\"><a t-attf-href=\"{{ object.get_base_url() }}{{ object.x_gallery_url }}\" style=\"color: #006FE6;\">Ver nuestros proyectos realizados</a></p>\n"
+"    <p style=\"margin: 0 0 14px;\">¿Preguntas? Responda a este correo.</p>\n"
+"    <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">Este enlace abre el estimado sin contraseña: cualquier persona con quien lo comparta puede verlo. Una vez firmado el contrato, sus documentos son privados y solo se abren con su propio usuario y contraseña.</p>\n"
+"</div>"
+
+#. module: swd_contract
+#: model:mail.template,body_html:swd_contract.mail_template_project
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Your statement of account</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\">The PDF is attached. Contracts, payments and progress are always up to date in your portal.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Project</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.name\">your project</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Open my project</a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">Questions? Just reply to this email.</p>\n"
+"    <p t-if=\"ctx.get('swd_first_time')\" style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">First time here? You will get another email to create your password. After that, sign in with your email address.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Su estado de cuenta</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\">El PDF va adjunto. Los contratos, los pagos y el avance están siempre al día en su portal.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Proyecto</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.name\">your project</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.get_base_url() }}/my/swd/{{ object.id }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Abrir mi proyecto</a></td></tr></table>\n"
+"    <p style=\"margin: 0 0 14px;\">¿Preguntas? Responda a este correo.</p>\n"
+"    <p t-if=\"ctx.get('swd_first_time')\" style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">¿Primera vez? Recibirá otro correo para crear su contraseña. Después entre con su dirección de correo.</p>\n"
+"</div>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_receipt_document
+msgid ""
+"<span class=\"swd-tag wait\">Pending verification: not yet confirmed as "
+"received</span>"
+msgstr ""
+"<span class=\"swd-tag wait\">Por verificar: aún no se confirma como "
+"recibido</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
+msgid "<span class=\"swd-tag wait\">Superseded: not valid for signature</span>"
+msgstr "<span class=\"swd-tag wait\">Sustituida: no es válida para firmar</span>"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_change_order_document
+msgid "Amends"
+msgstr "Modifica"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
+msgid "Amount due"
+msgstr "Monto por pagar"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
+msgid "Contract Agreement"
+msgstr "Contrato"
+
+#. module: swd_contract
+#: model:ir.model,name:swd_contract.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr "Asistente de redacción de correo"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.account_payment_view_form_swd
+msgid "Email receipt"
+msgstr "Enviar recibo por correo"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_financial_summary_document
+msgid "Financial Summary"
+msgstr "Resumen financiero"
+
+#. module: swd_contract
+#. odoo-python
+#: code:addons/swd_contract/models/account_move.py:0
+msgid "Invoice %s.pdf"
+msgstr "Factura %s.pdf"
+
+#. module: swd_contract
+#: model:mail.template,subject:swd_contract.mail_template_invoice
+msgid "Invoice {{ object.name }} — {{ object.x_project_id.name }}"
+msgstr "Factura {{ object.name }} — {{ object.x_project_id.name }}"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.swd_doc_layout
+msgid "Page <span class=\"page\"/> of <span class=\"topage\"/>"
+msgstr "Página <span class=\"page\"/> de <span class=\"topage\"/>"
+
+#. module: swd_contract
+#: model:mail.template,subject:swd_contract.mail_template_receipt
+msgid "Payment receipt — {{ object.x_project_id.name }}"
+msgstr "Recibo de pago — {{ object.x_project_id.name }}"
+
+#. module: swd_contract
+#. odoo-python
+#: code:addons/swd_contract/models/account_payment.py:0
+msgid "Receipt %s.pdf"
+msgstr "Recibo %s.pdf"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_payment_request_document
+msgid "Reference:"
+msgstr "Referencia:"
+
+#. module: swd_contract
+#: model:mail.template,name:swd_contract.mail_template_invoice
+msgid "SWD: Invoice to client"
+msgstr "SWD: Factura al cliente"
+
+#. module: swd_contract
+#: model:mail.template,name:swd_contract.mail_template_receipt
+msgid "SWD: Payment receipt to client"
+msgstr "SWD: Recibo de pago al cliente"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_contract_document
+msgid "Signed"
+msgstr "Firmado"
+
+#. module: swd_contract
+#: model_terms:ir.ui.view,arch_db:swd_contract.report_swd_statement_document
+msgid "Statement of Account"
+msgstr "Estado de cuenta"

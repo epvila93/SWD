@@ -35,13 +35,14 @@
         <t t-call="swd_portal.solo_layout">
             <t t-set="page_title" t-value="order.name"/>
                         <t t-call="swd_portal.estimate_notice"/>
+                        <div t-if="order.x_estimate_state in ('draft', 'lost')" class="swd-banner w" role="status"><t t-call="swd_portal.icon"><t t-set="name" t-value="'warning'"/></t><div>Office preview. The client cannot open this page until you send the estimate.</div></div>
                         <div class="swd-sheet">
                             <div class="swd-sheet-h swd-cover">
                                 <div class="t"><h2 t-out="order.x_title or order.name"/>
                                     <div class="meta">Estimate <t t-out="order.name"/> · <t t-out="order.date_order" t-options="{'widget': 'date'}"/>
                                         <t t-if="order.validity_date"> · valid until <t t-out="order.validity_date" t-options="{'widget': 'date'}"/></t></div></div>
                                 <div class="text-end"><div class="swd-mono swd-amount" t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
-                                    <span t-if="order.x_estimate_state != 'sent'" class="swd-tag t-ok">Approved</span></div>
+                                    <span t-if="order.x_estimate_state in ('approved', 'converted')" class="swd-tag t-ok">Approved</span></div>
                             </div>
                             <div class="swd-sheet-b">
                                 <div class="swd-sec"><h4>Prepared for</h4>
@@ -115,6 +116,25 @@
                     <footer class="swd-note"><b t-out="review.x_review_partner_id.name"/> · <t t-out="review.x_review_date" t-options="{'widget': 'date'}"/></footer>
                 </blockquote>
             </div></article>
+        </t>
+    </template>
+
+    <!-- Enlace que no abre ahora mismo: se dice por qué y con quién hablar -->
+    <template id="page_estimate_unavailable" name="SWD: Estimate not available">
+        <t t-call="swd_portal.solo_layout">
+            <t t-set="page_title">Estimate</t>
+            <div class="swd-sheet"><div class="swd-sheet-b">
+                <t t-if="reason == 'draft'"><h2>We are updating your estimate</h2>
+                    <p>We are making changes to it. You will get an email with the new version, and this same link will work again.</p></t>
+                <t t-elif="reason == 'lost'"><h2>This estimate is closed</h2>
+                    <p>It is no longer active. If you still want to do the work, contact us and we will prepare a new one.</p></t>
+                <t t-else=""><h2>This link is not complete</h2>
+                    <p>Open it again from the button in the email. If it still does not work, ask us to send you a new one.</p></t>
+                <div class="swd-actions">
+                    <a t-if="company.phone" class="swd-btn swd-btn-p" t-attf-href="tel:#{company.phone}">Call <t t-out="company.phone"/></a>
+                    <a t-if="company.email" class="swd-btn swd-btn-sec" t-attf-href="mailto:#{company.email}">Write to us</a>
+                </div>
+            </div></div>
         </t>
     </template>
 

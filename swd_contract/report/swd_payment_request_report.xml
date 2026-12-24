@@ -9,56 +9,68 @@
         <field name="print_report_name">'Payment Request - %s' % (object.name)</field>
         <field name="binding_model_id" ref="account.model_account_move"/>
         <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="swd_contract.paperformat_swd"/>
     </record>
 
     <template id="report_swd_payment_request_document">
-        <t t-call="web.external_layout">
-            <t t-set="company" t-value="doc.company_id"/>
-            <t t-set="project" t-value="doc.x_project_id"/>
-            <t t-set="contractor" t-value="False"/>
-            <t t-call="swd_contract.swd_doc_style"/>
-            <div class="page swd-doc">
-                <div class="swd-band">
-                    <h2><t t-if="doc.state == 'posted'">Invoice</t><t t-else="">Payment Request (draft)</t> <t t-out="doc.name if doc.name != '/' else ''"/></h2>
-                    <div class="swd-meta">Date <t t-out="doc.invoice_date" t-options="{'widget': 'date'}"/> ·
-                        Due <t t-out="doc.invoice_date_due" t-options="{'widget': 'date'}"/>
-                        <t t-if="project"> · <t t-out="project.x_code"/></t></div>
-                </div>
-                <div class="swd-sec" t-if="project"><h4>Bill to</h4><t t-call="swd_contract.swd_parties_block"/></div>
-                <div class="swd-sec"><h4>Concepts</h4>
-                    <table class="swd-t">
-                        <thead><tr><th>Concept</th><th class="num">Amount</th></tr></thead>
-                        <tbody>
-                            <tr t-foreach="doc.invoice_line_ids.filtered(lambda l: l.display_type == 'product')" t-as="line">
-                                <td><span t-out="line.name"/>
-                                    <div class="swd-note" t-if="line.x_milestone_id.x_trigger_note" t-out="line.x_milestone_id.x_trigger_note"/></td>
-                                <td class="num" t-out="line.price_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
-                            </tr>
-                        </tbody>
-                        <tfoot><tr><td>Total</td>
-                            <td class="num" t-out="doc.amount_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr></tfoot>
-                    </table>
-                </div>
-                <div class="swd-sec" t-if="doc.x_swd_show_contract_balance and project">
-                    <h4>Contract balance by agreement (for reference)</h4>
-                    <table class="swd-t">
-                        <thead><tr><th>Agreement</th><th class="num">Value</th><th class="num">Paid before this invoice</th><th class="num">Balance</th></tr></thead>
-                        <tbody>
-                            <tr t-foreach="doc._swd_contract_balance_rows()" t-as="row">
-                                <td><t t-out="row['code']"/> — <t t-out="row['title']"/></td>
-                                <td class="num" t-out="row['value']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
-                                <td class="num" t-out="row['paid']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
-                                <td class="num" t-out="row['value'] - row['paid']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p class="swd-note">The contract balance is informative: only this invoice's total is due now.</p>
-                </div>
-                <div class="swd-sec"><h4>How to pay</h4>
-                    <p>Wire / ACH to <b t-out="company.x_swd_bank_name or ''"/>, routing <t t-out="company.x_swd_routing_masked"/>,
-                        account <t t-out="company.x_swd_account_masked"/>. Reference: <b t-out="doc.name"/>.</p>
-                    <p class="swd-note"><b>Fraud warning:</b> wire details never change. Before sending funds call
-                        <t t-out="company.x_swd_fraud_phone or company.phone or ''"/> to confirm.</p>
+        <t t-set="doc" t-value="doc.with_context(lang=doc_lang)"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-set="project" t-value="doc.x_project_id"/>
+        <t t-set="contractor" t-value="False"/>
+        <t t-call="swd_contract.swd_doc_layout">
+            <t t-set="doc_title"><t t-if="doc.state == 'posted'">Invoice</t><t t-else="">Payment Request (draft)</t></t>
+            <t t-set="doc_subtitle"><t t-out="project.name or ''"/></t>
+            <t t-set="doc_meta">
+                <div t-if="doc.name and doc.name != '/'"><b t-out="doc.name"/></div>
+                <div t-if="doc.invoice_date">Date <b><t t-out="doc.invoice_date" t-options="{'widget': 'date'}"/></b></div>
+                <div t-if="doc.invoice_date_due">Due <b><t t-out="doc.invoice_date_due" t-options="{'widget': 'date'}"/></b></div>
+                <div t-if="project">Project <b t-out="project.x_code"/></div>
+            </t>
+            <table class="swd-info"><tr>
+                <td><div class="swd-label">Bill to</div><b t-out="doc.partner_id.name"/></td>
+                <td><t t-if="project.x_property_address"><div class="swd-label">Project address</div><t t-out="project.x_property_address"/></t></td>
+            </tr></table>
+            <div class="swd-sec">
+                <table class="swd-t">
+                    <thead><tr><th colspan="2" class="cap">Concepts</th></tr>
+                        <tr><th>Concept</th><th class="num">Amount</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="doc.invoice_line_ids.filtered(lambda l: l.display_type == 'product')" t-as="line">
+                            <td><span t-out="line.name"/>
+                                <div class="swd-note" t-if="line.x_milestone_id.x_trigger_note" t-out="line.x_milestone_id.x_trigger_note"/></td>
+                            <td class="num" t-out="line.price_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                        </tr>
+                        <t t-set="paid" t-value="doc.amount_total - doc.amount_residual if doc.state == 'posted' else 0"/>
+                        <t t-if="paid &gt; 0.005">
+                            <tr><td><b>Total</b></td><td class="num"><b t-out="doc.amount_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td></tr>
+                            <tr><td>Paid</td><td class="num" t-out="paid" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr>
+                        </t>
+                    </tbody>
+                    <tfoot><tr><td><t t-if="paid &gt; 0.005">Amount due</t><t t-else="">Total</t></td><td class="num" t-out="doc.amount_residual if paid &gt; 0.005 else doc.amount_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr></tfoot>
+                </table>
+            </div>
+            <div class="swd-sec" t-if="doc.x_swd_show_contract_balance and project">
+                <table class="swd-t">
+                    <thead><tr><th colspan="4" class="cap">Contract balance by agreement (for reference)</th></tr>
+                        <tr><th>Agreement</th><th class="num">Value</th><th class="num">Paid before this invoice</th><th class="num">Balance</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="doc._swd_contract_balance_rows()" t-as="row">
+                            <td><t t-out="row['title']"/><div class="swd-note" t-out="row['code']"/></td>
+                            <td class="num" t-out="row['value']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                            <td class="num" t-out="row['paid']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                            <td class="num" t-out="row['value'] - row['paid']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="swd-note" style="margin-top: 8px;">The contract balance is informative: only this invoice's total is due now.</p>
+            </div>
+            <div class="swd-sec swd-keep" t-if="doc.state != 'posted' or doc.amount_residual &gt; 0.005"><h2>How to pay</h2>
+                <div class="swd-box">
+                    <p t-if="company.x_swd_bank_name">Wire / ACH to <b t-out="company.x_swd_bank_name"/>, routing <b t-out="company.x_swd_routing_masked"/>,
+                        account <b t-out="company.x_swd_account_masked"/>.</p>
+                    <p>Reference: <b t-out="doc.name"/></p>
+                    <p style="margin: 0;"><b>Fraud warning:</b> wire details never change. Before sending funds call
+                        <b t-out="company.x_swd_fraud_phone or company.phone or ''"/> to confirm.</p>
                 </div>
             </div>
         </t>
@@ -67,7 +79,8 @@
     <template id="report_swd_payment_request">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
-                <t t-call="swd_contract.report_swd_payment_request_document"/>
+                <t t-set="doc_lang" t-value="doc.partner_id._swd_doc_lang()"/>
+                <t t-call="swd_contract.report_swd_payment_request_document" t-lang="doc_lang"/>
             </t>
         </t>
     </template>

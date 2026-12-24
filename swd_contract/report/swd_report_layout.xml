@@ -1,55 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Shared pieces for SWD documents: header band, parties block, money cells. -->
+    <!-- El membrete va en el cuerpo, no en el encabezado de Odoo: así el margen superior no queda vacío. -->
+    <record id="paperformat_swd" model="report.paperformat">
+        <field name="name">SWD documents (US Letter)</field>
+        <field name="format">Letter</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">12</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">13</field>
+        <field name="margin_right">13</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <!-- Estilos de todos los documentos. wkhtmltopdf no entiende flex ni grid: las columnas son tablas. -->
     <template id="swd_doc_style">
         <style>
-            .swd-doc { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; color: #101619; font-size: 12px; }
-            .swd-doc h2 { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
-            .swd-doc .swd-band { border-bottom: 2px solid #1B252A; padding-bottom: 10px; margin-bottom: 14px; }
-            .swd-doc .swd-meta { color: #65787F; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; }
-            .swd-doc .swd-sec { margin-bottom: 14px; page-break-inside: avoid; }
-            .swd-doc .swd-sec h4 { font-size: 10.5px; letter-spacing: .11em; text-transform: uppercase; color: #28353C;
-                                   border-bottom: 1px solid #D3DDE0; padding-bottom: 4px; margin: 0 0 8px; }
-            .swd-doc table.swd-t { width: 100%; border-collapse: collapse; }
-            .swd-doc table.swd-t th { font-size: 9.5px; text-transform: uppercase; letter-spacing: .1em; color: #65787F;
-                                      border-bottom: 1px solid #D3DDE0; background: #F7FAFA; padding: 5px 8px; text-align: left; }
-            .swd-doc table.swd-t td { border-bottom: 1px solid #E2EAEC; padding: 5px 8px; vertical-align: top; }
-            .swd-doc table.swd-t tfoot td { font-weight: 600; background: #F7FAFA; border-top: 1px solid #3C4E57; }
-            .swd-doc table.swd-t th.num { text-align: right; }
-            .swd-doc .num { text-align: right; font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
-            .swd-doc .swd-sign { border: 1px solid #D3DDE0; padding: 10px; min-height: 90px; }
-            .swd-doc .swd-role { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #65787F; }
-            .swd-doc .swd-note { color: #65787F; font-size: 11px; }
-            .swd-doc .swd-tag { display: inline-block; padding: 2px 6px; font-size: 9.5px; text-transform: uppercase;
-                                background: #DCEDE9; color: #0A5B51; font-weight: 600; }
-            .swd-doc .swd-tag.wait { background: #FAF0DE; color: #8A5810; }
+            .swd-doc, .swd-foot { font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #26304F; font-size: 13px; line-height: 1.45; }
+            .swd-doc table { width: 100%; border-collapse: collapse; border: 0; }
+            .swd-doc table td, .swd-doc table th { border: 0; }
+            .swd-doc p { margin: 0 0 8px; }
+            .swd-doc .swd-head td { vertical-align: middle; padding: 0 0 16px; }
+            .swd-doc .swd-head img { max-height: 62px; max-width: 250px; }
+            .swd-doc .swd-head .co { text-align: right; font-size: 11.5px; line-height: 1.5; color: #535C82; }
+            .swd-doc .swd-head .co b { color: #031246; font-size: 13px; }
+            .swd-doc .swd-band { background-color: #031246; margin-bottom: 22px; border-radius: 6px; }
+            .swd-doc .swd-band td { padding: 18px 22px; vertical-align: middle; color: #FFFFFF; }
+            .swd-doc .swd-band h1 { margin: 0; font-size: 25px; line-height: 1.2; font-weight: 700; color: #FFFFFF; }
+            .swd-doc .swd-band .sub { font-size: 14px; color: #C9D6F2; margin-top: 3px; }
+            .swd-doc .swd-band .meta { text-align: right; font-size: 12px; line-height: 1.6; color: #C9D6F2; width: 38%; }
+            .swd-doc .swd-band .meta b { color: #FFFFFF; }
+            .swd-doc .swd-sec { margin-bottom: 22px; }
+            .swd-doc .swd-keep { page-break-inside: avoid; }
+            .swd-doc h2 { font-size: 16px; line-height: 1.3; font-weight: 700; color: #031246; margin: 0 0 8px; page-break-after: avoid; }
+            .swd-doc thead { display: table-header-group; }
+            .swd-doc tfoot { display: table-row-group; }
+            .swd-doc tr { page-break-inside: avoid; }
+            .swd-doc table.swd-t th { background-color: #E9EFFA; color: #031246; font-size: 12px; font-weight: 700; padding: 8px 12px; text-align: left; vertical-align: bottom; }
+            .swd-doc table.swd-t td { padding: 9px 12px; vertical-align: top; border-bottom: 1px solid #E9EDF5; }
+            .swd-doc table.swd-t tr.sub td { padding-top: 5px; padding-bottom: 5px; color: #535C82; font-size: 12px; }
+            .swd-doc table.swd-t tfoot td { background-color: #F3F6FC; color: #031246; font-size: 15px; font-weight: 700; padding: 12px; border-bottom: 0; }
+            .swd-doc table.swd-t tfoot.small td { font-size: 13px; }
+            .swd-doc table.swd-t th.num, .swd-doc .num { text-align: right; white-space: nowrap; }
+            .swd-doc table.swd-t th.cap { background-color: #FFFFFF; font-size: 16px; padding: 0 0 8px; }
+            .swd-doc table.swd-info { margin-bottom: 8px; }
+            .swd-doc table.swd-info td { width: 50%; vertical-align: top; padding: 0 18px 12px 0; }
+            .swd-doc .swd-label { color: #6B7391; font-size: 11.5px; }
+            .swd-doc .swd-note { color: #6B7391; font-size: 11.5px; line-height: 1.4; }
+            .swd-doc .swd-box { background-color: #F3F6FC; border-left: 4px solid #006FE6; padding: 12px 16px; }
+            .swd-doc table.swd-signs td { width: 50%; vertical-align: top; }
+            .swd-doc .swd-sign { height: 74px; border-bottom: 1px solid #031246; vertical-align: bottom; }
+            .swd-doc .swd-sign img { max-height: 66px; max-width: 250px; }
+            .swd-doc .swd-hand { font-size: 20px; font-style: italic; color: #031246; padding-top: 42px; }
+            .swd-doc .swd-tag { display: inline-block; padding: 3px 9px; font-size: 11.5px; font-weight: 700; background-color: #DDEBFD; color: #0A4EA3; border-radius: 3px; }
+            .swd-doc .swd-tag.wait { background-color: #FCEFD6; color: #7A4B06; }
+            .swd-foot { border-top: 1px solid #D5DDED; padding-top: 7px; font-size: 11px; color: #6B7391; }
+            .swd-foot table { width: 100%; }
         </style>
     </template>
 
+    <!-- Marco común. Recibe: company, doc_title, doc_subtitle, doc_meta y el contenido. -->
+    <template id="swd_doc_layout">
+        <t t-set="place" t-value="', '.join(filter(None, [company.street, company.city, company.state_id.code]))"/>
+        <div class="article" t-att-data-oe-model="doc and doc._name" t-att-data-oe-id="doc and doc.id" t-att-data-oe-lang="doc_lang or env.lang">
+            <t t-call="swd_contract.swd_doc_style"/>
+            <div class="page swd-doc">
+                <table class="swd-head"><tr>
+                    <td><img t-if="company.logo" t-att-src="image_data_uri(company.logo)" t-att-alt="company.name"/></td>
+                    <td class="co"><b t-out="company.name"/>
+                        <div t-if="place"><t t-out="place"/> <t t-out="company.zip or ''"/></div>
+                        <div><t t-out="company.phone or ''"/><t t-if="company.phone and company.email"> &amp;nbsp;|&amp;nbsp; </t><t t-out="company.email or ''"/></div>
+                        <div t-if="company.x_swd_licenses" t-out="company.x_swd_licenses"/></td>
+                </tr></table>
+                <div class="swd-band"><table><tr>
+                    <td><h1 t-out="doc_title"/><div t-if="doc_subtitle" class="sub" t-out="doc_subtitle"/></td>
+                    <td class="meta" t-out="doc_meta"/>
+                </tr></table></div>
+                <t t-out="0"/>
+            </div>
+        </div>
+        <div class="footer"><div class="swd-foot">
+            <t t-call="swd_contract.swd_doc_style"/>
+            <table><tr>
+                <td><t t-out="company.name"/><t t-if="company.phone"> &amp;nbsp;|&amp;nbsp; <t t-out="company.phone"/></t></td>
+                <td style="text-align: right;">Page <span class="page"/> of <span class="topage"/></td>
+            </tr></table>
+        </div></div>
+    </template>
+
     <template id="swd_parties_block">
-        <table class="swd-t">
+        <table class="swd-info">
             <tr>
-                <td style="width:35%;color:#65787F">Owner / Client</td>
-                <td><b t-out="project.partner_id.name"/></td>
-            </tr>
-            <tr t-if="contractor">
-                <td style="color:#65787F">Contractor of record</td>
-                <td><b t-out="contractor.name"/>
-                    <div class="swd-meta" t-out="contractor.x_swd_licenses"/></td>
+                <td><div class="swd-label">Owner / Client</div><b t-out="project.partner_id.name"/></td>
+                <td><div class="swd-label">Project address</div><t t-out="project.x_property_address or ''"/></td>
             </tr>
             <tr>
-                <td style="color:#65787F">Supplier / Company</td>
-                <td><b t-out="company.name"/>
-                    <div class="swd-meta" t-if="company.x_swd_licenses" t-out="company.x_swd_licenses"/></td>
+                <td><div class="swd-label">Supplier / Company</div><b t-out="company.name"/>
+                    <div class="swd-note" t-if="company.x_swd_licenses" t-out="company.x_swd_licenses"/></td>
+                <td><t t-if="contractor"><div class="swd-label">Contractor of record</div><b t-out="contractor.name"/>
+                    <div class="swd-note" t-if="contractor.x_swd_licenses" t-out="contractor.x_swd_licenses"/></t>
+                    <t t-elif="project.x_permit_authority"><div class="swd-label">Permit authority</div><t t-out="project.x_permit_authority"/></t></td>
             </tr>
-            <tr>
-                <td style="color:#65787F">Project address</td>
-                <td t-out="project.x_property_address or ''"/>
-            </tr>
-            <tr t-if="project.x_permit_authority">
-                <td style="color:#65787F">Permit authority</td>
-                <td t-out="project.x_permit_authority"/>
+            <tr t-if="contractor and project.x_permit_authority">
+                <td><div class="swd-label">Permit authority</div><t t-out="project.x_permit_authority"/></td><td/>
             </tr>
         </table>
+    </template>
+
+    <!-- Firmas: siempre juntas en la misma página. -->
+    <template id="swd_signatures">
+        <t t-set="sign_tz" t-value="company.partner_id.tz or 'America/New_York'"/>
+        <table class="swd-signs"><tr>
+            <td style="padding-right: 18px;">
+                <div class="swd-sign"><img t-if="doc.x_signature" t-att-src="image_data_uri(doc.x_signature)"/></div>
+                <div style="padding-top: 6px;"><b>Owner</b>, <t t-out="project.partner_id.name"/></div>
+                <div class="swd-note" t-if="doc.x_signed_by_name">Signed by <t t-out="doc.x_signed_by_name"/>, <t t-out="doc.x_signed_date" t-options="{'widget': 'datetime', 'format': 'short', 'tz_name': sign_tz}"/><t t-if="show_ip and doc.x_signed_ip">, IP <t t-out="doc.x_signed_ip"/></t></div>
+                <div class="swd-note" t-else="">Not signed yet</div>
+            </td>
+            <td style="padding-left: 18px;">
+                <div class="swd-sign"><div class="swd-hand" t-out="company.x_swd_signer_name or ''"/></div>
+                <div style="padding-top: 6px;"><b>Contractor</b>, <t t-out="(contractor or company).name"/></div>
+            </td>
+        </tr></table>
     </template>
 </odoo>

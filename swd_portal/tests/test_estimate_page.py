@@ -1,5 +1,7 @@
 import re
 
+from markupsafe import Markup
+
 from odoo import Command
 from odoo.tests import HttpCase, tagged
 
@@ -51,5 +53,31 @@ class TestEstimatePage(HttpCase):
         self.assertEqual(self.url_open(f"/my/estimate/{self.order.id}").status_code, 404)
         self.assertEqual(self.url_open(f"/my/estimate/{self.order.id}?access_token=wrong").status_code, 404)
 
-    def test_draft_is_not_visible(self):
-        self.assertEqual(self.url_open(self.order.get_portal_url()).status_code, 404)
+    def test_draft_and_lost_explain_why(self):
+        """El enlace del correo nunca acaba en "página no encontrada", y tampoco enseña el documento."""
+        for state, text in (("draft", "We are updating your estimate"), ("lost", "This estimate is closed")):
+            self.order.x_estimate_state = state
+            for url in (self.order.get_portal_url(), f"/my/estimate/{self.order.id}/gallery?access_token={self.order.access_token}"):
+                page = self.url_open(url)
+                self.assertEqual(page.status_code, 200)
+                self.assertIn(text, page.text)
+                self.assertNotIn("1,100.00", page.text)
+                self.assertNotIn("Patio door", page.text)
+        self.assertEqual(self.url_open(f"/my/estimate/{self.order.id}/pdf?access_token={self.order.access_token}").status_code, 404)
+
+    def test_office_previews_the_draft(self):
+        url = self.order.get_portal_url()
+        self.authenticate("admin", "admin")
+        page = self.url_open(url)
+        self.assertIn("Office preview", page.text)
+        self.assertIn("1,100.00", page.text)
+        self.assertNotIn("Approve estimate", page.text)
+
+    def test_emailed_link_opens_even_if_sent_by_hand(self):
+        """Cualquier correo que lleve el enlace deja el estimado enviado, también con "enviar más tarde"."""
+        url = self.order.get_portal_url()
+        self.order.message_post(body="Internal note")
+        self.assertEqual(self.order.x_estimate_state, "draft")
+        self.order.message_post(body=Markup('<a href="%s">Open</a>') % url, message_type="comment")
+        self.assertEqual(self.order.x_estimate_state, "sent")
+        self.assertIn("1,100.00", self.url_open(url).text)

@@ -9,59 +9,66 @@
         <field name="print_report_name">'%s - %s' % (object.name, object.x_title or '')</field>
         <field name="binding_model_id" ref="sale.model_sale_order"/>
         <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="swd_contract.paperformat_swd"/>
     </record>
 
     <template id="report_swd_estimate_document">
-        <t t-call="web.external_layout">
-            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
-            <t t-set="company" t-value="doc.company_id"/>
-            <t t-call="swd_contract.swd_doc_style"/>
-            <div class="page swd-doc">
-                <div class="swd-band">
-                    <h2>Estimate — <t t-out="doc.x_title"/></h2>
-                    <div class="swd-meta"><t t-out="doc.name"/> · <t t-out="doc.date_order" t-options="{'widget': 'date'}"/>
-                        <t t-if="doc.validity_date"> · valid until <t t-out="doc.validity_date" t-options="{'widget': 'date'}"/></t></div>
-                </div>
-                <div class="swd-sec"><h4>Prepared for</h4>
-                    <b t-out="doc.partner_id.name"/>
-                    <div t-if="doc.x_property_id" t-out="doc.x_property_id.x_full_address"/>
-                </div>
-                <div class="swd-sec"><h4>Scope and price</h4>
-                    <table class="swd-t">
-                        <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Amount</th></tr></thead>
-                        <tbody>
-                            <tr t-foreach="doc.order_line.filtered(lambda l: not l.display_type)" t-as="line">
-                                <td><b t-if="line.x_opening_ref"><t t-out="line.x_opening_ref"/> · </b><t t-out="line.name"/>
-                                    <div class="swd-note" t-if="line.x_location" t-out="line.x_location"/></td>
-                                <td class="num"><t t-if="line.product_uom_qty != 1"><t t-out="'%g' % line.product_uom_qty"/> <t t-out="line.product_uom_id.name"/></t></td>
-                                <td class="num"><t t-if="line.product_uom_qty != 1" t-out="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
-                                <td class="num" t-out="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
-                            </tr>
-                            <tr t-if="doc.amount_tax"><td colspan="3">Sales tax</td>
-                                <td class="num" t-out="doc.amount_tax" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr>
-                        </tbody>
-                        <tfoot><tr><td colspan="3">Estimate total</td>
-                            <td class="num" t-out="doc.amount_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr></tfoot>
-                    </table>
-                </div>
-                <t t-set="notes" t-value="doc.order_line.filtered(lambda l: l.display_type == 'line_note')"/>
-                <div class="swd-sec" t-if="notes"><h4>Notes and options</h4><p t-foreach="notes" t-as="note" t-out="note.name"/></div>
-                <div class="swd-sec" t-if="doc.x_template_id.x_milestone_ids"><h4>Payment schedule</h4>
-                    <table class="swd-t"><tbody>
-                        <tr t-foreach="doc.x_template_id.x_milestone_ids" t-as="m">
-                            <td><t t-out="m.x_name"/><div class="swd-note" t-if="m.x_trigger_note" t-out="m.x_trigger_note"/></td>
-                            <td class="num"><t t-out="'%g' % m.x_percent"/>%</td>
+        <t t-set="doc" t-value="doc.with_context(lang=doc_lang)"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-call="swd_contract.swd_doc_layout">
+            <t t-set="doc_title">Estimate</t>
+            <t t-set="doc_subtitle"><t t-out="doc.x_title or ''"/></t>
+            <t t-set="doc_meta">
+                <div><b t-out="doc.name"/></div>
+                <div>Date <b><t t-out="doc.date_order" t-options="{'widget': 'date'}"/></b></div>
+                <div t-if="doc.validity_date">Valid until <b><t t-out="doc.validity_date" t-options="{'widget': 'date'}"/></b></div>
+            </t>
+            <table class="swd-info"><tr>
+                <td><div class="swd-label">Prepared for</div><b t-out="doc.partner_id.name"/></td>
+                <td><t t-if="doc.x_property_id"><div class="swd-label">Project address</div><t t-out="doc.x_property_id.x_full_address"/></t></td>
+            </tr></table>
+            <div class="swd-sec">
+                <t t-set="lines" t-value="doc.order_line.filtered(lambda l: not l.display_type)"/>
+                <t t-set="by_unit" t-value="any(line.product_uom_qty != 1 for line in lines)"/>
+                <table class="swd-t">
+                    <thead><tr><th colspan="4" class="cap">Scope and price</th></tr>
+                        <tr><th>Description</th><th t-if="by_unit" class="num">Qty</th><th t-if="by_unit" class="num">Price</th><th class="num">Amount</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="lines" t-as="line">
+                            <td><b t-if="line.x_opening_ref"><t t-out="line.x_opening_ref"/>: </b><t t-out="line.name"/>
+                                <div class="swd-note" t-if="line.x_location" t-out="line.x_location"/></td>
+                            <td t-if="by_unit" class="num"><t t-out="'%g' % line.product_uom_qty"/> <t t-out="line.product_uom_id.name"/></td>
+                            <td t-if="by_unit" class="num" t-out="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                            <td class="num" t-out="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
                         </tr>
-                    </tbody></table>
-                </div>
-                <p class="swd-note">This is an estimate, not a contract. Work starts after a signed agreement.</p>
-                <p class="swd-note" style="font-size: 8px;">This estimate opens with a link, without a password: anyone you share the link with can see it. Once the contract is signed, your documents are private: only you and <t t-out="company.name"/> can open them, with your own user and password.</p>
+                        <tr t-if="doc.amount_tax"><td t-att-colspan="3 if by_unit else 1">Sales tax</td><td class="num" t-out="doc.amount_tax" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr>
+                    </tbody>
+                    <tfoot><tr><td t-att-colspan="3 if by_unit else 1">Estimate total</td><td class="num" t-out="doc.amount_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></tr></tfoot>
+                </table>
+            </div>
+            <t t-set="notes" t-value="doc.order_line.filtered(lambda l: l.display_type == 'line_note')"/>
+            <div class="swd-sec swd-keep" t-if="notes"><h2>Notes and options</h2><p t-foreach="notes" t-as="note" t-out="note.name"/></div>
+            <div class="swd-sec swd-keep" t-if="doc.x_template_id.x_milestone_ids"><h2>Payment schedule</h2>
+                <table class="swd-t"><tbody>
+                    <tr t-foreach="doc.x_template_id.x_milestone_ids" t-as="m">
+                        <td><b t-out="m.x_name"/><div class="swd-note" t-if="m.x_trigger_note" t-out="m.x_trigger_note"/></td>
+                        <td class="num"><b><t t-out="'%g' % m.x_percent"/>%</b></td>
+                    </tr>
+                </tbody></table>
+            </div>
+            <div class="swd-keep">
+                <p class="swd-box">This is an estimate, not a contract. Work starts after a signed agreement.</p>
+                <p class="swd-note">This estimate opens with a link, without a password: anyone you share the link with can see it. Once the contract is signed, your documents are private: only you and <t t-out="company.name"/> can open them, with your own user and password.</p>
             </div>
         </t>
     </template>
+
     <template id="report_swd_estimate">
         <t t-call="web.html_container">
-            <t t-foreach="docs" t-as="doc"><t t-call="swd_contract.report_swd_estimate_document"/></t>
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="doc_lang" t-value="doc.partner_id._swd_doc_lang()"/>
+                <t t-call="swd_contract.report_swd_estimate_document" t-lang="doc_lang"/>
+            </t>
         </t>
     </template>
 </odoo>

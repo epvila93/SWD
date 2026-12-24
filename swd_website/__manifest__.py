@@ -1,6 +1,6 @@
 {
     "name": "SWD Website",
-    "version": "19.0.2.6.20261223",
+    "version": "19.0.2.7.20261223",
     "summary": "Public website: services, gallery, reviews and free estimate requests that reach the office console",
     "category": "Services/Construction",
     "author": "SF Window and Door Supply Corp.",
@@ -18,6 +18,7 @@
         "views/page_services.xml",
         "views/page_gallery.xml",
         "views/page_contact.xml",
+        "data/mail_template_data.xml",
         "data/website_page_data.xml",
     ],
     "assets": {

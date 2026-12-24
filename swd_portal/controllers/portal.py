@@ -1,6 +1,6 @@
 import logging
 
-from werkzeug.exceptions import Forbidden, NotFound
+from werkzeug.exceptions import Forbidden, NotFound, abort
 
 from odoo import http
 from odoo.exceptions import UserError
@@ -59,6 +59,9 @@ class SwdPortal(CustomerPortal):
 
     def _swd_access(self, project_id):
         access = self._swd_accesses().filtered(lambda a: a.x_project_id.id == project_id)
+        if not access and request.env.user._is_internal():
+            # La oficina abre el enlace del correo con su sesión: va a la ficha, no a "página no encontrada".
+            abort(request.redirect(f"/odoo/action-swd_base.action_swd_project/{project_id}"))
         if not access:
             raise NotFound()
         return access[:1]

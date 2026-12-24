@@ -134,5 +134,12 @@ class AccountPayment(models.Model):
             payment.x_cash_state = "returned"
             payment.message_post(body=self.env._("Payment marked as returned. Allocations no longer count."))
 
+    def action_swd_email_receipt(self):
+        self.ensure_one()
+        project = self.x_project_id
+        name = self.with_context(lang=project.partner_id.lang).env._("Receipt %s.pdf", (self.name or "").replace("/", "-"))
+        attachment = project._swd_pdf_attachment("swd_contract.report_swd_payment_receipt", self, name)
+        return project._swd_compose_action(self, self.env.ref("swd_contract.mail_template_receipt"), attachment)
+
     def action_swd_open_receipt(self):
         return self.env.ref("swd_contract.action_report_swd_payment_receipt").report_action(self)

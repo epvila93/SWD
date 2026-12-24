@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate: la oficina puede cambiar el texto de los correos sin perderlo al actualizar. -->
+<odoo noupdate="1">
+    <record id="mail_template_web_request" model="mail.template">
+        <field name="name">SWD: Website request to the office</field>
+        <field name="model_id" ref="model_swd_web_request"/>
+        <field name="subject">Website request: {{ object.x_name }}</field>
+        <field name="email_from">{{ object.x_company_id.email or object.x_company_id.x_swd_estimate_email }}</field>
+        <field name="reply_to">{{ object.x_email }}</field>
+        <field name="email_to">{{ object.x_company_id.x_swd_estimate_email or object.x_company_id.email }}</field>
+        <field name="lang">{{ ctx.get('lang') or 'en_US' }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;"><t t-out="object.x_name">Name</t> asked for an estimate</h1>
+    <p style="margin: 0 0 14px;">Reply to this email to write to them directly.</p>
+    <p style="margin: 0 0 14px;"><span t-if="object.x_message" style="display: block; padding: 14px 18px; background-color: #F3F6FC; border-left: 4px solid #006FE6; white-space: pre-line;" t-out="object.x_message">Message</span></p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr t-if="object.x_phone"><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Phone</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_phone"></t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Email</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_email"></t></td></tr>
+        <tr t-if="object.x_city"><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">City or ZIP</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_city"></t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Service</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="dict(object._fields['x_service']._description_selection(object.env)).get(object.x_service)">Windows</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.get_base_url() }}/odoo/action-swd_website.action_swd_web_request/{{ object.id }}" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Open the request</a></td></tr></table>
+</div>
+        </field>
+    </record>
+</odoo>

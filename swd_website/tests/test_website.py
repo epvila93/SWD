@@ -74,7 +74,8 @@ class TestSwdWebsite(HttpCase):
         self._post(name="<script>alert(1)</script>", message="<img src=x onerror=alert(1)>")
         mail = self.env["mail.mail"].search([("reply_to", "=", "maria@visitor.test")])
         self.assertNotIn("<script", mail.body_html)
-        self.assertNotIn("<img", mail.body_html)
+        self.assertNotIn("<img src=x", mail.body_html)
+        self.assertIn("&lt;img src=x", mail.body_html)
 
     def test_hourly_limit(self):
         self.requests.create([{"x_name": str(i), "x_email": "a@b.test"} for i in range(60)])

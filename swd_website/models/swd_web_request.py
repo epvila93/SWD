@@ -1,7 +1,5 @@
-from markupsafe import Markup
-
 from odoo import api, fields, models
-from odoo.tools import email_normalize, plaintext2html
+from odoo.tools import email_normalize
 
 SERVICES = [
     ("windows", "Impact windows"),
@@ -51,17 +49,9 @@ class SwdWebRequest(models.Model):
     def _swd_notify_office(self):
         """Avisa a la empresa; al contestar ese correo se le escribe a la persona."""
         company = self.x_company_id
-        address = company.x_swd_estimate_email or company.email
-        if not address:
-            return
-        service = dict(self._fields["x_service"]._description_selection(self.env))[self.x_service]
-        rows = [(self.env._("Name"), self.x_name), (self.env._("Phone"), self.x_phone), (self.env._("Email"), self.x_email),
-                (self.env._("City or ZIP"), self.x_city), (self.env._("Service"), service)]
-        body = Markup().join(Markup("<p><b>%s:</b> %s</p>") % row for row in rows if row[1])
-        self.env["mail.mail"].sudo().create({
-            "subject": self.env._("Website request: %s", self.x_name), "email_from": company.email or address,
-            "email_to": address, "reply_to": self.x_email, "body_html": body + plaintext2html(self.x_message or ""),
-        })
+        if company.x_swd_estimate_email or company.email:
+            self.env.ref("swd_website.mail_template_web_request").sudo().send_mail(
+                self.id, email_layout_xmlid="swd_base.mail_layout")
 
     def action_contacted(self):
         self.write({"x_state": "contacted"})

@@ -43,6 +43,14 @@ class TestPortalAccess(HttpCase):
         response = self.url_open(f"/my/swd/{self.project_b.id}")
         self.assertEqual(response.status_code, 404)
 
+    def test_office_opens_the_client_link(self):
+        """La oficina recibe copia del correo: su enlace lleva a la ficha del proyecto."""
+        self.authenticate("admin", "admin")
+        for path in ("", "/contracts", "/payments"):
+            page = self.url_open(f"/my/swd/{self.project_a.id}{path}", allow_redirects=False)
+            self.assertEqual(page.status_code, 303, path)
+            self.assertIn(f"/{self.project_a.id}", page.headers["Location"])
+
     def test_a18_other_project_file_is_not_found(self):
         self.authenticate("client_a", "client_a_pwd1")
         response = self.url_open(f"/my/swd/{self.project_a.id}/file/{self.private_b.id}")

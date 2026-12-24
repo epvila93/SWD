@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.fields import Command
 
 
 class SwdTradeProgress(models.Model):
@@ -78,12 +79,12 @@ class SwdProjectUpdate(models.Model):
         self.with_context(swd_publish=True).write({"x_published": False})
 
     def _swd_notify_client(self):
-        """One notice per publication, with a link: no private data in the message."""
+        """Un aviso por publicación, con enlace: sin datos privados en el mensaje."""
         project = self.x_project_id
         partners = project._swd_email_partners(financial=False)
-        if partners:
-            project.message_notify(
-                partner_ids=partners.ids,
-                subject=self.env._("Project update: %s", self.x_title),
-                body=self.env._("A new update was published on your project portal: %s", self.x_title),
+        template = self.env.ref("swd_operations.mail_template_progress").sudo()
+        for partner in partners:
+            template.with_context(swd_lang=partner.lang).send_mail(
+                self.id, email_layout_xmlid="swd_base.mail_layout",
+                email_values={"recipient_ids": [Command.link(partner.id)]},
             )

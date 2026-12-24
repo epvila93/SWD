@@ -11,6 +11,8 @@
                 <button name="action_swd_mark_returned" type="object" string="Mark returned"
                         invisible="x_cash_state != 'confirmed' or state not in ('in_process', 'paid')"
                         groups="swd_base.group_swd_accounting" confirm="Mark this payment as returned/bounced?"/>
+                <button name="action_swd_email_receipt" type="object" string="Email receipt"
+                        invisible="not x_project_id or payment_type != 'inbound' or x_cash_state != 'confirmed' or state not in ('in_process', 'paid')"/>
                 <button name="action_swd_open_receipt" type="object" string="Receipt"
                         invisible="not x_allocation_ids"/>
             </xpath>

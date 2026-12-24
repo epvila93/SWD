@@ -6,3 +6,4 @@ from . import swd_client_wizard
 from . import swd_project_wizard
 from . import swd_estimate_wizard
 from . import swd_extra_wizard
+from . import mail_compose_message

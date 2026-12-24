@@ -40,6 +40,18 @@ class AccountMove(models.Model):
         advances.x_payment_id._swd_match_invoices()
         return posted
 
+    def action_invoice_sent(self):
+        """La factura de una obra sale con nuestro correo y nuestro PDF, no con los genéricos."""
+        if len(self) != 1 or not self.x_project_id or self.move_type != "out_invoice":
+            return super().action_invoice_sent()
+        lang = self.x_project_id.partner_id.lang
+        name = self.with_context(lang=lang).env._("Invoice %s.pdf", (self.name or "").replace("/", "-"))
+        project = self.x_project_id
+        attachment = project._swd_pdf_attachment("swd_contract.report_swd_payment_request", self, name)
+        action = project._swd_compose_action(self, self.env.ref("swd_contract.mail_template_invoice"), attachment)
+        action["context"]["swd_invoice_sent"] = True
+        return action
+
     def _swd_check_milestone_billing(self):
         """A milestone is never invoiced twice; partial billing must stay within its amount."""
         lines = self.filtered(lambda m: m.move_type == "out_invoice").invoice_line_ids.filtered("x_milestone_id")

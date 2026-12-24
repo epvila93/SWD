@@ -1,5 +1,17 @@
 # Changelog
 
+## 23-12-2026 (v19.0.2.7) — Correos, enlaces y documentos PDF
+
+- Corregido: "Abrir estimado" desde el correo daba "página no encontrada" si el estimado seguía en borrador, se había reabierto para cambiar precios o estaba perdido. Ahora el cliente lee qué pasa y con quién hablar; la oficina ve una vista previa.
+- Cualquier correo que lleve el enlace deja el estimado como enviado, también con "Enviar más tarde".
+- La oficina que abre el enlace del cliente desde su copia del correo llega a la ficha del proyecto.
+- Todos los correos comparten un diseño con el logo, los datos de la empresa y un resumen del documento. Ya no llevan el botón genérico ni la firma de Odoo.
+- Correos nuevos: factura, recibo de pago (botón "Enviar recibo por correo"), avance de obra, invitación al portal y aviso de solicitud del sitio web.
+- El primer documento que se envía a un contacto autorizado también crea su acceso al portal, para que el enlace le sirva.
+- Los PDF se rediseñaron: membrete, franja de título, tablas limpias, títulos que no quedan solos al final de la página, firmas juntas y pie con número de página.
+- Cada documento sale completo en el idioma del cliente; antes mezclaba inglés y español.
+- Al actualizar, las plantillas de correo de SWD vuelven a su texto original una sola vez. Si se habían cambiado a mano, hay que repetir el cambio.
+
 ## 23-12-2026 (v19.0.2.5) — Sitio web y marca de la empresa
 
 - Nuevo módulo `swd_website`: el sitio sfwindowdoors.com dentro de Odoo, con las mismas direcciones, más pasos del proyecto, preguntas frecuentes, botones fijos en el teléfono y datos para buscadores.

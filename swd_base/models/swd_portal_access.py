@@ -1,5 +1,9 @@
+import logging
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+
+_logger = logging.getLogger(__name__)
 
 
 class SwdPortalAccess(models.Model):
@@ -35,6 +39,23 @@ class SwdPortalAccess(models.Model):
         for access in self:
             access.x_user_id = access.x_partner_id.with_context(active_test=False).user_ids[:1]
 
+    def _swd_without_user(self, partners):
+        """Accesos vigentes de estos contactos que todavía no tienen usuario para entrar."""
+        return self.filtered(lambda a: a.x_active and a.x_partner_id in partners and not a.x_user_id)
+
+    def _swd_invite_missing(self, partners):
+        """Un correo con enlace al portal no sirve si la persona no puede entrar: se crea su acceso primero.
+
+        Solo para contactos que la oficina ya autorizó en el proyecto. Si el correo pertenece a otro
+        usuario no se puede invitar; se avisa en el registro y el documento sale igual.
+        """
+        for access in self._swd_without_user(partners):
+            try:
+                with self.env.cr.savepoint():
+                    access.sudo().action_invite()
+            except UserError as error:
+                _logger.info("SWD: portal invitation skipped for access %s: %s", access.id, error)
+
     def action_revoke(self):
         self.write({"x_active": False, "x_revoked_date": fields.Datetime.now()})
 
@@ -47,7 +68,7 @@ class SwdPortalAccess(models.Model):
             partner = access.x_partner_id
             if not partner.email:
                 raise UserError(self.env._("%s needs an email to receive the portal invitation.", partner.name))
-            wizard = self.env["portal.wizard"].with_context(active_ids=partner.ids).create({})
+            wizard = self.env["portal.wizard"].with_context(active_ids=partner.ids, swd_invite=True).create({})
             wizard.user_ids.filtered(lambda u: u.partner_id == partner).action_grant_access()
 
 

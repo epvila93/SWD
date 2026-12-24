@@ -6,6 +6,7 @@ from odoo.fields import Command
 from odoo.tools import float_compare
 
 from .swd_contract_line import LINE_CATEGORIES
+from .swd_signable_mixin import EMAIL_LAYOUT
 
 # Unidad de Odoo → unidad del contrato, por xmlid: el nombre cambia con el idioma.
 UOM_XMLIDS = {
@@ -172,10 +173,17 @@ class SaleOrder(models.Model):
             "views": [(False, "form")], "target": "new",
             "context": {
                 "default_model": self._name, "default_res_ids": self.ids, "default_template_id": template.id,
-                "default_composition_mode": "comment", "default_email_layout_xmlid": "mail.mail_notification_light",
+                "default_composition_mode": "comment", "default_email_layout_xmlid": EMAIL_LAYOUT,
                 "mark_so_as_sent": True, "swd_lang": self.partner_id.lang,
             },
         }
+
+    def _message_post_after_hook(self, message, msg_vals):
+        """Si el enlace ya salió hacia el cliente, el estimado está enviado: también con "enviar más tarde"."""
+        for order in self.filtered(lambda o: o.x_is_estimate and o.state == "draft"):
+            if f"/my/estimate/{order.id}?" in (message.body or ""):
+                order.state = "sent"
+        return super()._message_post_after_hook(message, msg_vals)
 
     def action_swd_mark_sent(self):
         self.filtered(lambda o: o.state == "draft").write({"state": "sent"})

@@ -26,7 +26,8 @@ class SwdEstimatePortal(CustomerPortal):
             order = self._document_check_access("sale.order", order_id, access_token)
         except (AccessError, MissingError):
             raise NotFound() from None
-        if not order.x_is_estimate or order.x_estimate_state in ("draft", "lost") or order.sudo()._swd_is_private():
+        hidden = order.x_estimate_state in ("draft", "lost") and not request.env.user._is_internal()
+        if not order.x_is_estimate or hidden or order.sudo()._swd_is_private():
             raise NotFound()
         lang = order.partner_id.lang or "en_US"
         request.update_context(lang=lang)
@@ -52,6 +53,22 @@ class SwdEstimatePortal(CustomerPortal):
         return order if known and order._swd_is_private() else False
 
     @staticmethod
+    def _swd_unavailable(order_id, access_token):
+        """Motivo por el que un enlace auténtico no abre ahora mismo: el cliente merece una explicación, no un 404."""
+        order = request.env["sale.order"].sudo().browse(order_id).exists()
+        known = order.x_is_estimate and order.access_token and access_token and consteq(order.access_token, access_token)
+        if known and order.x_estimate_state in ("draft", "lost") and not request.env.user._is_internal():
+            return order
+        return order.browse()
+
+    @staticmethod
+    def _swd_notice_page(reason, order=None, status=200):
+        company = order.company_id if order else request.env.company.sudo()
+        if order:
+            request.update_context(lang=order.partner_id.lang or "en_US")
+        return request.render("swd_portal.page_estimate_unavailable", {"company": company, "reason": reason}, status=status)
+
+    @staticmethod
     def _swd_works(order):
         works = request.env["swd.gallery.work"]
         return works._swd_published(order.company_id).with_context(lang=order.env.lang) if order.x_show_gallery else works
@@ -62,7 +79,13 @@ class SwdEstimatePortal(CustomerPortal):
         if closed:
             request.update_context(lang=closed.partner_id.lang or "en_US")
             return request.render("swd_portal.page_estimate_private", {"company": closed.company_id})
-        order = self._swd_estimate(order_id, access_token)
+        waiting = self._swd_unavailable(order_id, access_token)
+        if waiting:
+            return self._swd_notice_page(waiting.x_estimate_state, waiting)
+        try:
+            order = self._swd_estimate(order_id, access_token)
+        except NotFound:
+            return self._swd_notice_page("link", status=404)
         return request.render("swd_portal.page_estimate", {
             "order": order, "company": order.company_id, "currency": order.currency_id, "token": access_token or "",
             "message": message if message in NOTICE_CODES else False,
@@ -73,10 +96,14 @@ class SwdEstimatePortal(CustomerPortal):
 
     @http.route("/my/estimate/<int:order_id>/gallery", type="http", auth="public", website=True, sitemap=False)
     def swd_estimate_gallery(self, order_id, access_token=None, **kw):
-        order = self._swd_estimate(order_id, access_token)
-        works = self._swd_works(order)
+        try:
+            order = self._swd_estimate(order_id, access_token)
+            works = self._swd_works(order)
+        except NotFound:
+            works = False
         if not works:
-            raise NotFound()
+            # El enlace de la galería también va en el correo: la página del estimado explica qué pasó.
+            return request.redirect(f"/my/estimate/{order_id}?{urlencode({'access_token': access_token or ''})}")
         return request.render("swd_portal.page_gallery", {
             "order": order, "company": order.company_id, "token": access_token or "", "works": works,
         })

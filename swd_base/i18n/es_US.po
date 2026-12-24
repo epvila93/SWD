@@ -416,6 +416,7 @@ msgid "Details"
 msgstr "Detalles"
 
 #. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_portal_wizard_user__display_name
 #: model:ir.model.fields,field_description:swd_base.field_project_project__display_name
 #: model:ir.model.fields,field_description:swd_base.field_res_company__display_name
 #: model:ir.model.fields,field_description:swd_base.field_res_config_settings__display_name
@@ -586,6 +587,7 @@ msgid "Holder"
 msgstr "Titular"
 
 #. module: swd_base
+#: model:ir.model.fields,field_description:swd_base.field_portal_wizard_user__id
 #: model:ir.model.fields,field_description:swd_base.field_project_project__id
 #: model:ir.model.fields,field_description:swd_base.field_res_company__id
 #: model:ir.model.fields,field_description:swd_base.field_res_config_settings__id
@@ -1266,10 +1268,61 @@ msgstr "estimados@suempresa.com"
 #. odoo-python
 #: code:addons/swd_base/models/res_partner.py:0
 msgid "x_partner_id"
-msgstr ""
+msgstr "x_partner_id"
 
 #. module: swd_base
 #. odoo-python
 #: code:addons/swd_base/models/swd_property.py:0
 msgid "x_property_id"
+msgstr "x_property_id"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.mail_layout
+msgid "&amp;nbsp;"
+msgstr "&amp;nbsp;"
+
+#. module: swd_base
+#: model_terms:ir.ui.view,arch_db:swd_base.mail_layout
+msgid "&amp;nbsp;|&amp;nbsp;"
+msgstr "&amp;nbsp;|&amp;nbsp;"
+
+#. module: swd_base
+#: model:mail.template,body_html:swd_base.mail_template_portal_invite
+msgid ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Follow your project online</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hello,</p>\n"
+"    <p style=\"margin: 0 0 14px;\">We created your private access. There you can read and sign documents, see your payments and follow the progress.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Your user</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.user_id.login\">name@example.com</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.user_id.partner_id._get_signup_url() }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Create my password</a></td></tr></table>\n"
+"    <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">This link is personal and expires in a few days. If it expired, use Reset Password on the sign-in page.</p>\n"
+"</div>\n"
+"        "
 msgstr ""
+"<div>\n"
+"    <h1 style=\"margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;\">Siga su proyecto en línea</h1>\n"
+"    <p style=\"margin: 0 0 14px;\">Hola:</p>\n"
+"    <p style=\"margin: 0 0 14px;\">Creamos su acceso privado. Ahí puede leer y firmar documentos, ver sus pagos y seguir el avance.</p>\n"
+"    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;\">\n"
+"        <tr><td style=\"padding: 11px 18px; font-size: 14px; color: #535C82;\">Su usuario</td><td align=\"right\" style=\"padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;\"><t t-out=\"object.user_id.login\">name@example.com</t></td></tr>\n"
+"    </table>\n"
+"    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin: 24px 0; border-collapse: separate;\"><tr><td align=\"center\" style=\"background-color: #006FE6; border-radius: 6px;\"><a t-attf-href=\"{{ object.user_id.partner_id._get_signup_url() }}\" style=\"display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;\">Crear mi contraseña</a></td></tr></table>\n"
+"    <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;\">Este enlace es personal y vence en unos días. Si ya venció, use Restablecer contraseña en la página de acceso.</p>\n"
+"</div>"
+
+#. module: swd_base
+#: model:ir.model,name:swd_base.model_portal_wizard_user
+msgid "Portal User Config"
+msgstr "Configuración de usuario del portal"
+
+#. module: swd_base
+#: model:mail.template,name:swd_base.mail_template_portal_invite
+msgid "SWD: Client portal invitation"
+msgstr "SWD: Invitación al portal del cliente"
+
+#. module: swd_base
+#: model:mail.template,subject:swd_base.mail_template_portal_invite
+msgid "Your project portal is ready"
+msgstr "Su portal del proyecto está listo"

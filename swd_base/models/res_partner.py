@@ -29,6 +29,15 @@ class ResPartner(models.Model):
         for partner in self:
             partner.x_swd_property_count = len(partner.x_swd_property_ids)
 
+    def _swd_doc_lang(self):
+        """Idioma del documento: el del cliente que lo recibe, aunque la oficina trabaje en otro.
+
+        En el portal manda el idioma de quien lo descarga.
+        """
+        user = self.env.user
+        viewer = user.lang if user.share and not user._is_public() else False
+        return viewer or self[:1].lang or "en_US"
+
     def action_swd_open_properties(self):
         self.ensure_one()
         return {

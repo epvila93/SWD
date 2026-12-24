@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Marco de todos los correos al cliente. Tablas y estilos en línea: Outlook y Gmail ignoran lo demás.
+         No lleva el botón genérico de Odoo: cada correo trae su propio enlace, que sí abre nuestro portal. -->
+    <template id="mail_layout" name="SWD: Client email layout">
+        <t t-set="company" t-value="company or env.company"/>
+        <t t-set="site" t-value="company.get_base_url()"/>
+        <html t-att-lang="lang">
+        <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/></head>
+        <body style="margin: 0; padding: 0; background-color: #EEF1F7;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #EEF1F7;"><tr><td align="center" style="padding: 28px 12px;">
+                <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 600px; background-color: #FFFFFF; border-radius: 12px; overflow: hidden; border-collapse: separate;">
+                    <tr><td height="6" style="height: 6px; line-height: 6px; font-size: 0; background-color: #031246;">&amp;nbsp;</td></tr>
+                    <tr><td style="padding: 26px 36px 20px; border-bottom: 1px solid #E3E8F2;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                            <td><img t-attf-src="{{ site }}/logo.png?company={{ company.id }}" t-att-alt="company.name" height="52" style="display: block; height: 52px; width: auto; max-width: 200px; border: 0; font: bold 18px Arial, sans-serif; color: #031246;"/></td>
+                            <td style="padding-left: 14px; font: bold 17px 'Albert Sans', 'Segoe UI', Helvetica, Arial, sans-serif; color: #031246;" t-out="company.name"/>
+                        </tr></table>
+                    </td></tr>
+                    <tr><td style="padding: 30px 36px 34px; font-family: 'Albert Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 25px; color: #26304F;">
+                        <t t-out="message.body"/>
+                    </td></tr>
+                    <tr><td style="padding: 22px 36px 26px; background-color: #F6F8FC; border-top: 1px solid #E3E8F2; font-family: 'Albert Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #535C82;">
+                        <b style="color: #031246;" t-out="company.name"/><br/>
+                        <t t-if="company.phone"><a t-attf-href="tel:{{ company.phone }}" style="color: #535C82; text-decoration: none;" t-out="company.phone"/></t>
+                        <t t-if="company.phone and company.email"> &amp;nbsp;|&amp;nbsp; </t>
+                        <t t-if="company.email"><a t-attf-href="mailto:{{ company.email }}" style="color: #535C82; text-decoration: none;" t-out="company.email"/></t>
+                        <t t-if="company.city"><br/><t t-out="', '.join(filter(None, [company.street, company.city, company.state_id.code]))"/> <t t-out="company.zip or ''"/></t>
+                    </td></tr>
+                </table>
+            </td></tr></table>
+        </body>
+        </html>
+    </template>
+</odoo>

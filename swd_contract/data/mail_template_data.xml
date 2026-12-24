@@ -10,11 +10,17 @@
         <field name="use_default_to" eval="False"/>
         <field name="body_html" type="html">
 <div>
-    <p>Hello,</p>
-    <p>The contract <b><t t-out="object.x_title">Main contract</t></b> for <b><t t-out="object.x_project_id.name">your project</t></b> is ready. The PDF is attached; you can review and sign it on the portal.</p>
-    <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts"
-          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
-    <p>Questions? Just reply to this email.</p>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;"><t t-if="object.x_state in ('signed', 'closed')">Your signed contract</t><t t-else="">Your contract is ready</t></h1>
+    <p style="margin: 0 0 14px;">Hello,</p>
+    <p style="margin: 0 0 14px;"><t t-if="object.x_state in ('signed', 'closed')">The PDF is attached. You can also open it online at any time.</t><t t-else="">The PDF is attached. You can also read it and sign it online.</t></p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Contract</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_title">Main contract</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Project</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_project_id.name">your project</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Amount</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="format_amount(object.x_signed_amount or object.x_proposed_amount, object.x_currency_id)">$ 0.00</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/contracts" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;"><t t-if="object.x_state in ('signed', 'closed')">Open the contract</t><t t-else="">Review and sign</t></a></td></tr></table>
+    <p style="margin: 0 0 14px;">Questions? Just reply to this email.</p>
+    <p t-if="ctx.get('swd_first_time')" style="margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;">First time here? You will get another email to create your password. After that, sign in with your email address.</p>
 </div>
         </field>
     </record>
@@ -27,11 +33,17 @@
         <field name="use_default_to" eval="False"/>
         <field name="body_html" type="html">
 <div>
-    <p>Hello,</p>
-    <p>The change order <b><t t-out="object.x_title">Extra work</t></b> for <b><t t-out="object.x_project_id.name">your project</t></b> is ready. The PDF is attached; you can review and approve it on the portal.</p>
-    <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders"
-          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
-    <p>Questions? Just reply to this email.</p>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;"><t t-if="object.x_state == 'approved'">Your approved change order</t><t t-else="">A change order needs your answer</t></h1>
+    <p style="margin: 0 0 14px;">Hello,</p>
+    <p style="margin: 0 0 14px;"><t t-if="object.x_state == 'approved'">The PDF is attached. You can also open it online at any time.</t><t t-else="">The PDF is attached. The work in this order starts once you approve it.</t></p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Change order</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_title">Main contract</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Project</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_project_id.name">your project</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Amount</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="format_amount(object.x_amount, object.x_currency_id)">$ 0.00</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/orders" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;"><t t-if="object.x_state == 'approved'">Open the change order</t><t t-else="">Review the change order</t></a></td></tr></table>
+    <p style="margin: 0 0 14px;">Questions? Just reply to this email.</p>
+    <p t-if="ctx.get('swd_first_time')" style="margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;">First time here? You will get another email to create your password. After that, sign in with your email address.</p>
 </div>
         </field>
     </record>
@@ -47,13 +59,18 @@
         <field name="report_template_ids" eval="[Command.set([ref('swd_contract.action_report_swd_estimate')])]"/>
         <field name="body_html" type="html">
 <div>
-    <p>Hello,</p>
-    <p>Here is the estimate for <b><t t-out="object.x_title or object.name">your project</t></b>. The PDF is attached; you can also review it and approve it online.</p>
-    <p><a t-attf-href="{{ object.get_base_url() }}{{ object.get_portal_url() }}"
-          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Review the estimate</a></p>
-    <p t-if="object.x_gallery_url"><a t-attf-href="{{ object.get_base_url() }}{{ object.x_gallery_url }}">See our completed projects</a></p>
-    <p>Questions? Just reply to this email.</p>
-    <p style="font-size: 11px; color: #6F6F6F;">This link opens the estimate without a password: anyone you share it with can see it. Once the contract is signed, your documents are private and open only with your own user and password.</p>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;">Your estimate is ready</h1>
+    <p style="margin: 0 0 14px;">Hello,</p>
+    <p style="margin: 0 0 14px;">The PDF is attached. You can also open it online, ask a question or approve it.</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Work</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_title or object.name">your project</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Total</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="format_amount(object.amount_total, object.currency_id)">$ 0.00</t></td></tr>
+        <tr t-if="object.validity_date"><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Valid until</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="format_date(object.validity_date)">12/31/2026</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.get_base_url() }}{{ object.get_portal_url() }}" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Open the estimate</a></td></tr></table>
+    <p t-if="object.x_gallery_url" style="margin: 0 0 14px;"><a t-attf-href="{{ object.get_base_url() }}{{ object.x_gallery_url }}" style="color: #006FE6;">See our completed projects</a></p>
+    <p style="margin: 0 0 14px;">Questions? Just reply to this email.</p>
+    <p style="margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;">This link opens the estimate without a password: anyone you share it with can see it. Once the contract is signed, your documents are private and open only with your own user and password.</p>
 </div>
         </field>
     </record>
@@ -66,11 +83,61 @@
         <field name="use_default_to" eval="False"/>
         <field name="body_html" type="html">
 <div>
-    <p>Hello,</p>
-    <p>Attached is the statement of account of <b><t t-out="object.name">your project</t></b>. Contracts, payments and progress are always up to date on the portal.</p>
-    <p><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.id }}/"
-          style="display: inline-block; padding: 12px 20px; background-color: #006FE6; color: #FFFFFF; text-decoration: none;">Open the project portal</a></p>
-    <p>Questions? Just reply to this email.</p>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;">Your statement of account</h1>
+    <p style="margin: 0 0 14px;">Hello,</p>
+    <p style="margin: 0 0 14px;">The PDF is attached. Contracts, payments and progress are always up to date in your portal.</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Project</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="object.name">your project</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.id }}" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Open my project</a></td></tr></table>
+    <p style="margin: 0 0 14px;">Questions? Just reply to this email.</p>
+    <p t-if="ctx.get('swd_first_time')" style="margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;">First time here? You will get another email to create your password. After that, sign in with your email address.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_invoice" model="mail.template">
+        <field name="name">SWD: Invoice to client</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="subject">Invoice {{ object.name }} — {{ object.x_project_id.name }}</field>
+        <field name="email_from">{{ (user.company_id).email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ ctx.get('swd_lang') or object.x_project_id.partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;">You have a new invoice</h1>
+    <p style="margin: 0 0 14px;">Hello,</p>
+    <p style="margin: 0 0 14px;">The PDF is attached, with the payment instructions.</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Invoice</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.name">INV/2026/00001</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Project</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="object.x_project_id.name">your project</t></td></tr>
+        <tr t-if="object.invoice_date_due"><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Due date</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="format_date(object.invoice_date_due)">12/31/2026</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Amount due</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="format_amount(object.amount_residual, object.currency_id)">$ 0.00</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/payments" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;">See my payments</a></td></tr></table>
+    <p style="margin: 0 0 14px;">Questions? Just reply to this email.</p>
+    <p style="margin: 18px 0 0; font-size: 12px; line-height: 18px; color: #6B7391;">For your safety: our bank details never change by email. If you receive a message with a different account, call us before you pay.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_receipt" model="mail.template">
+        <field name="name">SWD: Payment receipt to client</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="subject">Payment receipt — {{ object.x_project_id.name }}</field>
+        <field name="email_from">{{ (user.company_id).email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ ctx.get('swd_lang') or object.x_project_id.partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <h1 style="margin: 0 0 14px; font-size: 25px; line-height: 31px; font-weight: 700; color: #031246;">Thank you for your payment</h1>
+    <p style="margin: 0 0 14px;">Hello,</p>
+    <p style="margin: 0 0 14px;">Your receipt is attached. It shows what this payment covers.</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 6px; background-color: #F3F6FC; border-radius: 8px; border-collapse: separate;">
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Received</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="format_amount(object.amount, object.currency_id)">$ 0.00</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82; border-bottom: 1px solid #DDE4F2;">Date</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246; border-bottom: 1px solid #DDE4F2;"><t t-out="format_date(object.date)">12/31/2026</t></td></tr>
+        <tr><td style="padding: 11px 18px; font-size: 14px; color: #535C82;">Project</td><td align="right" style="padding: 11px 18px; font-size: 15px; font-weight: 700; color: #031246;"><t t-out="object.x_project_id.name">your project</t></td></tr>
+    </table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0; border-collapse: separate;"><tr><td align="center" style="background-color: #006FE6; border-radius: 6px;"><a t-attf-href="{{ object.get_base_url() }}/my/swd/{{ object.x_project_id.id }}/payments" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;">See my payments</a></td></tr></table>
+    <p style="margin: 0 0 14px;">Questions? Just reply to this email.</p>
 </div>
         </field>
     </record>

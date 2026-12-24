@@ -9,73 +9,57 @@
         <field name="print_report_name">'%s rev %s - %s' % (object.x_name, object.x_revision, object.x_title)</field>
         <field name="binding_model_id" ref="model_swd_change_order"/>
         <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="swd_contract.paperformat_swd"/>
     </record>
 
     <template id="report_swd_change_order_document">
-        <t t-call="web.external_layout">
-            <t t-set="company" t-value="doc.x_company_id"/>
-            <t t-set="project" t-value="doc.x_project_id"/>
-            <t t-set="contractor" t-value="doc.x_contract_id.x_contractor_id"/>
-            <t t-call="swd_contract.swd_doc_style"/>
-            <div class="page swd-doc">
-                <div class="swd-band">
-                    <h2>Change Order <t t-out="'%03d' % doc.x_number"/> — <t t-out="doc.x_title"/></h2>
-                    <div class="swd-meta"><t t-out="doc.x_name"/> · revision <t t-out="doc.x_revision"/> ·
-                        <t t-out="doc.x_date" t-options="{'widget': 'date'}"/> ·
-                        <t t-out="dict(doc._fields['x_origin'].selection).get(doc.x_origin)"/>
-                        <t t-if="doc.x_contract_id"> · amends <t t-out="doc.x_contract_id.x_name"/></t></div>
-                    <div t-if="doc.x_state == 'superseded'" class="swd-tag wait">Superseded — not valid for signature</div>
-                </div>
-                <div class="swd-sec"><h4>Parties</h4><t t-call="swd_contract.swd_parties_block"/></div>
-                <div class="swd-sec" t-if="doc.x_reason"><h4>Reason for this change order</h4><div t-out="doc.x_reason"/></div>
-                <div class="swd-sec"><h4>Scope of work and pricing</h4>
-                    <table class="swd-t">
-                        <thead><tr><th>Description</th><th class="num">Amount</th></tr></thead>
-                        <tbody>
-                            <tr t-foreach="doc.x_line_ids" t-as="line">
-                                <td><t t-out="line.x_name"/>
-                                    <div class="swd-note" t-if="line.x_quantity != 1"><t t-out="'%g' % line.x_quantity"/> <t t-out="line._swd_uom_label()"/> ×
-                                        <t t-out="line.x_price_unit" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/></div></td>
-                                <td class="num" t-out="line.x_subtotal" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
-                            </tr>
-                            <tr t-if="doc.x_line_ids and doc.x_fee_amount">
-                                <td t-out="doc._swd_fee_label(doc.x_markup_percent)"/>
-                                <td class="num" t-out="doc.x_fee_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
-                            </tr>
-                            <tr t-if="doc.x_pricing_mode == 'cost_plus' and not doc.x_line_ids">
-                                <td>Direct cost + <t t-out="'%g' % doc.x_markup_percent"/>% contractor overhead and profit</td>
-                                <td class="num" t-out="doc.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
-                            </tr>
-                        </tbody>
-                        <tfoot><tr><td>Total change order</td>
-                            <td class="num" t-out="doc.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/></tr></tfoot>
-                    </table>
-                    <div t-if="doc.x_extra_scope_html" class="mt-2"><b>Additional included work</b><div t-out="doc.x_extra_scope_html"/></div>
-                </div>
-                <div class="swd-sec"><h4>Payment terms and schedule impact</h4>
-                    <p t-if="doc.x_payment_terms_text" t-out="doc.x_payment_terms_text"/>
-                    <table class="swd-t" t-if="doc.x_milestone_ids">
-                        <tbody><tr t-foreach="doc.x_milestone_ids" t-as="m">
-                            <td t-out="m.x_name"/><td class="num" t-out="m.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
-                        </tr></tbody>
-                    </table>
-                    <p>Time extension: <t t-if="doc.x_added_days"><t t-out="doc.x_added_days"/> working days</t><t t-else="">no change to the contract schedule</t></p>
-                </div>
-                <div class="swd-sec"><h4>Signatures for this order</h4>
-                    <p class="swd-note">Except as modified by this order, all terms of the original agreement remain in full force and effect.</p>
-                    <div class="row">
-                        <div class="col-6"><div class="swd-sign">
-                            <div class="swd-role">Owner — <t t-out="project.partner_id.name"/></div>
-                            <img t-if="doc.x_signature" t-att-src="image_data_uri(doc.x_signature)" style="max-height:60px"/>
-                            <div class="swd-meta" t-if="doc.x_signed_by_name">Signed by <t t-out="doc.x_signed_by_name"/> · <t t-out="doc.x_signed_date" t-options="{'widget': 'datetime', 'format': 'short'}"/></div>
-                            <div class="swd-meta" t-else="">Not signed yet</div>
-                        </div></div>
-                        <div class="col-6"><div class="swd-sign">
-                            <div class="swd-role">Contractor</div>
-                            <div style="font-size:18px;font-style:italic;margin-top:20px" t-out="company.x_swd_signer_name or ''"/>
-                        </div></div>
-                    </div>
-                </div>
+        <t t-set="doc" t-value="doc.with_context(lang=doc_lang)"/>
+        <t t-set="company" t-value="doc.x_company_id"/>
+        <t t-set="project" t-value="doc.x_project_id"/>
+        <t t-set="contractor" t-value="doc.x_contract_id.x_contractor_id"/>
+        <t t-set="show_ip" t-value="False"/>
+        <t t-call="swd_contract.swd_doc_layout">
+            <t t-set="doc_title">Change Order <t t-out="'%03d' % doc.x_number"/></t>
+            <t t-set="doc_subtitle"><t t-out="doc.x_title"/></t>
+            <t t-set="doc_meta">
+                <div><b t-out="doc.x_name"/>, revision <b t-out="doc.x_revision"/></div>
+                <div>Date <b><t t-out="doc.x_date" t-options="{'widget': 'date'}"/></b></div>
+                <div t-if="doc.x_contract_id">Amends <b t-out="doc.x_contract_id.x_name"/></div>
+                <div t-out="dict(doc._fields['x_origin']._description_selection(doc.env)).get(doc.x_origin)"/>
+            </t>
+            <p t-if="doc.x_state == 'superseded'"><span class="swd-tag wait">Superseded: not valid for signature</span></p>
+            <div class="swd-sec"><h2>Parties</h2><t t-call="swd_contract.swd_parties_block"/></div>
+            <div class="swd-sec" t-if="doc.x_reason"><h2>Reason for this change order</h2><div t-out="doc.x_reason"/></div>
+            <div class="swd-sec">
+                <table class="swd-t">
+                    <thead><tr><th colspan="2" class="cap">Scope of work and pricing</th></tr>
+                        <tr><th>Description</th><th class="num">Amount</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="doc.x_line_ids" t-as="line">
+                            <td><t t-out="line.x_name"/>
+                                <div class="swd-note" t-if="line.x_quantity != 1"><t t-out="'%g' % line.x_quantity"/> <t t-out="line._swd_uom_label()"/> × <t t-out="line.x_price_unit" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/></div></td>
+                            <td class="num" t-out="line.x_subtotal" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
+                        </tr>
+                        <tr t-if="doc.x_line_ids and doc.x_fee_amount"><td t-out="doc._swd_fee_label(doc.x_markup_percent)"/><td class="num" t-out="doc.x_fee_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/></tr>
+                        <tr t-if="doc.x_pricing_mode == 'cost_plus' and not doc.x_line_ids">
+                            <td>Direct cost + <t t-out="'%g' % doc.x_markup_percent"/>% contractor overhead and profit</td>
+                            <td class="num" t-out="doc.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/>
+                        </tr>
+                    </tbody>
+                    <tfoot><tr><td>Total change order</td><td class="num" t-out="doc.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/></tr></tfoot>
+                </table>
+                <div t-if="doc.x_extra_scope_html" style="margin-top: 10px;"><b>Additional included work</b><div t-out="doc.x_extra_scope_html"/></div>
+            </div>
+            <div class="swd-sec swd-keep"><h2>Payment terms and schedule impact</h2>
+                <p t-if="doc.x_payment_terms_text" t-out="doc.x_payment_terms_text"/>
+                <table class="swd-t" t-if="doc.x_milestone_ids" style="margin-bottom: 10px;"><tbody>
+                    <tr t-foreach="doc.x_milestone_ids" t-as="m"><td t-out="m.x_name"/><td class="num" t-out="m.x_amount" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/></tr>
+                </tbody></table>
+                <p>Time extension: <b><t t-if="doc.x_added_days"><t t-out="doc.x_added_days"/> working days</t><t t-else="">no change to the contract schedule</t></b></p>
+            </div>
+            <div class="swd-sec swd-keep"><h2>Signatures for this order</h2>
+                <p class="swd-note">Except as modified by this order, all terms of the original agreement remain in full force and effect.</p>
+                <t t-call="swd_contract.swd_signatures"/>
             </div>
         </t>
     </template>
@@ -83,7 +67,8 @@
     <template id="report_swd_change_order">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
-                <t t-call="swd_contract.report_swd_change_order_document"/>
+                <t t-set="doc_lang" t-value="doc.x_project_id.partner_id._swd_doc_lang()"/>
+                <t t-call="swd_contract.report_swd_change_order_document" t-lang="doc_lang"/>
             </t>
         </t>
     </template>

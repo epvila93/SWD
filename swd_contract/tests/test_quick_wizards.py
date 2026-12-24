@@ -87,9 +87,10 @@ class TestQuickWizards(TransactionCase):
         self.assertFalse(self._outbox(contact), "Sin preferencia no hay correo")
         contact.x_swd_email_docs = True
         project.x_contract_ids.with_user(self.sales).with_context(**send).action_send()
-        mail = self._outbox(contact)
-        self.assertEqual(len(mail), 1)
-        self.assertIn(f"/my/swd/{project.id}/contracts", mail.body_html)
+        # Sale el contrato y, como todavía no tiene usuario, también su invitación al portal.
+        mails = self._outbox(contact)
+        self.assertEqual(len(mails), 2)
+        self.assertEqual(len(mails.filtered(lambda m: f"/my/swd/{project.id}/contracts" in m.body_html)), 1)
 
     def test_office_can_email_from_every_document(self):
         project = self._project(self._client()).with_user(self.sales).with_context(swd_skip_pdf=True, swd_skip_compliance=True)

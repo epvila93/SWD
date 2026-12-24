@@ -9,6 +9,7 @@
         <field name="print_report_name">'Profitability - %s' % (object.x_code or object.name)</field>
         <field name="binding_model_id" ref="project.model_project_project"/>
         <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="swd_contract.paperformat_swd"/>
     </record>
     <record id="action_report_swd_completion" model="ir.actions.report">
         <field name="name">Project completion and punch list</field>
@@ -19,6 +20,7 @@
         <field name="print_report_name">'Completion - %s' % (object.x_code or object.name)</field>
         <field name="binding_model_id" ref="project.model_project_project"/>
         <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="swd_contract.paperformat_swd"/>
     </record>
     <record id="action_report_swd_scope" model="ir.actions.report">
         <field name="name">Scope of work summary</field>
@@ -29,6 +31,7 @@
         <field name="print_report_name">'Scope - %s' % (object.x_code or object.name)</field>
         <field name="binding_model_id" ref="project.model_project_project"/>
         <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="swd_contract.paperformat_swd"/>
     </record>
     <record id="action_report_swd_labor" model="ir.actions.report">
         <field name="name">Weekly labor report</field>
@@ -38,124 +41,182 @@
         <field name="report_file">swd_operations.report_swd_labor</field>
         <field name="binding_model_id" ref="model_swd_labor_line"/>
         <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="swd_contract.paperformat_swd"/>
     </record>
+
+    <template id="report_swd_profitability_document">
+        <t t-set="company" t-value="doc.company_id or res_company"/>
+        <t t-call="swd_contract.swd_doc_layout">
+            <t t-set="doc_title">Profitability</t>
+            <t t-set="doc_subtitle"><t t-out="doc.name"/></t>
+            <t t-set="doc_meta">
+                <div>Project <b t-out="doc.x_code"/></div>
+                <div>Date <b><t t-out="context_timestamp(datetime.datetime.now())" t-options="{'widget': 'date'}"/></b></div>
+                <div>Internal, never shared with clients</div>
+            </t>
+            <t t-set="cur" t-value="doc.x_currency_id"/>
+            <t t-set="costs" t-value="doc._swd_cost_breakdown()"/>
+            <div class="swd-sec"><h2>Project</h2>
+                <table class="swd-t"><tbody>
+                    <tr><td>Current contract value</td><td class="num" t-out="doc.x_fin_current" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
+                    <tr><td>Initial cost budget</td><td class="num" t-out="doc.x_cost_budget" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
+                    <tr><td>Actual cost (bills, receipts, labor)</td><td class="num" t-out="doc.x_cost_actual" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
+                    <tr><td>Open commitments (purchase orders not billed)</td><td class="num" t-out="doc.x_cost_committed" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
+                    <tr><td>Estimated to complete</td><td class="num" t-out="doc.x_cost_to_complete" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
+                    <tr><td><b>Estimated final cost</b></td><td class="num"><b t-out="doc.x_cost_final" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td></tr>
+                    <tr><td>Projected margin</td><td class="num" t-out="('%.1f' % doc.x_margin_projected) + '%'"/></tr>
+                    <tr><td>Cash flow (received − disbursed)</td><td class="num" t-out="doc.x_cash_flow" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
+                </tbody><tfoot><tr><td>Projected profit</td><td class="num" t-out="doc.x_profit_projected" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr></tfoot></table>
+            </div>
+            <div class="swd-sec swd-keep" t-if="costs['by_category']"><h2>Cost by category</h2>
+                <table class="swd-t"><tr t-foreach="costs['by_category'].items()" t-as="item">
+                    <td t-out="dict(doc.env['swd.cost.entry']._fields['x_category']._description_selection(doc.env)).get(item[0], item[0])"/><td class="num" t-out="item[1]" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr></table>
+            </div>
+            <t t-set="contracts" t-value="doc.x_contract_ids.filtered(lambda c: c.x_state in ('signed', 'closed'))"/>
+            <div class="swd-sec" t-if="contracts">
+                <table class="swd-t">
+                    <thead><tr><th colspan="5" class="cap">By contract</th></tr>
+                        <tr><th>Contract</th><th class="num">Value</th><th class="num">Est. final cost</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
+                    <tbody><tr t-foreach="contracts" t-as="c">
+                        <td t-out="c.x_title"/>
+                        <td class="num" t-out="c.x_current_value" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
+                        <td class="num" t-out="c.x_cost_final" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
+                        <td class="num" t-out="c.x_profit_projected" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
+                        <td class="num" t-out="('%.1f' % c.x_margin_projected) + '%'"/></tr></tbody>
+                </table>
+            </div>
+            <p class="swd-note">Projected profit is not realized accounting profit nor available cash. Shared costs are counted once.</p>
+        </t>
+    </template>
 
     <template id="report_swd_profitability">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
-                <t t-call="web.external_layout">
-                    <t t-call="swd_contract.swd_doc_style"/>
-                    <t t-set="cur" t-value="doc.x_currency_id"/>
-                    <t t-set="costs" t-value="doc._swd_cost_breakdown()"/>
-                    <div class="page swd-doc">
-                        <div class="swd-band"><h2>Profitability — <t t-out="doc.name"/></h2>
-                            <div class="swd-meta">INTERNAL · <t t-out="doc.x_code"/> · never shared with clients</div></div>
-                        <div class="swd-sec"><h4>Project</h4>
-                            <table class="swd-t">
-                                <tr><td>Current contract value</td><td class="num" t-out="doc.x_fin_current" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
-                                <tr><td>Initial cost budget</td><td class="num" t-out="doc.x_cost_budget" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
-                                <tr><td>Actual cost (bills, receipts, labor)</td><td class="num" t-out="doc.x_cost_actual" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
-                                <tr><td>Open commitments (purchase orders not billed)</td><td class="num" t-out="doc.x_cost_committed" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
-                                <tr><td>Estimated to complete</td><td class="num" t-out="doc.x_cost_to_complete" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
-                                <tr><td><b>Estimated final cost</b></td><td class="num"><b t-out="doc.x_cost_final" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td></tr>
-                                <tr><td><b>Projected profit</b></td><td class="num"><b t-out="doc.x_profit_projected" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td></tr>
-                                <tr><td>Projected margin</td><td class="num" t-out="('%.1f' % doc.x_margin_projected) + '%'"/></tr>
-                                <tr><td>Cash flow (received − disbursed)</td><td class="num" t-out="doc.x_cash_flow" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr>
-                            </table></div>
-                        <div class="swd-sec"><h4>Cost by category</h4>
-                            <table class="swd-t"><tr t-foreach="costs['by_category'].items()" t-as="item">
-                                <td t-out="dict(doc.env['swd.cost.entry']._fields['x_category']._description_selection(doc.env)).get(item[0], item[0])"/><td class="num" t-out="item[1]" t-options="{'widget': 'monetary', 'display_currency': cur}"/></tr></table></div>
-                        <div class="swd-sec"><h4>By contract</h4>
-                            <table class="swd-t">
-                                <thead><tr><th>Contract</th><th class="num">Value</th><th class="num">Est. final cost</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
-                                <tbody><tr t-foreach="doc.x_contract_ids.filtered(lambda c: c.x_state in ('signed', 'closed'))" t-as="c">
-                                    <td t-out="c.x_title"/>
-                                    <td class="num" t-out="c.x_current_value" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
-                                    <td class="num" t-out="c.x_cost_final" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
-                                    <td class="num" t-out="c.x_profit_projected" t-options="{'widget': 'monetary', 'display_currency': cur}"/>
-                                    <td class="num" t-out="('%.1f' % c.x_margin_projected) + '%'"/></tr></tbody>
-                            </table>
-                            <p class="swd-note">Projected profit is not realized accounting profit nor available cash. Shared costs are counted once.</p></div>
-                    </div>
-                </t>
+                <t t-call="swd_operations.report_swd_profitability_document"/>
             </t>
+        </t>
+    </template>
+
+    <template id="report_swd_completion_document">
+        <t t-set="doc" t-value="doc.with_context(lang=doc_lang)"/>
+        <t t-set="company" t-value="doc.company_id or res_company"/>
+        <t t-call="swd_contract.swd_doc_layout">
+            <t t-set="doc_title">Project Completion</t>
+            <t t-set="doc_subtitle"><t t-out="doc.name"/></t>
+            <t t-set="doc_meta">
+                <div>Project <b t-out="doc.x_code"/></div>
+                <div>Date <b><t t-out="context_timestamp(datetime.datetime.now())" t-options="{'widget': 'date'}"/></b></div>
+            </t>
+            <table class="swd-info"><tr>
+                <td><div class="swd-label">Owner / Client</div><b t-out="doc.partner_id.name"/></td>
+                <td><t t-if="doc.x_property_address"><div class="swd-label">Project address</div><t t-out="doc.x_property_address"/></t></td>
+            </tr></table>
+            <div class="swd-sec"><h2>Status</h2>
+                <table class="swd-info"><tr>
+                    <td style="width: 33%;"><div class="swd-label">Physical</div><b t-out="dict(doc._fields['x_physical_status']._description_selection(doc.env)).get(doc.x_physical_status)"/></td>
+                    <td style="width: 33%;"><div class="swd-label">Documentary</div><b t-out="dict(doc._fields['x_documentary_status']._description_selection(doc.env)).get(doc.x_documentary_status)"/></td>
+                    <td style="width: 33%;"><div class="swd-label">Financial</div><b t-out="dict(doc._fields['x_financial_status']._description_selection(doc.env)).get(doc.x_financial_status)"/></td>
+                </tr></table>
+                <p class="swd-note">Work can be complete while documents or the final balance are still pending.</p>
+            </div>
+            <div class="swd-sec" t-if="doc.x_permit_ids">
+                <table class="swd-t">
+                    <thead><tr><th colspan="3" class="cap">Permits and inspections</th></tr>
+                        <tr><th>Item</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody><tr t-foreach="doc.x_permit_ids" t-as="i"><td t-out="i.x_name"/><td><t t-out="i.x_approved_date or i.x_deadline" t-options="{'widget': 'date'}"/></td><td t-out="dict(i._fields['x_state']._description_selection(i.env)).get(i.x_state)"/></tr></tbody>
+                </table>
+            </div>
+            <div class="swd-sec"><h2>Punch list</h2>
+                <table class="swd-t" t-if="doc.x_punch_ids">
+                    <thead><tr><th>Location</th><th>Item</th><th>Responsible</th><th>Status</th></tr></thead>
+                    <tbody><tr t-foreach="doc.x_punch_ids" t-as="p"><td t-out="p.x_location or ''"/><td t-out="p.x_description"/>
+                        <td t-out="p.x_responsible_id.name or ''"/><td t-out="dict(p._fields['x_state']._description_selection(p.env)).get(p.x_state)"/></tr></tbody>
+                </table>
+                <p t-else="">No pending items.</p>
+            </div>
+            <div class="swd-sec swd-keep" t-if="doc.x_warranty_product_end or doc.x_warranty_labor_end">
+                <table class="swd-t">
+                    <thead><tr><th colspan="3" class="cap">Warranties</th></tr>
+                        <tr><th>Coverage</th><th>From</th><th>Until</th></tr></thead>
+                    <tbody>
+                        <tr t-if="doc.x_warranty_product_end"><td>Products</td><td><t t-out="doc.x_warranty_start" t-options="{'widget': 'date'}"/></td><td><t t-out="doc.x_warranty_product_end" t-options="{'widget': 'date'}"/></td></tr>
+                        <tr t-if="doc.x_warranty_labor_end"><td>Workmanship</td><td><t t-out="doc.x_warranty_start" t-options="{'widget': 'date'}"/></td><td><t t-out="doc.x_warranty_labor_end" t-options="{'widget': 'date'}"/></td></tr>
+                    </tbody>
+                </table>
+            </div>
         </t>
     </template>
 
     <template id="report_swd_completion">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
-                <t t-call="web.external_layout">
-                    <t t-call="swd_contract.swd_doc_style"/>
-                    <div class="page swd-doc">
-                        <div class="swd-band"><h2>Project Completion — <t t-out="doc.name"/></h2>
-                            <div class="swd-meta"><t t-out="doc.x_code"/> · <t t-out="doc.x_property_address or ''"/></div></div>
-                        <div class="swd-sec"><h4>Status dimensions</h4>
-                            <table class="swd-t">
-                                <tr><td>Physical</td><td t-out="dict(doc._fields['x_physical_status']._description_selection(doc.env)).get(doc.x_physical_status)"/></tr>
-                                <tr><td>Documentary</td><td t-out="dict(doc._fields['x_documentary_status']._description_selection(doc.env)).get(doc.x_documentary_status)"/></tr>
-                                <tr><td>Financial</td><td t-out="dict(doc._fields['x_financial_status']._description_selection(doc.env)).get(doc.x_financial_status)"/></tr>
-                            </table>
-                            <p class="swd-note">Work can be complete while documents or the final balance are still pending.</p></div>
-                        <div class="swd-sec"><h4>Permits and inspections</h4>
-                            <table class="swd-t"><tr t-foreach="doc.x_permit_ids" t-as="i"><td t-out="i.x_name"/><td t-out="i.x_approved_date or i.x_deadline" t-options="{'widget': 'date'}"/><td t-out="dict(i._fields['x_state']._description_selection(i.env)).get(i.x_state)"/></tr></table></div>
-                        <div class="swd-sec"><h4>Punch list</h4>
-                            <table class="swd-t">
-                                <thead><tr><th>Location</th><th>Item</th><th>Responsible</th><th>Status</th></tr></thead>
-                                <tbody><tr t-foreach="doc.x_punch_ids" t-as="p"><td t-out="p.x_location or ''"/><td t-out="p.x_description"/>
-                                    <td t-out="p.x_responsible_id.name or ''"/><td t-out="dict(p._fields['x_state']._description_selection(p.env)).get(p.x_state)"/></tr></tbody></table></div>
-                        <div class="swd-sec"><h4>Warranties</h4>
-                            <table class="swd-t">
-                                <tr t-if="doc.x_warranty_product_end"><td>Products</td><td t-out="doc.x_warranty_start" t-options="{'widget': 'date'}"/><td t-out="doc.x_warranty_product_end" t-options="{'widget': 'date'}"/></tr>
-                                <tr t-if="doc.x_warranty_labor_end"><td>Workmanship</td><td t-out="doc.x_warranty_start" t-options="{'widget': 'date'}"/><td t-out="doc.x_warranty_labor_end" t-options="{'widget': 'date'}"/></tr></table></div>
-                    </div>
-                </t>
+                <t t-set="doc_lang" t-value="doc.partner_id._swd_doc_lang()"/>
+                <t t-call="swd_operations.report_swd_completion_document" t-lang="doc_lang"/>
             </t>
+        </t>
+    </template>
+
+    <template id="report_swd_scope_document">
+        <t t-set="doc" t-value="doc.with_context(lang=doc_lang)"/>
+        <t t-set="company" t-value="doc.company_id or res_company"/>
+        <t t-call="swd_contract.swd_doc_layout">
+            <t t-set="doc_title">Scope of Work Summary</t>
+            <t t-set="doc_subtitle"><t t-out="doc.name"/></t>
+            <t t-set="doc_meta">
+                <div>Project <b t-out="doc.x_code"/></div>
+                <div>Date <b><t t-out="context_timestamp(datetime.datetime.now())" t-options="{'widget': 'date'}"/></b></div>
+            </t>
+            <table class="swd-info"><tr>
+                <td><div class="swd-label">Owner / Client</div><b t-out="doc.partner_id.name"/></td>
+                <td><t t-if="doc.x_property_address"><div class="swd-label">Project address</div><t t-out="doc.x_property_address"/></t></td>
+            </tr></table>
+            <div t-foreach="doc.x_contract_ids.filtered(lambda c: c.x_state in ('signed', 'closed'))" t-as="c" class="swd-sec swd-keep">
+                <h2 t-out="c.x_title"/>
+                <p class="swd-note" t-out="c.x_name"/>
+                <ul><li t-foreach="c.x_line_ids.filtered('x_included')" t-as="l" t-out="l.x_name"/></ul>
+                <div t-if="c.x_exclusions_html"><b>Exclusions</b><div t-out="c.x_exclusions_html"/></div>
+                <t t-set="orders" t-value="c.x_change_order_ids.filtered(lambda o: o.x_state == 'approved').sorted('id')"/>
+                <div t-if="orders" class="swd-box"><b>Approved change orders</b>
+                    <div t-foreach="orders" t-as="o"><t t-out="o.x_name"/>: <t t-out="o.x_title"/></div></div>
+            </div>
         </t>
     </template>
 
     <template id="report_swd_scope">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
-                <t t-call="web.external_layout">
-                    <t t-call="swd_contract.swd_doc_style"/>
-                    <div class="page swd-doc">
-                        <div class="swd-band"><h2>Scope of Work Summary — <t t-out="doc.name"/></h2>
-                            <div class="swd-meta"><t t-out="doc.x_code"/></div></div>
-                        <t t-foreach="doc.x_contract_ids.filtered(lambda c: c.x_state in ('signed', 'closed'))" t-as="c">
-                            <div class="swd-sec"><h4><t t-out="c.x_name"/> — <t t-out="c.x_title"/></h4>
-                                <ul><li t-foreach="c.x_line_ids.filtered('x_included')" t-as="l" t-out="l.x_name"/></ul>
-                                <div t-if="c.x_exclusions_html"><b>Exclusions</b><div t-out="c.x_exclusions_html"/></div>
-                                <div t-foreach="c.x_change_order_ids.filtered(lambda o: o.x_state == 'approved')" t-as="o" class="swd-note">
-                                    + Change Order <t t-out="o.x_name"/>: <t t-out="o.x_title"/></div>
-                            </div>
-                        </t>
-                    </div>
-                </t>
+                <t t-set="doc_lang" t-value="doc.partner_id._swd_doc_lang()"/>
+                <t t-call="swd_operations.report_swd_scope_document" t-lang="doc_lang"/>
             </t>
+        </t>
+    </template>
+
+    <template id="report_swd_labor_document">
+        <t t-set="company" t-value="res_company"/>
+        <t t-set="doc" t-value="docs[:1]"/>
+        <t t-call="swd_contract.swd_doc_layout">
+            <t t-set="doc_title">Weekly Labor Report</t>
+            <t t-set="doc_subtitle"></t>
+            <t t-set="doc_meta">
+                <div>Internal control, not payroll</div>
+            </t>
+            <table class="swd-t">
+                <thead><tr><th>Week</th><th>Date</th><th>Worker</th><th>Project</th><th>Type</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th><th>Status</th></tr></thead>
+                <tbody><tr t-foreach="docs.sorted(lambda l: (l.x_week or '', l.x_employee_id.name or '', l.x_date))" t-as="l">
+                    <td t-out="l.x_week"/><td><t t-out="l.x_date" t-options="{'widget': 'date'}"/></td><td t-out="l.x_employee_id.name"/>
+                    <td t-out="l.x_project_id.x_code"/><td t-out="dict(l._fields['x_line_type']._description_selection(l.env)).get(l.x_line_type)"/><td class="num" t-out="'%g' % l.x_quantity"/>
+                    <td class="num" t-out="l.x_rate" t-options="{'widget': 'monetary', 'display_currency': l.x_currency_id}"/>
+                    <td class="num" t-out="l.x_amount" t-options="{'widget': 'monetary', 'display_currency': l.x_currency_id}"/>
+                    <td t-out="dict(l._fields['x_state']._description_selection(l.env)).get(l.x_state)"/></tr></tbody>
+                <tfoot class="small"><tr><td colspan="7">Total</td><td class="num" t-out="sum(docs.mapped('x_amount'))" t-options="{'widget': 'monetary', 'display_currency': doc.x_currency_id}"/><td/></tr></tfoot>
+            </table>
+            <p class="swd-note" style="margin-top: 8px;">Rates are frozen per line; this is an operational control, not payroll.</p>
         </t>
     </template>
 
     <template id="report_swd_labor">
         <t t-call="web.html_container">
-            <t t-call="web.external_layout">
-                <t t-call="swd_contract.swd_doc_style"/>
-                <div class="page swd-doc">
-                    <div class="swd-band"><h2>Weekly Labor Report</h2>
-                        <div class="swd-meta">Rates are frozen per line; this is an operational control, not payroll.</div></div>
-                    <table class="swd-t">
-                        <thead><tr><th>Week</th><th>Date</th><th>Worker</th><th>Project</th><th>Type</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th><th>Status</th></tr></thead>
-                        <tbody><tr t-foreach="docs.sorted(lambda l: (l.x_week or '', l.x_employee_id.name or '', l.x_date))" t-as="l">
-                            <td t-out="l.x_week"/><td t-out="l.x_date" t-options="{'widget': 'date'}"/><td t-out="l.x_employee_id.name"/>
-                            <td t-out="l.x_project_id.x_code"/><td t-out="l.x_line_type"/><td class="num" t-out="'%g' % l.x_quantity"/>
-                            <td class="num" t-out="l.x_rate" t-options="{'widget': 'monetary', 'display_currency': l.x_currency_id}"/>
-                            <td class="num" t-out="l.x_amount" t-options="{'widget': 'monetary', 'display_currency': l.x_currency_id}"/>
-                            <td t-out="l.x_state"/></tr></tbody>
-                        <tfoot><tr><td colspan="7">Total</td>
-                            <td class="num" t-out="sum(docs.mapped('x_amount'))" t-options="{'widget': 'monetary', 'display_currency': docs[:1].x_currency_id}"/><td/></tr></tfoot>
-                    </table>
-                </div>
-            </t>
+            <t t-call="swd_operations.report_swd_labor_document"/>
         </t>
     </template>
 </odoo>

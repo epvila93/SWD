@@ -54,7 +54,7 @@ class TestGalleryAndPrivacy(HttpCase):
         self.assertEqual(self.url_open(f"/my/estimate/{self.order.id}/photo/{self.work.id}/{self.photo.id}").status_code, 404)
         self.work.action_unpublish()
         self.assertNotIn("Ocean sliders", self._get().text)
-        self.assertEqual(self._get("/gallery").status_code, 404)
+        self.assertNotIn("Our completed projects", self._get("/gallery").text)
         self.assertEqual(self._get(f"/photo/{self.work.id}/{self.photo.id}").status_code, 404)
 
     def test_the_office_can_leave_the_gallery_out(self):
@@ -106,7 +106,8 @@ class TestGalleryAndPrivacy(HttpCase):
         self.assertIn("now private", page.text)
         self.assertNotIn("Secret slider", page.text)
         self.assertNotIn("1,000.00", page.text)
-        for path in ("/pdf", "/gallery", f"/photo/{self.work.id}/{self.photo.id}"):
+        self.assertIn("now private", self._get("/gallery").text)
+        for path in ("/pdf", f"/photo/{self.work.id}/{self.photo.id}"):
             self.assertEqual(self._get(path).status_code, 404, path)
         generic = self.url_open(f"/my/orders/{self.order.id}?access_token={self.token}")
         self.assertNotIn("Secret slider", generic.text)

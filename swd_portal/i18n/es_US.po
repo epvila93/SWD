@@ -950,6 +950,7 @@ msgstr "ES"
 
 #. module: swd_portal
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
 msgid "Estimate"
 msgstr "Estimado"
 
@@ -2275,3 +2276,64 @@ msgstr "· válido hasta"
 #: model_terms:ir.ui.view,arch_db:swd_portal.page_gallery
 msgid "← Back to the estimate"
 msgstr "← Volver al estimado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid "Call"
+msgstr "Llamar al"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid ""
+"It is no longer active. If you still want to do the work, contact us and we "
+"will prepare a new one."
+msgstr ""
+"Ya no está activo. Si todavía quiere hacer el trabajo, comuníquese con "
+"nosotros y le preparamos uno nuevo."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate
+msgid ""
+"Office preview. The client cannot open this page until you send the "
+"estimate."
+msgstr ""
+"Vista previa de la oficina. El cliente no puede abrir esta página hasta que "
+"usted envíe el estimado."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid ""
+"Open it again from the button in the email. If it still does not work, ask "
+"us to send you a new one."
+msgstr ""
+"Ábralo otra vez con el botón del correo. Si todavía no funciona, pídanos que"
+" le enviemos uno nuevo."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid "This estimate is closed"
+msgstr "Este estimado está cerrado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid "This link is not complete"
+msgstr "Este enlace no está completo"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid ""
+"We are making changes to it. You will get an email with the new version, and"
+" this same link will work again."
+msgstr ""
+"Le estamos haciendo cambios. Recibirá un correo con la versión nueva y este "
+"mismo enlace volverá a funcionar."
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid "We are updating your estimate"
+msgstr "Estamos actualizando su estimado"
+
+#. module: swd_portal
+#: model_terms:ir.ui.view,arch_db:swd_portal.page_estimate_unavailable
+msgid "Write to us"
+msgstr "Escríbanos"
